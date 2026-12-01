@@ -120,6 +120,7 @@ nav:
       - "7. Galton e le altezze di genitori e figli: distribuzioni congiunte, covarianza e correlazione": settimana_07/index.md
       - "8. La scuola di San Pietroburgo: disuguaglianze e legge dei grandi numeri": settimana_08/index.md
       - "9. De Moivre, Laplace e la campana delle somme: il teorema del limite centrale": settimana_09/index.md
+      - "10. Dalla birreria Guinness a Stanford: campioni, stime e bootstrap": settimana_10/index.md
   - "Domande d'esame":
       - "Introduzione": domande-esame/index.md
       - "Primo round":

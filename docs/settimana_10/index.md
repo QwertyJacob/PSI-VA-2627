@@ -25,7 +25,9 @@
 
 *Fino a oggi conoscevamo la distribuzione e calcolavamo la probabilità dei dati. Che cosa possiamo dire della distribuzione quando abbiamo soltanto i dati? Quanto sono incerte le nostre stime, e come si misura questa incertezza quando nessuna formula è a portata di mano? Dalle case americane di Paolo Pellegrini ai cartoncini di William Gosset nella birreria Guinness, fino al computer di Bradley Efron a Stanford e al fondo troppo perfetto di Bernard Madoff.*
 
-Le slide di questa settimana saranno aggiunte in seguito.
+[:material-presentation: Apri le slide della Lezione 1](slides/index.html){ .md-button .md-button--primary target="_blank" }
+
+Le slide della seconda lezione saranno aggiunte in seguito.
 
 ## Il percorso e ciò che è richiesto all’esame {: #esame }
 

@@ -1,0 +1,291 @@
+/*
+ * Settimana 10: dai dati al modello.
+ * Scene: js/dati.js, js/comuni.js, js/lezione1.js.
+ * Le regole comuni (badge, copertine, riepiloghi, esercizi, timer, uscite,
+ * varianti dei sondaggi, pannello laterale delle scene) sono riprese dal mazzo
+ * della Settimana 9, così questo mazzo non dipende dai fogli delle altre settimane.
+ * Misure sul canvas 1280 × 720: base 36 px, testo didattico ≥ 28 px,
+ * tabelle, legende, opzioni e controlli ≥ 24 px, etichette SVG ≥ 24 px (tacche 22).
+ *
+ * Colori: azzurro = dati e stime, arancio = modello ed eccesso, verde = valore
+ * cercato e risposta giusta, viola = terzo caso, rosso = errore, ambra = attenzione.
+ */
+:root {
+  --r-main-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r-heading-font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r-heading-text-transform: none;
+  --r-main-font-size: 36px;
+  --s10-data: var(--psi-a);
+  --s10-model: #fb923c;
+  --s10-ok: var(--psi-sel);
+  --s10-third: var(--psi-c);
+  --s10-red: #ff6b6b;
+}
+.reveal .slides section { text-align: center; }
+.reveal .slides section.sondaggio { text-align: left; }
+.reveal .badge { display: inline-block; margin: 0 0 16px; padding: 5px 18px; border-radius: 20px; font-size: .67em; font-weight: 700; letter-spacing: .5px; background: #16675f; color: #fff; }
+.reveal .scene-title { font-size: 1.35em; margin: 0 0 12px; }
+.reveal .data { color: var(--s10-data); }
+.reveal .model { color: var(--s10-model); }
+.reveal .highlight { color: var(--s10-ok); }
+.reveal .third { color: var(--s10-third); }
+.reveal .red { color: var(--s10-red); }
+.reveal .muted { color: var(--psi-muted); }
+.reveal .scene-svg { margin: auto; }
+
+/* ── Testi dentro gli SVG (prima le misure, poi i colori: a parità vince l'ultimo) ── */
+.reveal .scene-svg .s10-label { font: 26px var(--r-main-font); fill: var(--psi-text); }
+.reveal .scene-svg .s10-small { font: 24px var(--r-main-font); fill: var(--psi-muted); }
+.reveal .scene-svg .s10-tick { font: 22px var(--r-main-font); fill: var(--psi-muted); }
+.reveal .scene-svg .s10-strong { fill: var(--psi-text); }
+.reveal .scene-svg .s10-data { fill: var(--s10-data); }
+.reveal .scene-svg .s10-model { fill: var(--s10-model); }
+.reveal .scene-svg .s10-ok { fill: var(--s10-ok); }
+.reveal .scene-svg .s10-third { fill: var(--s10-third); }
+.reveal .scene-svg .s10-red { fill: var(--s10-red); }
+
+/* ── Copertine ── */
+.reveal .cover-week { font-size: .9em; color: var(--psi-muted); margin: 0; letter-spacing: 2px; text-transform: uppercase; }
+.reveal .cover-title { font-size: 2.1em; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 14px 0 26px; }
+.reveal .cover-acts { display: flex; justify-content: center; gap: 18px; }
+.reveal .cover-acts > span { padding: 8px 22px; border-radius: 20px; font-size: .75em; border: 1px solid #ffffff30; background: #ffffff0a; color: var(--psi-muted); }
+
+/* ── Testi comuni ── */
+.reveal .s10-text { max-width: 1150px; margin: 10px auto; font-size: .8em; line-height: 1.4; }
+.reveal .s10-lead { max-width: 1150px; margin: 0 auto 10px; font-size: .8em; color: var(--psi-muted); }
+.reveal .s10-lead b, .reveal .s10-text b { color: var(--psi-text); }
+.reveal .s10-note { margin: 14px auto 0; font-size: .8em; font-weight: 700; color: var(--s10-ok); max-width: 1150px; }
+.reveal .s10-box { display: table; margin: 6px auto; padding: 0 30px; border-radius: 14px; border: 3px solid var(--s10-ok); background: #38ef7d10; }
+.reveal .s10-box .katex-display { margin: .3em 0; }
+.reveal .s10-mid .katex-display > .katex { font-size: 1.12em; }
+.reveal .mr-res { margin: -6px 0 6px; text-align: center; font-size: .8em; }
+.reveal .md-data { margin: 4px auto 8px; font-size: .62em; color: var(--psi-b); line-height: 1.5; }
+.reveal .s10-quote { margin: 0; font-size: .8em; font-style: italic; color: #e2e8f0; line-height: 1.38; }
+.reveal .s10-quote small { display: block; font-style: normal; font-size: .85em; color: var(--psi-muted); margin-top: 6px; }
+.reveal .s10-quote b { color: var(--s10-ok); }
+.reveal .cu-ask { margin: 22px 0 0; font-size: 1.2em; font-weight: 800; color: var(--psi-b); }
+
+/* ── Tabelle ── */
+.reveal .s10-table { border-collapse: separate; border-spacing: 3px; margin: 0 auto; font-size: .72em; }
+.reveal .s10-table th { color: var(--psi-muted); font-weight: 600; padding: 6px 14px; border: none; text-align: center; line-height: 1.2; vertical-align: bottom; }
+.reveal .s10-table th small { display: block; font-size: .9em; font-weight: 400; }
+.reveal .s10-table tbody th { text-align: left; vertical-align: middle; white-space: nowrap; }
+.reveal .s10-table tbody th small { display: inline; margin-left: 6px; }
+.reveal .s10-table td { text-align: center; padding: 7px 16px; border: none; border-radius: 6px; background: #ffffff0b; font-variant-numeric: tabular-nums; }
+.reveal .s10-table td.mg { color: var(--psi-b); background: #fbbf2414; font-weight: 700; }
+.reveal .s10-table .tot-row td:empty { background: none; }
+.reveal .s10-table .katex { font-size: 1em; }
+
+/* Caselle evidenziate da un frammento: .hl solo finché è il frammento corrente,
+   .hl-keep finché resta visibile. -b ambra, -r rosso. */
+.reveal .slides section .fragment.hl, .reveal .slides section .fragment.hl-keep,
+.reveal .slides section .fragment.hl-b, .reveal .slides section .fragment.hl-b-keep,
+.reveal .slides section .fragment.hl-r, .reveal .slides section .fragment.hl-r-keep { opacity: 1; visibility: inherit; transition: background .3s, color .3s, box-shadow .3s; }
+.reveal .slides section .fragment.hl.current-fragment, .reveal .slides section .fragment.hl-keep.visible { background: #38ef7d33; color: var(--s10-ok); box-shadow: inset 0 0 0 2px var(--s10-ok); }
+.reveal .slides section .fragment.hl-b.current-fragment, .reveal .slides section .fragment.hl-b-keep.visible { background: #fbbf2440; color: var(--psi-b); box-shadow: inset 0 0 0 2px var(--psi-b); }
+.reveal .slides section .fragment.hl-r.current-fragment, .reveal .slides section .fragment.hl-r-keep.visible { background: #ff6b6b33; color: var(--s10-red); box-shadow: inset 0 0 0 2px var(--s10-red); }
+
+/* ── Riepiloghi ── */
+.reveal .rq-grid { display: grid; grid-template-columns: 1fr 380px; gap: 36px; align-items: center; max-width: 1180px; margin: 0 auto; text-align: left; }
+.reveal .rq-list { display: flex; flex-direction: column; gap: 14px; }
+.reveal .rq { margin: 0; padding: 12px 20px; border-radius: 12px; background: #ffffff08; border: 1px solid #ffffff1f; font-size: .8em; font-weight: 600; }
+.reveal .rq > span:first-child { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-right: 14px; border-radius: 50%; font-size: .85em; color: var(--psi-b); background: #fbbf2429; }
+.reveal .rq-board { height: 330px; border: 2px dashed #ffffff22; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 12px; color: #ffffff50; font-size: .67em; }
+.reveal .rq-board svg { margin: 14px auto auto; }
+.reveal .rq-bridge { margin: 22px 0 0; font-size: .8em; font-weight: 700; color: var(--s10-ok); text-align: center; }
+
+/* ── Esercizi ── */
+.reveal .e4-wrap { display: grid; grid-template-columns: 1fr 260px; gap: 30px; align-items: center; text-align: left; }
+.reveal .ex-side { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.reveal .ex-cat { display: block; width: 250px; max-width: none; max-height: none; margin: 0; border-radius: 12px; box-shadow: 0 14px 40px #000b; }
+.reveal .dv-ex { font-size: .8em; }
+.reveal .dv-ex p { margin: 0 0 10px; line-height: 1.38; }
+.reveal .dv-steps { margin: 4px 0 12px 1.2em; }
+.reveal .dv-steps li { margin: 0 0 8px; }
+.reveal .dv-ex .fragment { color: var(--s10-ok); }
+.reveal .ex-timer { font: 800 1.7em 'JetBrains Mono', 'Fira Mono', monospace; font-variant-numeric: tabular-nums; padding: 4px 26px; border-radius: 14px; border: 2px solid #ffffff30; background: #ffffff08; cursor: pointer; user-select: none; }
+.reveal .ex-timer.running { border-color: var(--s10-ok); color: var(--s10-ok); }
+.reveal .ex-timer.done { border-color: var(--s10-red); color: var(--s10-red); animation: s10-blink 1s steps(2) infinite; }
+@keyframes s10-blink { 50% { opacity: .35; } }
+
+/* ── Uscite ── */
+.reveal .ux-q { font-size: 1.05em; font-weight: 700; margin: 10px 0; line-height: 1.35; }
+.reveal .ux-a { font-size: .95em; font-weight: 800; color: var(--s10-ok); margin: 10px 0 0; }
+.reveal .ux-home { margin: 26px 0 0; font-size: .67em; color: var(--psi-muted); line-height: 1.45; }
+
+/* ── Sondaggi: varianti ── */
+.reveal .sondaggio-hint { font-size: .67em; }
+.reveal section.rivela .sondaggio-qr { display: none; }
+.reveal section.rivela .sondaggio-grid { grid-template-columns: 1fr 300px; gap: 36px; }
+.reveal section.rivela .sondaggio-q { font-size: .85em; margin: 0 0 16px; }
+.reveal section.rivela .sondaggio-opts li { font-size: .85em; padding: 8px 18px; }
+.reveal section.rivela .sondaggio-count { font-size: 1.5em; margin: 0; }
+.reveal .rv-foot { margin: 20px 0 0; text-align: center; }
+.reveal .rv-foot .s10-quote { font-size: .75em; }
+.reveal .rv-next { margin: 12px 0 0; font-size: .8em; font-weight: 700; color: var(--s10-ok); }
+.reveal .rv-line { margin: 8px 0 0; font-size: .8em; }
+.reveal .sondaggio-opts.long { grid-template-columns: 1fr; gap: 10px; }
+.reveal .sondaggio-opts.long li { font-size: .82em; font-weight: 600; line-height: 1.3; padding: 10px 20px; align-items: center; }
+
+/* ── Griglie e pannelli comuni della Settimana 8 ── */
+.reveal .s10-two { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; max-width: 1180px; margin: 0 auto; text-align: left; }
+.reveal .s10-two.wide-left { grid-template-columns: 1.25fr 1fr; }
+.reveal .s10-two.wide-right { grid-template-columns: 1fr 1.3fr; }
+.reveal .s10-two p { margin: 0 0 14px; font-size: .8em; line-height: 1.38; }
+.reveal .s10-two .katex-display { margin: .25em 0 .5em; }
+.reveal .s10-steps p { margin: 0 0 12px; font-size: .78em; line-height: 1.35; }
+.reveal .s10-steps .lbl { display: inline-block; min-width: 1.6em; color: var(--psi-b); font-weight: 800; }
+.reveal .s10-tag { display: inline-block; padding: 2px 12px; margin-right: 8px; border-radius: 10px; font-size: .8em; font-weight: 700; background: #ffffff12; color: var(--psi-muted); }
+.reveal .s10-card { padding: 16px 22px; border-radius: 16px; border: 1px solid #ffffff26; background: #ffffff08; }
+.reveal .s10-card p { margin: 0 0 8px; }
+.reveal .s10-big { font-size: 1.15em; font-weight: 800; }
+.reveal .s10-cite { margin: 6px 0 0; font-size: .67em; color: var(--psi-muted); }
+.reveal .s10-mid .katex-display > .katex { font-size: 1.1em; }
+
+/* Formule nei pannelli: KaTeX poco più grande del testo, così non va a capo. */
+.reveal .s10-steps .katex, .reveal .s10-two .katex { font-size: 1.05em; }
+
+/* ════════ Settimana 10 ════════ */
+
+/* Pannello laterale delle scene: voci che si accendono una per passo */
+.reveal .s10-grid { display: grid; grid-template-columns: 760px 1fr; gap: 26px; align-items: center; max-width: 1220px; margin: 0 auto; text-align: left; }
+.reveal .s10-side p { margin: 0 0 22px; font-size: .8em; line-height: 1.4; }
+.reveal .s10-side p.dim { opacity: .12; }
+.reveal .s10-side .muted { font-size: .9em; }
+.reveal .s10-side .katex { font-size: 1.1em; }
+
+/* Copertina */
+.reveal .cover-sub { margin: -8px 0 28px; font-size: .85em; color: var(--psi-muted); line-height: 1.35; }
+
+/* L1-02 Pellegrini */
+.reveal .pl-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; max-width: 1200px; margin: 0 auto; text-align: left; }
+.reveal .pl-story p { margin: 0 0 18px; font-size: .8em; line-height: 1.38; }
+.reveal .pl-story b { color: var(--psi-b); }
+.reveal .pl-quote { margin: 0; padding: 18px 26px; border-left: 4px solid var(--psi-b); background: #ffffff08; border-radius: 0 14px 14px 0; font-size: .8em; font-style: italic; line-height: 1.4; }
+.reveal .pl-quote b { color: var(--s10-model); font-style: normal; }
+.reveal .pl-quote small { display: block; margin-top: 10px; font-style: normal; font-size: .82em; color: var(--psi-muted); }
+
+/* L1-04 Čebyšëv */
+.reveal .cb-top p { margin: 6px 0; font-size: .95em; }
+.reveal .cb-top .cb-res { font-size: .85em; font-weight: 700; color: var(--s10-ok); }
+.reveal .cb-ifs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1180px; margin: 30px auto 0; text-align: left; }
+.reveal .cb-if { margin: 0; padding: 16px 22px; border-radius: 14px; border: 2px solid #fbbf2466; background: #fbbf2412; font-size: .8em; line-height: 1.38; }
+.reveal .cb-if > .cb-tag { display: block; margin-bottom: 4px; font-size: .85em; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--psi-b); }
+
+/* L1-05 ribaltamento */
+.reveal .rb-rows { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 6px 0 26px; }
+.reveal .rb-row { display: grid; grid-template-columns: 200px 120px 200px 250px; align-items: center; margin: 0; font-size: 1.1em; }
+.reveal .rb-row b { text-align: center; }
+.reveal .rb-row .rb-arrow { font-size: 1.4em; text-align: center; }
+.reveal .rb-row small { font-size: .62em; text-align: left; color: var(--psi-muted); }
+.reveal .rb-row.old { color: var(--psi-muted); }
+.reveal .rb-row.new { color: var(--s10-data); }
+.reveal .rb-row.new small { color: var(--s10-data); }
+.reveal .rb-q { max-width: 1060px; margin: 0 auto; padding: 0; list-style: none; counter-reset: rb; text-align: left; }
+.reveal .rb-q li { counter-increment: rb; position: relative; margin: 0 0 14px; padding-left: 1.6em; font-size: 1em; font-weight: 600; line-height: 1.3; }
+.reveal .rb-q li::before { content: counter(rb); position: absolute; left: 0; color: var(--psi-b); font-weight: 800; }
+
+/* L1-06 sondaggio con le tre serie */
+.reveal #sondaggio-1 .sondaggio-grid { grid-template-columns: 1fr 300px; gap: 30px; }
+.reveal #sondaggio-1 .sondaggio-q { margin: 0 0 10px; }
+.reveal #sondaggio-1 .scene-svg { margin: 0 0 12px; }
+.reveal #sondaggio-1 .sondaggio-opts.long { gap: 7px; }
+.reveal #sondaggio-1 .sondaggio-opts.long li { font-size: .72em; padding: 7px 18px; }
+
+/* L1-07 il sondaggio dei 34 */
+.reveal .s34-count p, .reveal .s34-model p { margin: 8px 0; font-size: .9em; }
+.reveal .s34-count b { color: var(--s10-data); }
+.reveal .s34-count .s34-to { font-size: .8em; color: var(--psi-muted); }
+.reveal .s34-model { margin-top: 26px; }
+.reveal .s34-model .s34-p { font-size: .8em; font-weight: 700; color: var(--s10-ok); }
+
+/* L1-08 campione */
+.reveal .ci-rows { max-width: 1150px; margin: 10px auto 0; text-align: left; }
+.reveal .ci-row { margin: 0 0 22px; padding: 14px 24px; border-radius: 14px; background: #ffffff08; border: 1px solid #ffffff1f; font-size: .95em; }
+.reveal .ci-row b { color: var(--s10-ok); }
+.reveal .ci-lbl { display: inline-block; min-width: 7.6em; font-size: .8em; font-weight: 800; color: var(--psi-b); }
+.reveal .ci-row > .ci-sub { display: block; margin: 4px 0 0 9.5em; font-size: .7em; color: var(--psi-muted); }
+
+/* L1-10 terna */
+.reveal .tn-grid { display: grid; grid-template-columns: 1fr 1.35fr 1.2fr; gap: 24px; max-width: 1200px; margin: 20px auto 0; }
+.reveal .tn-card { padding: 20px 18px; border-radius: 16px; border: 2px solid #ffffff26; background: #ffffff08; }
+.reveal .tn-card p { margin: 0; }
+.reveal .tn-h { font-size: .85em; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.reveal .tn-s { margin: 18px 0 !important; font-size: 1em; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
+.reveal .tn-d { font-size: .8em; color: var(--psi-muted); }
+.reveal .tn-card.par { border-color: var(--s10-ok); } .reveal .tn-card.par .tn-h { color: var(--s10-ok); }
+.reveal .tn-card.est { border-color: var(--s10-model); } .reveal .tn-card.est .tn-h { color: var(--s10-model); }
+.reveal .tn-card.sti { border-color: var(--s10-data); } .reveal .tn-card.sti .tn-h { color: var(--s10-data); }
+
+/* L1-12 le stime ballano */
+.reveal .sb-line { margin: 20px 0; font-size: .95em; }
+.reveal .sb-line b { color: var(--s10-data); }
+.reveal .sb-key { margin: 26px auto; padding: 16px 26px; display: table; border-radius: 14px; border: 3px solid var(--s10-ok); background: #38ef7d10; font-size: 1em; font-weight: 700; }
+.reveal .sb-key b { color: var(--s10-ok); }
+.reveal .sb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1100px; margin: 0 auto; }
+.reveal .sb-two p { margin: 0; padding: 16px 20px; border-radius: 14px; background: #ffffff08; border: 1px solid #ffffff1f; font-size: .85em; }
+.reveal .sb-two p > .sb-sub { display: block; margin-top: 8px; font-size: .9em; color: var(--psi-b); }
+
+/* L1-14 moneta */
+.reveal .mn-lead { margin: 0 0 14px; font-size: .8em; color: var(--psi-muted); }
+.reveal .mn-table { font-size: .8em; }
+.reveal .mn-table th small { font-size: .75em; }
+.reveal .mn-table tbody th { text-align: center; font-variant-numeric: tabular-nums; }
+.reveal .mn-table .mn-avg th { color: var(--psi-text); font-weight: 800; }
+.reveal .mn-table .mn-avg td:empty { background: none; }
+.reveal .mn-table td.mn-bad { color: var(--s10-red); background: #ff6b6b22; font-weight: 800; }
+.reveal .mn-table td.mn-ok { color: var(--s10-ok); background: #38ef7d22; font-weight: 800; }
+
+/* L1-15 varianza campionaria */
+.reveal .vc-def { margin: 0 0 6px; font-size: .9em; }
+.reveal .vc-def b { color: var(--s10-ok); }
+.reveal .vc-line { margin: 14px 0 0; font-size: .85em; }
+.reveal .vc-line b { color: var(--s10-ok); }
+.reveal .vc-warn { margin: 22px auto 0; display: table; padding: 10px 22px; border-radius: 12px; border: 2px solid #fbbf2466; background: #fbbf2412; font-size: .8em; }
+.reveal .vc-warn b { color: var(--psi-b); }
+
+/* L1-18 inversione */
+.reveal .iv-box { padding: 12px 16px; border-radius: 12px; border: 3px solid var(--s10-ok); background: #38ef7d10; }
+.reveal .s10-side .iv-names { line-height: 1.5; }
+.reveal .s10-side .iv-box .katex, .reveal .s10-side .iv-s1 .katex { font-size: 1em; }
+.reveal #inversione .s10-side p { margin-bottom: 18px; }
+.reveal .s10-side .iv-names b { color: var(--s10-ok); }
+.reveal .s10-side .gz-k { display: table; padding: 4px 22px; border-radius: 12px; border: 3px solid var(--s10-model); background: #fb923c14; font-size: .95em; }
+
+/* L1-19 errore standard */
+.reveal .es-sub { margin: 0 0 14px; font-size: 1em; }
+.reveal .es-sub .muted { font-size: .75em; }
+.reveal .es-def { max-width: 1080px; margin: 0 auto 16px; padding: 12px 24px; border-radius: 14px; border: 3px solid var(--s10-ok); background: #38ef7d10; font-size: .82em; line-height: 1.45; }
+.reveal .es-def b { color: var(--s10-ok); }
+.reveal .es-nb { max-width: 1080px; margin: 0 auto 16px; padding: 12px 24px; border-radius: 14px; border: 3px solid var(--psi-b); background: #fbbf2418; font-size: .82em; line-height: 1.45; text-align: left; }
+.reveal .es-nb-h { display: block; margin-bottom: 4px; font-size: .9em; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--psi-b); }
+.reveal .es-nb b { color: var(--psi-b); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.reveal .es-line { margin: 10px 0 0; font-size: .85em; }
+.reveal .es-line b { color: var(--s10-data); }
+
+/* L1-21 t di Student */
+.reveal .ts-rows { max-width: 1150px; margin: 0 auto; text-align: left; }
+.reveal .ts-row { display: flex; align-items: center; gap: 30px; margin: 0 0 18px; font-size: .95em; }
+.reveal .ts-row .katex { font-size: 1.2em; }
+.reveal .ts-note { font-size: .78em; color: var(--psi-muted); }
+.reveal .ts-t { margin: 18px 0 0; padding: 12px 24px; display: table; border-radius: 14px; border: 2px solid #ffffff2a; background: #ffffff08; font-size: .9em; }
+.reveal .ts-t b { color: var(--s10-model); }
+
+/* L1-22 più largo */
+.reveal .pl-lines { max-width: 1150px; margin: 0 auto 8px; text-align: left; }
+.reveal .pl-lines p { margin: 0 0 8px; font-size: .8em; }
+.reveal .pl-lines .pl-l3 { font-weight: 700; }
+.reveal .pl-bars { display: grid; grid-template-columns: 900px 1fr; gap: 20px; align-items: center; max-width: 1200px; margin: 0 auto; text-align: left; }
+.reveal .pl-side { margin: 0; font-size: .8em; font-weight: 700; line-height: 1.35; }
+.reveal .pl-end { margin: 12px auto 0; max-width: 1150px; font-size: .8em; font-weight: 700; color: var(--s10-ok); }
+.reveal .pl-end b { color: var(--psi-b); }
+
+/* L1-23 e L1-24 esercizi */
+.reveal .ei-ex p { margin: 0 0 8px; }
+.reveal .ei-ex .dv-steps li { margin: 0 0 4px; }
+.reveal .ei-ex .fragment .katex { font-size: 1.08em; }
+.reveal .sy-ex { font-size: .78em; }
+.reveal .sy-ex p { margin: 0 0 10px; line-height: 1.35; }
+.reveal .sy-steps li { margin: 0 0 8px; line-height: 1.3; }
+.reveal .sy-a { display: block; color: var(--s10-ok); font-weight: 700; }
+.reveal .ux-b { font-size: .85em; font-weight: 700; color: var(--psi-b); margin: 10px 0 0; }

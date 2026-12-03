@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>PSI 26/27 — Settimana 10: dai dati al modello</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../../assets/slides/deck.js"></script>
+  <link rel="stylesheet" href="css/settimana.css">
+</head>
+<body>
+  <div class="reveal"><div class="slides">
+
+    <!-- ═════════════ LEZIONE 1 · venerdì 4 dicembre, 11:00–12:45. Scene: js/lezione1.js ═════════════ -->
+
+    <!-- L1-00 · copertina -->
+    <section id="lezione-1">
+      <p class="cover-week">Settimana 10</p>
+      <h2 class="cover-title">Dai dati al modello</h2>
+      <p class="cover-sub">Che cosa possiamo dire di una distribuzione<br>quando abbiamo soltanto i dati?</p>
+      <div class="cover-acts"><span>Pellegrini, campioni e stime</span><span>Lezione 1</span><span>venerdì, 11:00</span></div>
+      <aside class="notes">Data da confermare. Si parte dal riepilogo della Settimana 9 (15 minuti). Poi Pellegrini (10 minuti), il sondaggio dei 34 studenti, la terna parametro, stimatore e stima, la varianza campionaria con n − 1, l'intervallo di confidenza con σ nota, l'errore standard e il prezzo della sostituzione di σ con s. Le parti segnate (S) si saltano se si è in ritardo.</aside>
+    </section>
+
+    <!-- L1-01 · riepilogo della Settimana 9 -->
+    <section id="riepilogo-s9">
+      <p class="badge">Riepilogo · Settimana 9</p>
+      <h2 class="scene-title">Quattro domande sul teorema del limite centrale</h2>
+      <div class="rq-grid">
+        <div class="rq-list">
+          <p class="rq fragment"><span>1</span>$\bar X_n\approx\,?\;$ Per quali variabili?</p>
+          <p class="rq fragment"><span>2</span>Perché 1,96 per il 95%?</p>
+          <p class="rq fragment"><span>3</span>Le 62 esecuzioni: da dove viene 62?</p>
+          <p class="rq fragment"><span>4</span>Che cosa il teorema non garantisce?</p>
+        </div>
+        <div class="rq-board">
+          <svg class="scene-svg" width="360" height="230" viewBox="0 0 360 230" role="img" aria-label="Una campana normale standard con il 95% al centro, tra meno 1,96 e 1,96, e il 2,5% in ciascuna coda"></svg>
+          risposte alla lavagna
+        </div>
+      </div>
+      <p class="rq-bridge fragment">In tutti questi conti $\mu$ e $\sigma$ erano noti. Oggi li abbiamo soltanto stimati: quanto ci possiamo fidare?</p>
+      <aside class="notes">Una domanda per click, risposte dalla classe e alla lavagna. (1) La media di variabili i.i.d. con varianza finita è circa N(μ, σ²/n). (2) Φ(1,96) = 0,975: si lascia fuori il 2,5% per parte (la campana a destra). (3) n ≥ (zσ/ε)² = (1,96 · 2 / 0,5)² = 61,47, quindi 62. (4) Indipendenza (X + X), varianza finita (Cauchy), nessun n magico, riguarda le medie e non i dati. Click 5: il ponte.</aside>
+    </section>
+
+    <!-- ───── Atto I · Pellegrini (Erlebnis, 10 minuti) ───── -->
+
+    <!-- L1-02 · Pellegrini -->
+    <section id="pellegrini">
+      <p class="badge">New York, 2005</p>
+      <div class="pl-grid">
+        <div class="pl-story fragment">
+          <p>Le banche hanno prestato a famiglie che <b>faticano a pagare</b> il mutuo.</p>
+          <p>Il sistema regge solo <b>finché le case salgono</b>.</p>
+          <p>John Paulson chiede al suo analista, <b>Paolo Pellegrini</b>, di controllare.</p>
+        </div>
+        <p class="pl-quote fragment">«Tra il 1975 e il 2000 i prezzi delle case erano saliti di un misero <b>1,4%</b> all'anno, al netto dell'inflazione. Nei cinque anni successivi, di oltre il <b>7%</b> all'anno. Per tornare alla linea di tendenza avrebbero dovuto scendere di quasi il <b>40%</b>.»<small>G. Zuckerman, <i>The Greatest Trade Ever</i>, 2009, p. 107</small></p>
+      </div>
+      <aside class="notes">Racconto, nessun ritratto (persone viventi). Click 1: il meccanismo dei mutui: una famiglia in difficoltà può vendere la casa finché vale più del debito; se i prezzi si fermano, molte smettono di pagare. Pellegrini prende l'indice dei prezzi delle case dal 1975 e lo divide per l'indice dei prezzi al consumo: toglie l'inflazione. Click 2: la citazione. Poi a voce: Paulson scommette sul crollo; nel 2007 le famiglie smettono di pagare e il fondo guadagna circa 15 miliardi di dollari in un anno. Se sfori, salta Paulson e i 15 miliardi e vai alla figura.</aside>
+    </section>
+
+    <!-- L1-03 · la figura delle case -->
+    <section id="pellegrini-grafico">
+      <p class="badge">Le case americane, al netto dell'inflazione (1890 = 100)</p>
+      <svg class="scene-svg" width="1180" height="530" viewBox="0 0 1180 530" role="img" aria-label="Indice reale dei prezzi delle case negli Stati Uniti, un punto per anno. Gli anni dal 1975 al 2000 in blu, con la linea della media 116,4 e la fascia media più o meno tre deviazioni standard. Dal 2001 i punti arancioni salgono e escono dalla fascia, fino a 194,8 nel 2006, dieci deviazioni standard sopra la media. Gli altri anni, dal 1950 al 1974 e dal 2007 al 2022, in grigio."></svg>
+      <aside class="notes">All'ingresso solo i punti blu, 1975–2000: «che cosa vedete?». Click 1: la media 116,4 e la fascia media ± 3 s, con s = 7,6, calcolate sui 26 anni blu. Click 2: gli anni dal 2001 al 2006 compaiono uno alla volta: «quando escono?» (dal 2002). Click 3: il 2006, 194,8, a 78,4 punti dalla media, cioè circa 10 s; poi in grigio gli altri anni, dal 1950 e fino al 2022: la caduta fino al 2012 e la risalita. Dati: indice reale di R. Shiller.</aside>
+    </section>
+
+    <!-- L1-04 · Čebyšëv -->
+    <section id="pellegrini-cebysev">
+      <p class="badge">Il 2006, letto con la probabilità</p>
+      <div class="cb-top fragment">
+        <p>$P\big(\lvert X-\mu\rvert\ge k\sigma\big)\le\dfrac{1}{k^2}\qquad k=\dfrac{194{,}8-116{,}4}{7{,}6}=\dfrac{78{,}4}{7{,}6}\approx10$</p>
+        <p class="cb-res">al più $1/100$, qualunque sia la distribuzione</p>
+      </div>
+      <div class="cb-ifs">
+        <p class="cb-if fragment"><span class="cb-tag">se</span>116,4 e 7,6 sono $\mu$ e $\sigma$?</p>
+        <p class="cb-if fragment"><span class="cb-tag">se</span>ogni anno è un'estrazione <b>indipendente</b> dalla <b>stessa distribuzione</b>?</p>
+      </div>
+      <aside class="notes">Click 1: Čebyšëv (Settimana 8), vale per ogni distribuzione con varianza finita; con una campana la probabilità sarebbe ancora molto più piccola. Click 2 e 3: le due ipotesi nascoste nel conto; sottolineale alla lavagna con due colori. La prima: 116,4 e 7,6 sono calcolati su 26 dati, con altri 26 anni sarebbero diversi: sono stime (con σ = 12 il 2006 sarebbe a sei deviazioni standard). La seconda: «la figura vi convince?». Risposta attesa: no, un anno caro segue un anno caro. La frase della Fed di Boston: i fatti sono indiscutibili, la logica no; il processo era cambiato, il ritorno non era garantito.</aside>
+    </section>
+
+    <!-- L1-05 · il ribaltamento -->
+    <section id="ribaltamento">
+      <p class="badge">Il ribaltamento</p>
+      <div class="rb-rows">
+        <p class="rb-row old"><b>modello</b><span class="rb-arrow">⟶</span><b>dati</b><small>Settimane 1–9</small></p>
+        <p class="rb-row new fragment"><b>dati</b><span class="rb-arrow">⟶</span><b>modello</b><small>da oggi</small></p>
+      </div>
+      <ol class="rb-q fragment">
+        <li>Quando una serie è un campione di una sola distribuzione?</li>
+        <li>Quanto sono incerte le stime?</li>
+        <li>Come si misura l'incertezza quando nessuna formula ci aiuta?</li>
+      </ol>
+      <aside class="notes">All'ingresso la freccia di sempre: conoscendo μ e σ, calcolavamo la probabilità dei dati. Click 1: Pellegrini fa il viaggio opposto, con 26 numeri ricava una media e una deviazione standard e giudica i dati nuovi: è la statistica. Click 2: le tre domande della settimana; leggile. La prima oggi, la seconda oggi e nella prossima lezione, la terza nella prossima lezione con il bootstrap.</aside>
+    </section>
+
+    <!-- L1-06 · sondaggio s10-1 (lancio) -->
+    <section id="sondaggio-1" class="sondaggio" data-poll="s10-1">
+      <p class="badge">Sondaggio · la risposta arriva tra qualche minuto</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Quale di queste serie si può trattare come un campione di <b>una sola distribuzione</b>?</p>
+          <svg class="scene-svg s10-tre" width="860" height="165" viewBox="0 0 860 165" role="img" aria-label="Tre serie mensili piccole, numerate: 1 il valore del S&amp;P 500, che sale e crolla due volte; 2 la sua variazione percentuale, che oscilla attorno a zero; 3 le notti negli alberghi italiani, con un picco ogni estate"></svg>
+          <ol class="sondaggio-opts long">
+            <li><span>1</span>Il valore mensile dell'S&amp;P 500</li>
+            <li><span>2</span>La variazione percentuale mensile dell'S&amp;P 500</li>
+            <li><span>3</span>Le notti mensili negli alberghi italiani</li>
+            <li><span>4</span>Tutte e tre</li>
+            <li><span>5</span>Nessuna</li>
+          </ol>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Lancia e non commentare. NON premere V: si rivela al minuto 32, sulla slide del duplicato, dopo il campione i.i.d. Risposta attesa: 2. Le serie sono vere: S&amp;P 500 1995–2008 (valore e variazione percentuale mensile), notti in strutture turistiche in Italia 2010–2019.</aside>
+    </section>
+
+    <!-- ───── Atto II · popolazione, campione, parametro e stima ───── -->
+
+    <!-- L1-07 · il sondaggio dei 34 -->
+    <section id="sondaggio-34">
+      <p class="badge">Un sondaggio in aula</p>
+      <h2 class="scene-title">Spostare la lezione dal martedì al mercoledì?</h2>
+      <div class="s34-count fragment">
+        <p>34 risposte: <b>24 sì</b>, <b>5 no</b>, <b>5 indifferenti</b></p>
+        <p class="s34-to">due indifferenti nel sì, tre nel no: <b>26 sì</b> e <b>8 no</b></p>
+      </div>
+      <div class="s34-model fragment">
+        <p>uno studente scelto a caso: $X=1$ se sì, $X=0$ se no</p>
+        <p>$X\sim\text{Bernoulli}(p)\qquad\mathbb{E}[X]=p\qquad\operatorname{Var}(X)=p(1-p)$</p>
+        <p class="s34-p">$p$ = la frazione di sì in <b>tutto il corso</b>: nessuno la conosce</p>
+      </div>
+      <aside class="notes">Click 1: i conteggi. Due indifferenti contati come sì, circa la metà, e tre come no, per avere una domanda a due risposte. «Che cosa vogliamo sapere: che cosa pensano i 34, o che cosa pensa tutto il corso?» Per i 34 basta contare; per tutti serve un modello. Click 2: il modello bernoulliano (Settimana 4). Le 34 risposte sono i valori di 34 variabili X₁, …, X₃₄.</aside>
+    </section>
+
+    <!-- L1-08 · il campione i.i.d. -->
+    <section id="campione-iid">
+      <p class="badge">Popolazione e campione</p>
+      <div class="ci-rows">
+        <p class="ci-row fragment"><span class="ci-lbl">popolazione</span>una distribuzione $F$<span class="ci-sub">tutti gli studenti del corso: $\text{Bernoulli}(p)$</span></p>
+        <p class="ci-row fragment"><span class="ci-lbl">campione</span>$X_1,\dots,X_n$ <b>i.i.d.</b> con distribuzione $F$<span class="ci-sub">indipendenti, e ciascuna come un'estrazione a caso dalla popolazione</span></p>
+        <p class="ci-row fragment"><span class="ci-lbl">valori osservati</span>$x_1,\dots,x_n$<span class="ci-sub">i numeri raccolti, quelli che il programma legge</span></p>
+      </div>
+      <aside class="notes">Una riga per click. Insisti su maiuscole e minuscole: Xᵢ è la variabile aleatoria, che prima del sondaggio può valere 0 o 1; xᵢ è il numero che lo studente i ha risposto. Perché le due ipotesi: legge dei grandi numeri e teorema del limite centrale valgono per variabili i.i.d.; un sondaggio fatto solo in prima fila, o con gli studenti d'accordo tra loro, non sarebbe un campione. Una serie storica è un campione solo se ogni valore viene dalla stessa distribuzione e non dipende dai precedenti: torniamo al sondaggio delle tre serie.</aside>
+    </section>
+
+    <!-- L1-08b · sondaggio s10-1 (rivelazione) -->
+    <section id="sondaggio-1-rivela" class="sondaggio rivela" data-poll="s10-1">
+      <p class="badge">Sondaggio · rivelazione (V)</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Quale di queste serie si può trattare come un campione di <b>una sola distribuzione</b>?</p>
+          <ol class="sondaggio-opts long">
+            <li><span>1</span>Il valore mensile dell'S&amp;P 500</li>
+            <li><span>2</span>La variazione percentuale mensile dell'S&amp;P 500</li>
+            <li><span>3</span>Le notti mensili negli alberghi italiani</li>
+            <li><span>4</span>Tutte e tre</li>
+            <li><span>5</span>Nessuna</li>
+          </ol>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Premi V. Risposta attesa 2; i motivi nella slide seguente. La 1 viene da «sono 168 numeri, quindi un campione»: la quantità non è l'ipotesi. La 3 da «ogni anno si ripete uguale»: la regolarità non è indipendenza. La 4 per lo stesso motivo della 1. La 5 da chi pensa che nessun dato reale sia mai i.i.d.: buona obiezione, la risposta è «con buona approssimazione».</aside>
+    </section>
+
+    <!-- L1-09 · le tre serie, i motivi -->
+    <section id="tre-serie-rivela">
+      <p class="badge">Le tre serie</p>
+      <svg class="scene-svg" width="1180" height="470" viewBox="0 0 1180 470" role="img" aria-label="Le tre serie affiancate. Sotto la prima: correlazione 0,97 tra mesi vicini, non è un campione. Sotto la terza: agosto non è febbraio, non è un campione. Sotto la seconda, che si illumina in verde: correlazione 0,11, quasi nessuna memoria, è un campione con buona approssimazione."></svg>
+      <aside class="notes">Un motivo per click. (1) Il valore dell'indice sale per anni, crolla, risale: ogni mese vale quasi quanto il precedente, correlazione 0,97. (2) Le notti negli alberghi: ogni agosto un picco, ogni gennaio un minimo; il mese dell'anno cambia la distribuzione. (3) La variazione percentuale, il rendimento: oscilla attorno a zero con la stessa ampiezza, senza stagioni, correlazione 0,11. È un campione con buona approssimazione: 168 estrazioni, media circa 0,5%, deviazione standard circa 4,4%. I dati di partenza della 1 e della 2 sono gli stessi: cambia la domanda, sui livelli o sulle variazioni.</aside>
+    </section>
+
+    <!-- L1-10 · la terna -->
+    <section id="terna">
+      <p class="badge">Parametro, stimatore, stima</p>
+      <div class="tn-grid">
+        <div class="tn-card par fragment"><p class="tn-h">parametro</p><p class="tn-s">$p$</p><p class="tn-d">fisso, ignoto</p></div>
+        <div class="tn-card est fragment"><p class="tn-h">stimatore</p><p class="tn-s">$\bar X_{34}=\dfrac{X_1+\cdots+X_{34}}{34}$</p><p class="tn-d">una variabile aleatoria</p></div>
+        <div class="tn-card sti fragment"><p class="tn-h">stima</p><p class="tn-s">$\hat p=\dfrac{26}{34}\approx0{,}765$</p><p class="tn-d">il valore che ha preso</p></div>
+      </div>
+      <aside class="notes">Una colonna per click; la terna resta alla lavagna, colonna sinistra, per tutta la lezione. Parametro: un numero della popolazione, cioè di F. Statistica: una funzione del campione; quando la usiamo per avvicinarci a un parametro la chiamiamo stimatore. Lo stimatore può valere 0, 1/34, …, 1: prima dei dati non sappiamo quanto varrà. La stima ha il cappello: «p cappello». Altri esempi a voce: Bortkiewicz (λ, la media dei conteggi, 0,61); Pellegrini (μ, la media dei 26 anni, 116,4); Pearson e Lee (ρ, r, 0,51).</aside>
+    </section>
+
+    <!-- L1-11 · sondaggio s10-2 -->
+    <section id="sondaggio-2" class="sondaggio" data-poll="s10-2">
+      <p class="badge">Sondaggio</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Nel sondaggio, <b>26/34 ≈ 0,765</b> è…</p>
+          <ol class="sondaggio-opts">
+            <li><span>1</span>Il parametro p</li>
+            <li><span>2</span>Una stima di p</li>
+            <li><span>3</span>Lo stimatore di p</li>
+            <li><span>4</span>La varianza delle risposte</li>
+          </ol>
+          <p class="sondaggio-hint">Inquadra il QR · voto anonimo, uno per telefono</p>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Due minuti, poi V. Risposta attesa 2. La 1 è l'errore centrale: il numero osservato preso per il valore vero. La 3 è sottile e utile da discutere: lo stimatore è la variabile aleatoria X̄₃₄, 0,765 è il valore che ha preso. La 4 confonde media e varianza di una bernoulliana.</aside>
+    </section>
+
+    <!-- ───── Atto III · quanto ci si può fidare di una stima ───── -->
+
+    <!-- L1-12 · le stime ballano -->
+    <section id="stime-ballano">
+      <p class="badge">Quanto ci si può fidare di una stima?</p>
+      <p class="sb-line fragment">oggi <b>0,765</b> · un collega domani, con altri 34 studenti: <b>0,71? 0,82?</b></p>
+      <p class="sb-key fragment">lo stimatore è una variabile aleatoria: <b>le stime ballano</b></p>
+      <div class="sb-two fragment">
+        <p><b>ballano attorno al valore giusto?</b><span class="sb-sub">stimatori corretti</span></p>
+        <p><b>quanto ballano?</b><span class="sb-sub">per la media: $\sigma/\sqrt n$ (Settimana 8)</span></p>
+      </div>
+      <aside class="notes">Click 1: se il docente avesse rifatto il sondaggio il giorno dopo con altri 34 studenti scelti a caso, avrebbe ottenuto un altro numero. Non per un errore nei conti: cambia il campione, cambiano le risposte. Click 2: la frase chiave, alla lavagna sotto la terna. Click 3: le due domande, che sono il programma dell'Atto III. A voce la sosta su Pearson e Lee: altre 1078 famiglie avrebbero dato ancora r = 0,51? Probabilmente no, 0,49 o 0,53: anche r balla (nella prossima lezione misureremo quanto, circa 0,02).</aside>
+    </section>
+
+    <!-- L1-13 · controllo c1 -->
+    <section id="sondaggio-c1" class="sondaggio" data-poll="s10-c1">
+      <p class="badge">Controllo comprensione</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Come va con <b>campione, parametro, stimatore e stima</b>?</p>
+          <ol class="sondaggio-opts">
+            <li><span>1</span>Ho capito e saprei rifarlo</li>
+            <li><span>2</span>Ho capito a metà / ho dubbi</li>
+            <li><span>3</span>Mi sono perso</li>
+          </ol>
+          <p class="sondaggio-hint">Inquadra il QR · voto anonimo · risultato immediato</p>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Un minuto, rivelazione immediata (V). Se 2 + 3 superano un terzo, rifai la terna alla lavagna con il caso di Pellegrini (μ, la media dei 26 anni, 116,4) prima della moneta.</aside>
+    </section>
+
+    <!-- L1-14 · la moneta lanciata due volte -->
+    <section id="moneta">
+      <p class="badge">Perché $n-1$? Una moneta lanciata due volte</p>
+      <p class="mn-lead">1 testa, 0 croce: $\mu=\tfrac12$, $\sigma^2=\tfrac14$ · quattro campioni, ciascuno con probabilità $\tfrac14$</p>
+      <table class="s10-table mn-table">
+        <thead><tr><th>campione</th><th>media</th><th>somma dei quadrati<small>degli scarti dalla media</small></th><th>diviso per $n=2$</th><th>diviso per $n-1=1$</th></tr></thead>
+        <tbody>
+          <tr class="fragment"><th>(0, 0)</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr class="fragment"><th>(0, 1)</th><td>1/2</td><td>1/2</td><td>1/4</td><td>1/2</td></tr>
+          <tr class="fragment"><th>(1, 0)</th><td>1/2</td><td>1/2</td><td>1/4</td><td>1/2</td></tr>
+          <tr class="fragment"><th>(1, 1)</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr class="mn-avg"><th>media</th><td></td><td></td><td class="mn-bad fragment">1/8</td><td class="mn-ok fragment">1/4</td></tr>
+        </tbody>
+      </table>
+      <aside class="notes">Una riga per click; i conti li fa la classe. Alla riga (0, 0): la media del campione è 0 e sembra che non ci sia variabilità, mentre dalla media vera 1/2 i due valori distano 1/2. Click 5: la media della colonna /n, pesata con 1/4: 1/8, la metà della varianza vera (rosso). Click 6: la colonna /(n − 1): 1/4, esatta (verde). Perché: gli scarti sono misurati dalla media del campione, che sta in mezzo ai dati, quindi la somma dei quadrati è un po' più piccola che dalla media vera; dividere per n − 1 compensa. La tabella resta alla lavagna, colonna centrale.</aside>
+    </section>
+
+    <!-- L1-15 · la varianza campionaria -->
+    <section id="varianza-campionaria">
+      <p class="badge">Stimatore corretto e varianza campionaria</p>
+      <p class="vc-def">stimatore <b>corretto</b>: $\;\mathbb{E}[T]=\theta$</p>
+      <div class="s10-box s10-mid">$$S^2=\frac{1}{n-1}\sum_{i=1}^n\big(X_i-\bar X_n\big)^2$$</div>
+      <p class="vc-line fragment">$S=\sqrt{S^2}$: deviazione standard campionaria · con i dati, $s^2$ e $s$</p>
+      <p class="vc-line fragment">$\mathbb{E}[S^2]=\sigma^2$ per ogni distribuzione con varianza finita: <b>corretto</b></p>
+      <p class="vc-warn fragment">Attenzione: nelle Settimane 8 e 9, $S_n$ era la <b>somma</b>&nbsp;$X_1+\cdots+X_n$</p>
+      <aside class="notes">All'ingresso la definizione di stimatore corretto (θ è un parametro qualsiasi) e la formula: le singole stime sbagliano, ma non pendono da nessuna parte; corretto non vuol dire preciso. La media campionaria è corretta per μ, per la linearità. Click 1: la radice e le minuscole. Click 2: vale in generale, la dimostrazione è nel riquadro della dispensa e non è richiesta; con 1000 dati la differenza tra n e n − 1 è uno 0,1%. Click 3: la confusione di lettere. Il calcolo di s² per il sondaggio lo fanno loro nell'esercizio B.</aside>
+    </section>
+
+    <!-- L1-16 · Esercizio A -->
+    <section id="es-quanti-studenti">
+      <p class="badge">Esercizio · a coppie</p>
+      <div class="e4-wrap">
+        <div class="dv-ex">
+          <p>Nel sondaggio la vera deviazione standard di una risposta è $\sigma=0{,}4$.</p>
+          <p>Quanti studenti servono perché la frazione di sì cada entro <b>0,05</b> dal valore vero con probabilità del <b>95%</b>?</p>
+          <p class="fragment" data-fragment-index="2">$2\,\Phi\big(0{,}125\sqrt n\big)-1=0{,}95\;\Rightarrow\;\Phi\big(0{,}125\sqrt n\big)=0{,}975$</p>
+          <p class="fragment" data-fragment-index="3">$0{,}125\sqrt n=1{,}96,\;\sqrt n=15{,}68,\;n=245{,}9\;\Rightarrow$ <b>246</b> studenti</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer di 4′. Ai bloccati: «è il problema delle 62 esecuzioni: che cosa cambia?». Click 2–3: la soluzione, poi 3 minuti di correzione alla lavagna. Il ragionamento: per il teorema del limite centrale X̄ₙ è circa normale con media p e deviazione standard 0,4/√n; si standardizza la doppia disuguaglianza. Errori attesi: Φ(z) = 0,95, quindi z = 1,645 e n = 173; dimenticare il quadrato (n = 15,7); arrotondare per difetto a 245.</aside>
+    </section>
+
+    <!-- L1-17 · generalizziamo -->
+    <section id="generalizziamo">
+      <p class="badge">Generalizziamo: la distanza $K$</p>
+      <div class="s10-grid">
+        <svg class="scene-svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-label="La densità normale della media campionaria, centrata sul valore vero mu; l'area centrale tra mu meno K e mu più K colorata, con probabilità 1 meno alfa; fuori, alfa mezzi per parte"></svg>
+        <div class="s10-side">
+          <p class="dim gz-s1">$P\big(\mu-K&lt;\bar X_n&lt;\mu+K\big)$<br>$=1-\alpha$</p>
+          <p class="dim gz-s2">standardizzo: $\;\Phi(z)=1-\dfrac{\alpha}{2}$<br><span class="muted">al 95%: $z=1{,}96$</span></p>
+          <p class="dim gz-s3 gz-k">$K=z\,\dfrac{\sigma}{\sqrt n}$</p>
+        </div>
+      </div>
+      <aside class="notes">Riparti dall'esercizio A con le lettere: μ al posto di p, σ al posto di 0,4, K al posto di 0,05. All'ingresso la campana di X̄ₙ, centrata sul valore vero. Click 1: la zona colorata e la frase con 1 − α. Click 2: si sottrae μ, si divide per σ/√n (positivo, i versi non cambiano), al centro c'è la media standardizzata, circa N(0, 1): 2Φ(c) − 1 = 1 − α, quindi Φ(c) = 1 − α/2, e c è il valore z della tabella. Click 3: K = zσ/√n. Controllo con il sondaggio: 1,96 · 0,4/√246 ≈ 0,05, la stessa relazione letta nei due versi.</aside>
+    </section>
+
+    <!-- L1-18 · l'inversione -->
+    <section id="inversione">
+      <p class="badge">La stessa distanza, letta al contrario</p>
+      <div class="s10-grid">
+        <svg class="scene-svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-label="In alto la campana della media campionaria con la zona del 95% tra mu meno K e mu più K. Sotto, cinque campioni, ciascuno con il suo intervallo largo K da ogni parte della propria media: quattro, blu, contengono mu; il quinto, rosso, ha la media fuori dalla zona e non contiene mu."></svg>
+        <div class="s10-side">
+          <p class="dim iv-s1">$\lvert\bar X_n-\mu\rvert&lt;K$<br>⟺&nbsp;$\lvert\mu-\bar X_n\rvert&lt;K$</p>
+          <p class="dim iv-s2 iv-box">$P\big(\bar X_n-K&lt;\mu&lt;\bar X_n+K\big)$<br>$=1-\alpha$<br>con i dati: $\;\bar x\pm z\,\sigma/\sqrt n$</p>
+          <p class="dim iv-s3 iv-names"><b>intervallo di confidenza</b><br><b>livello</b> $1-\alpha$ · <b>valore critico</b> $z$<br>$\alpha$: probabilità di mancare $\mu$</p>
+        </div>
+      </div>
+      <aside class="notes">All'ingresso la campana con la zona del 95%. Click 1–5: cinque campioni, ciascuno con il suo intervallo x̄ ± K; il quinto ha la media fuori dalla zona e il suo intervallo non contiene μ (rosso). Ogni volta: «contiene μ?». A fianco, al click 1: la distanza tra due numeri non dipende da chi guardi per primo. Click 6: le due disuguaglianze spostando i termini, e la formula con i dati. Click 7: i nomi; la stima x̄ è la stima puntuale, l'intervallo la stima intervallare. Domanda: «chi è fisso? chi è aleatorio?». μ è fisso; aleatori sono gli estremi, prima dei dati. Il 95% riguarda la procedura: ne riparliamo nella prossima lezione.</aside>
+    </section>
+
+    <!-- L1-19 · l'errore standard -->
+    <section id="errore-standard">
+      <p class="badge">Quando $\sigma$ non è nota: l'errore standard</p>
+      <p class="es-sub fragment">$\dfrac{\sigma}{\sqrt n}\;\longrightarrow\;\dfrac{s}{\sqrt n}$ <span class="muted">($s$ calcolata dividendo per $n-1$)</span></p>
+      <div class="es-def fragment"><b>Errore standard</b> &nbsp;$\operatorname{SE}=\dfrac{s}{\sqrt n}$<br>la stima della deviazione standard della media campionaria</div>
+      <div class="es-nb fragment"><span class="es-nb-h">Nota bene</span>$\bar x\pm z\cdot\operatorname{SE}$: con SE al posto di $\sigma/\sqrt n$, <b>il valore critico $z$ non è più quello della normale</b></div>
+      <p class="es-line fragment">$s$ descrive i <b>dati</b> · SE descrive la <b>stima</b></p>
+      <p class="es-line fragment">per dimezzare SE: <b>quattro volte</b> i dati</p>
+      <aside class="notes">Click 1: σ quasi mai la conosciamo (nel sondaggio è √(p(1 − p)), e p è ciò che cerchiamo): mettiamo s al posto di σ. Click 2: il nome. Ogni stimatore ha il suo errore standard; nel corso, senza precisare, è quello della media, ed è l'unica formula; vale anche per una proporzione. Click 3: il riquadro «Nota bene» della dispensa, leggilo ad alta voce: con SE, quale z? Lascia la domanda aperta: la risposta è dopo il controllo. Click 4: s non scende con più dati, SE sì, come 1/√n. Click 5: la tassa della radice. Non fare il calcolo del sondaggio: è l'esercizio B.</aside>
+    </section>
+
+    <!-- L1-20 · controllo c2 -->
+    <section id="sondaggio-c2" class="sondaggio" data-poll="s10-c2">
+      <p class="badge">Controllo comprensione</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Come va con l'<b>intervallo di confidenza</b> e l'<b>errore standard</b>?</p>
+          <ol class="sondaggio-opts">
+            <li><span>1</span>Ho capito e saprei rifarlo</li>
+            <li><span>2</span>Ho capito a metà / ho dubbi</li>
+            <li><span>3</span>Mi sono perso</li>
+          </ol>
+          <p class="sondaggio-hint">Inquadra il QR · voto anonimo · risultato immediato</p>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Un minuto, rivelazione immediata (V). Se più di un terzo sceglie 2 o 3, torna alla slide dei cinque intervalli prima dell'esercizio B e accorcia la sua correzione.</aside>
+    </section>
+
+    <!-- L1-21 · t di Student -->
+    <section id="t-student">
+      <p class="badge">Con $s$ al posto di $\sigma$</p>
+      <h2 class="scene-title">Quale $z$ con l'errore standard?</h2>
+      <div class="ts-rows">
+        <p class="ts-row fragment">$Z=\dfrac{\bar X_n-\mu}{\sigma/\sqrt n}\approx\mathcal N(0,1)$<span class="ts-note">teorema del limite centrale: 68–95–99,7, e 1,96 per il 95%</span></p>
+        <p class="ts-row fragment">$T=\dfrac{\bar X_n-\mu}{\color{#fb923c}\boxed{S/\sqrt n}}$<span class="ts-note"><b class="model">il denominatore balla anche lui</b></span></p>
+        <p class="ts-t fragment"><b>Non</b> è normale: è la distribuzione <b>$t$ di Student</b>&nbsp;<span class="muted">(Gosset, 1908)</span></p>
+      </div>
+      <aside class="notes">Click 1: con σ nota, al centro della doppia disuguaglianza c'era Z, circa normale standard: da qui 1,96 e la regola 68–95–99,7. Click 2: con S al posto di σ cambia anche il denominatore, perché S è uno stimatore e le sue stime ballano. «Quando s viene piccola per caso, l'intervallo è troppo stretto.» Click 3: T ha una distribuzione a campana, simile, ma più larga: la t di Student. Gosset in una riga: un chimico della Guinness, nel 1908; la storia è nella Lettura A, a casa.</aside>
+    </section>
+
+    <!-- L1-22 · un intervallo più largo -->
+    <section id="piu-largo">
+      <p class="badge">La conseguenza: un intervallo più largo</p>
+      <div class="pl-lines">
+        <p class="pl-l1"><b class="red">$s$ piccola per caso</b> ⟶ intervallo troppo stretto ⟶ manca $\mu$</p>
+        <p class="pl-l2"><b>$s$ grande</b> ⟶ intervallo più largo, ma non compensa</p>
+        <p class="pl-l3">con 1,96: <b class="red">meno del 95%</b></p>
+      </div>
+      <div class="pl-bars">
+        <svg class="scene-svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Quattro barre orizzontali, per n uguale a 4, 10, 34 e 100, lunghe quanto il valore critico giusto per il 95%. La parte fino a 1,96 è grigia, l'eccesso è arancione: molto lungo per n = 4, più corto per n = 10, quasi nullo per n = 34 e n = 100."></svg>
+        <p class="pl-side">l'<b class="model">eccesso</b> diminuisce<br>al crescere di $n$</p>
+      </div>
+      <p class="pl-end">Con $s$ la regola 68–95–99,7 non vale: il valore critico è <b>più grande</b>, e viene dalla tabella della $t$</p>
+      <aside class="notes">Click 1: perché con 1,96 si copre meno del 95%. Nei campioni in cui s viene piccola per caso, l'intervallo è troppo stretto e manca μ; in quelli in cui viene grande, l'intervallo è più largo, ma con σ conteneva μ già quasi sempre e allargarlo fa guadagnare poco: non compensa. Click 2: il rimedio è un valore critico più grande, cioè un intervallo più largo. Le barre sono lunghe quanto il valore critico giusto; la parte arancione è l'eccesso rispetto a 1,96: con pochi dati s balla molto e bisogna allargare parecchio; con un centinaio di dati s è quasi σ e il valore critico è praticamente 1,96. Niente numeri: se chiedono di quanto, 3,18 con 4 dati, 2,26 con 10, 2,03 con 34. Click 3: «non studiamo la t: ricordate solo che con pochi dati 1,96 non basta, e serve un intervallo più largo».</aside>
+    </section>
+
+    <!-- L1-23 · Esercizio B -->
+    <section id="es-intervallo">
+      <p class="badge">Esercizio · a coppie</p>
+      <div class="e4-wrap">
+        <div class="dv-ex ei-ex">
+          <p>Nel sondaggio: <b>26 sì</b> (1) e <b>8 no</b> (0) su 34.</p>
+          <ol class="dv-steps">
+            <li>$\bar x$, $s^2$ con $n-1$, $s$ e l'errore standard?</li>
+            <li>Scrivi «stima ± errore standard».</li>
+            <li>Con 34 dati il valore critico della $t$ per il 95% è <b>2,03</b>: l'intervallo? E con 1,96?</li>
+            <li>La maggioranza preferiva spostare la lezione?</li>
+          </ol>
+          <p class="fragment" data-fragment-index="2">1. $\bar x=0{,}765,\;s^2=0{,}185,\;s=0{,}431,\;\operatorname{SE}=0{,}431/\sqrt{34}=0{,}074$</p>
+          <p class="fragment" data-fragment-index="3">2. $0{,}76\pm0{,}074$: 0,074 descrive la stima, non le risposte</p>
+          <p class="fragment" data-fragment-index="4">3. $0{,}765\pm2{,}03\cdot0{,}074=[0{,}61;\,0{,}92]$ · con 1,96: $[0{,}62;\,0{,}91]$</p>
+          <p class="fragment" data-fragment-index="5">4. Sì: anche l'estremo inferiore sta sopra 0,5</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="6" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer di 6′. Ai bloccati: «gli scarti sono solo due: 0,235 e −0,765». s² = (26 · 0,235² + 8 · 0,765²)/33. Click 2–5: la soluzione, 4 minuti di correzione. Far dire a voce che 0,431 descrive le risposte e 0,074 descrive la stima, circa √34 ≈ 5,8 volte più piccolo. Con 34 dati la differenza tra 2,03 e 1,96 sposta gli estremi di un centesimo. Errori attesi: usare s come errore standard (0,765 ± 0,43); dividere per n invece che per √n (0,013); usare 1,96 «perché è il 95%»; leggere 0,76 ± 0,074 come un intervallo al 68%.</aside>
+    </section>
+
+    <!-- L1-24 (S) · Esercizio C -->
+    <section id="es-sony">
+      <p class="badge">Esercizio · a gruppi di tre</p>
+      <div class="e4-wrap">
+        <div class="dv-ex sy-ex">
+          <p>Sony, fine anni '70: lo stesso televisore in Giappone e a San Diego, tolleranza ±5. Voto A se entro ±5/3. Su 1000 televisori per fabbrica (dati ricostruiti): A a <b>683</b> giapponesi e a <b>337</b> americani.</p>
+          <ol class="dv-steps sy-steps">
+            <li>Proporzioni ed errori standard? <span class="fragment sy-a" data-fragment-index="2">0,683 e 0,337; SE ≈ 0,015 per entrambe</span></li>
+            <li>P(A) con la normale, σ = 5/3? Con l'uniforme tra −5 e 5? <span class="fragment sy-a" data-fragment-index="3">0,683 · 1/3</span></li>
+            <li>Le stime sono compatibili con i modelli? <span class="fragment sy-a" data-fragment-index="4">sì: 0,337 dista da 0,333 meno di ⅓ di SE</span></li>
+            <li>Giappone: 3 su 1000 fuori tolleranza. SE? <span class="fragment sy-a" data-fragment-index="5">0,3% ± 0,17%</span></li>
+          </ol>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="9" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
+      <aside class="notes">(S) Se lo salti, a casa: è l'esercizio 4 della dispensa. Di' chiaramente che i dati sono ricostruiti. Click 1: timer di 9′. Click 2–5: una risposta per click, 5 minuti di correzione; il punto 2 per l'uniforme si fa con un disegno: l'intervallo da −5/3 a 5/3 è un terzo di quello da −5 a 5. La normale entro una σ: Φ(1) − Φ(−1) ≈ 0,683. Punto 4: s ≈ 0,055, SE ≈ 0,0017, compatibile con lo 0,27% che una normale lascia fuori da ±3σ. San Diego scartava o ritarava a mano i pezzi fuori tolleranza, ma metà dei suoi televisori era lontana dal centro. Errori attesi: per l'uniforme usare la regola 68–95–99,7; leggere «0 scarti a San Diego» come processo migliore.</aside>
+    </section>
+
+    <!-- L1-25 · uscita -->
+    <section id="uscita-1">
+      <p class="badge">Domanda d'uscita</p>
+      <p class="ux-q">Un collega ha misurato 9 tempi: media 2,1 s, $s=0{,}3$ s. Scrive:<br>«il tempo medio vero è tra 1,9 e 2,3 s con probabilità del 95%».<br>Che cosa ha fatto bene e che cosa no?</p>
+      <p class="ux-a fragment">SE = 0,1 e 2,1 ± 0,2 sono due errori standard. Ma con 9 dati e $s$ il valore critico è più grande di 1,96: l'intervallo va allargato.</p>
+      <p class="ux-b fragment">E «con probabilità del 95%»? Ne parliamo la prossima volta.</p>
+      <p class="ux-home">A casa: dispensa, Atti I–III · esercizi 1–5<br>Prossima lezione: Efron, il bootstrap e che cosa vuol dire «al 95%»</p>
+      <aside class="notes">Due risposte a voce, poi click 1. Per te: la t con 8 gradi di libertà dà circa 2,31; agli studenti basta «più largo». Click 2: la frase «con probabilità del 95%» resta una domanda aperta per la prossima lezione. Anche se sei in ritardo, fai la domanda in un minuto. Chiudi entro le 10:45.</aside>
+    </section>
+
+  </div></div>
+  <script src="../../assets/slides/scene.js"></script>
+  <script src="../../assets/sondaggi.js"></script>
+  <script src="../../assets/slides/sondaggio.js"></script>
+  <script src="js/dati.js"></script>
+  <script src="js/comuni.js"></script>
+  <script src="js/lezione1.js"></script>
+  <script>PSIDeck.start({ onReady: function (deck) { PSISondaggio.bind(deck); S10.timers(deck); } });</script>
+</body>
+</html>

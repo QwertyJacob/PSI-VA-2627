@@ -341,25 +341,25 @@
       <div class="ts-rows">
         <p class="ts-row fragment">$Z=\dfrac{\bar X_n-\mu}{\sigma/\sqrt n}\approx\mathcal N(0,1)$<span class="ts-note">teorema del limite centrale: 68–95–99,7, e 1,96 per il 95%</span></p>
         <p class="ts-row fragment">$T=\dfrac{\bar X_n-\mu}{\color{#fb923c}\boxed{S/\sqrt n}}$<span class="ts-note"><b class="model">il denominatore balla anche lui</b></span></p>
-        <p class="ts-t fragment"><b>Non</b> è normale: è la distribuzione <b>$t$ di Student</b>&nbsp;<span class="muted">(Gosset, 1908)</span></p>
+        <p class="ts-t fragment"><b>Non</b> è normale: è la <b>$t$ di Student</b>, una campana più larga&nbsp;<span class="muted">(Gosset, 1908)</span></p>
       </div>
-      <aside class="notes">Click 1: con σ nota, al centro della doppia disuguaglianza c'era Z, circa normale standard: da qui 1,96 e la regola 68–95–99,7. Click 2: con S al posto di σ cambia anche il denominatore, perché S è uno stimatore e le sue stime ballano. «Quando s viene piccola per caso, l'intervallo è troppo stretto.» Click 3: T ha una distribuzione a campana, simile, ma più larga: la t di Student. Gosset in una riga: un chimico della Guinness, nel 1908; la storia è nella Lettura A, a casa.</aside>
+      <aside class="notes">Click 1: con σ nota, al centro della doppia disuguaglianza c'era Z, circa normale standard: da qui 1,96 e la regola 68–95–99,7. Click 2: con S al posto di σ cambia anche il denominatore, perché S è uno stimatore e le sue stime ballano. T è quindi un'altra variabile aleatoria, con un'altra distribuzione. Click 3: è la t di Student, una campana simmetrica come la normale, ma più larga. Perché più larga, in una frase: quando s viene piccola per caso si divide per un numero piccolo e T viene grande, e sono questi campioni ad allargare la campana. Ce n'è una per ogni n: con pochi dati è molto più larga della normale, con un centinaio di dati è praticamente la normale. Gosset in una riga: un chimico della Guinness, nel 1908; la storia è nella Lettura A, a casa.</aside>
     </section>
 
     <!-- L1-22 · un intervallo più largo -->
     <section id="piu-largo">
-      <p class="badge">La conseguenza: un intervallo più largo</p>
+      <p class="badge">La conseguenza: un altro valore critico</p>
       <div class="pl-lines">
-        <p class="pl-l1"><b class="red">$s$ piccola per caso</b> ⟶ intervallo troppo stretto ⟶ manca $\mu$</p>
-        <p class="pl-l2"><b>$s$ grande</b> ⟶ intervallo più largo, ma non compensa</p>
-        <p class="pl-l3">con 1,96: <b class="red">meno del 95%</b></p>
+        <p class="pl-l1">stesso livello, 95%, ma <b class="model">un'altra distribuzione</b>: la $t$</p>
+        <p class="pl-l2">la $t$ è più larga ⟶ la soglia che lascia fuori il 5% sta <b>oltre 1,96</b></p>
+        <p class="pl-l3">con 1,96 e pochi dati: <b class="red">meno del 95%</b></p>
       </div>
       <div class="pl-bars">
         <svg class="scene-svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Quattro barre orizzontali, per n uguale a 4, 10, 34 e 100, lunghe quanto il valore critico giusto per il 95%. La parte fino a 1,96 è grigia, l'eccesso è arancione: molto lungo per n = 4, più corto per n = 10, quasi nullo per n = 34 e n = 100."></svg>
         <p class="pl-side">l'<b class="model">eccesso</b> diminuisce<br>al crescere di $n$</p>
       </div>
-      <p class="pl-end">Con $s$ la regola 68–95–99,7 non vale: il valore critico è <b>più grande</b>, e viene dalla tabella della $t$</p>
-      <aside class="notes">Click 1: perché con 1,96 si copre meno del 95%. Nei campioni in cui s viene piccola per caso, l'intervallo è troppo stretto e manca μ; in quelli in cui viene grande, l'intervallo è più largo, ma con σ conteneva μ già quasi sempre e allargarlo fa guadagnare poco: non compensa. Click 2: il rimedio è un valore critico più grande, cioè un intervallo più largo. Le barre sono lunghe quanto il valore critico giusto; la parte arancione è l'eccesso rispetto a 1,96: con pochi dati s balla molto e bisogna allargare parecchio; con un centinaio di dati s è quasi σ e il valore critico è praticamente 1,96. Niente numeri: se chiedono di quanto, 3,18 con 4 dati, 2,26 con 10, 2,03 con 34. Click 3: «non studiamo la t: ricordate solo che con pochi dati 1,96 non basta, e serve un intervallo più largo».</aside>
+      <p class="pl-end">Con $s$ la regola 68–95–99,7 non vale: a parità di livello il valore critico è <b>più grande</b>, e viene dalla tabella della $t$</p>
+      <aside class="notes">Click 1: il messaggio è uno solo. Il livello resta il 95%, ma T segue un'altra distribuzione, quindi serve un altro valore critico. Il valore critico al 95% è la soglia che lascia fuori il 5%, metà per parte; la t è più larga della normale, quindi quella soglia sta oltre 1,96. Se si tenesse 1,96 con pochi dati, l'intervallo sarebbe troppo stretto e conterrebbe μ meno del 95% delle volte. Click 2: a parità di livello, dunque, un valore critico più grande, cioè un intervallo più largo. Le barre sono lunghe quanto il valore critico giusto; la parte arancione è l'eccesso rispetto a 1,96: con pochi dati s balla molto e bisogna allargare parecchio; con un centinaio di dati s è quasi σ e il valore critico è praticamente 1,96. Niente numeri: se chiedono di quanto, 3,18 con 4 dati, 2,26 con 10, 2,03 con 34. Click 3: «non studiamo la t: ricordate solo che con pochi dati 1,96 non basta, e serve un intervallo più largo».</aside>
     </section>
 
     <!-- L1-23 · Esercizio B -->

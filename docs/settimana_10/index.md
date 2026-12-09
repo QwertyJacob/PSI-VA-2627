@@ -304,7 +304,7 @@ Lanciamo due volte una moneta equilibrata e scriviamo 1 per testa e 0 per croce.
 | $(1,0)$ | 1/2 | 1/2 | 1/4 | 1/2 |
 | $(1,1)$ | 1 | 0 | 0 | 0 |
 
-Facciamo ora la media di ciascuna delle ultime due colonne, pesando ogni riga con la sua probabilità $1/4$. Dividendo per $n$ otteniamo $\frac14(0+\frac14+\frac14+0)=\frac18$, cioè la metà della varianza vera $1/4$. Dividendo per $n-1$ otteniamo $\frac14(0+\frac12+\frac12+0)=\frac14$, cioè esattamente la varianza vera. Il primo stimatore è distorto, il secondo è corretto.
+Facciamo ora la media di ciascuna delle ultime due colonne, pesando ogni riga con la sua probabilità $1/4$. Nella colonna "Diviso $n$" otteniamo $\frac14(0+\frac14+\frac14+0)=\frac18$, cioè la metà della varianza vera $1/4$. Invece nell'ultima colonna, "Dividendo per $n-1$" otteniamo $\frac14(0+\frac12+\frac12+0)=\frac14$, cioè esattamente la varianza vera. Il primo stimatore è distorto, il secondo è corretto.
 
 Perché dividere per $n$ sbaglia per difetto? Perché gli scarti sono misurati dalla media del campione e non dalla media vera. La media del campione sta, per costruzione, in mezzo ai dati: è il punto da cui i dati distano meno, nel senso della somma dei quadrati, come abbiamo visto nella [Settimana 7](../settimana_07/index.md#regressione). Quindi la somma dei quadrati degli scarti da $\bar x$ è sempre un po’ più piccola di quella che otterremmo con gli scarti da $\mu$. Nel caso $(0,0)$ si vede bene: la media del campione è 0 e sembra che non ci sia nessuna variabilità, mentre dalla media vera $1/2$ i due valori distano entrambi $1/2$. Dividere per un numero un po’ più piccolo, $n-1$ invece di $n$, compensa esattamente questa perdita. Si definisce quindi la **varianza campionaria** come
 
@@ -526,13 +526,13 @@ $$
 T=\frac{\bar X_n-\mu}{S/\sqrt n}.
 $$
 
-La differenza sta nel denominatore. In $Z$ il denominatore $\sigma/\sqrt n$ è un numero fisso, e da un campione all’altro cambia soltanto il numeratore. In $T$ cambia anche il denominatore, perché $S$ è uno stimatore, cioè una variabile aleatoria, e le sue stime ballano come tutte le altre. Quando per caso il campione dà una $s$ più piccola di $\sigma$, l’intervallo $\bar x\pm z\,s/\sqrt n$ viene più stretto del dovuto, e manca il valore vero più spesso di quanto succederebbe con $\sigma$. Per questo $T$ non è una normale standard: ha una distribuzione simile, a forma di campana, ma più larga, che si chiama **distribuzione $t$ di Student**. 
+La differenza sta nel denominatore. In $Z$ il denominatore $\sigma/\sqrt n$ è un numero fisso, e da un campione all’altro cambia soltanto il numeratore. In $T$ cambia anche il denominatore, perché $S$ è uno stimatore, cioè una variabile aleatoria, e le sue stime ballano come tutte le altre. $T$ è quindi una variabile aleatoria diversa da $Z$, e ha una distribuzione diversa: non è una normale standard. La sua distribuzione si chiama **distribuzione $t$ di Student**. Anche questa ha la forma di una campana simmetrica attorno a zero, ma è più larga della normale standard, cioè i valori lontani da zero sono più probabili. Il motivo si intuisce guardando il denominatore. Nei campioni in cui $s$ viene, per caso, più piccola di $\sigma$, si divide per un numero più piccolo, e $T$ viene più grande in valore assoluto: sono questi campioni ad allargare la campana.
 
-Che cosa vuol dire, in pratica? Con $\sigma$ nota, il valore critico 1,96 dava intervalli che contengono la media vera nel 95% dei campioni. Con $s$ al posto di $\sigma$, se teniamo 1,96, non è più così. Nei campioni in cui $s$ viene, per caso, più piccola di $\sigma$, l’intervallo viene troppo stretto e manca la media vera più spesso. Nei campioni in cui $s$ viene più grande, l’intervallo viene più largo, ma questo non compensa: anche con $\sigma$ l’intervallo conteneva la media vera quasi sempre, e allargarlo fa guadagnare poco. Alla fine, con 1,96, l’intervallo contiene la media vera meno spesso del 95% delle volte.
+La distribuzione $t$ non è una sola: ce n’è una per ogni dimensione del campione. Con pochi dati $s$ balla molto, e la campana è molto più larga della normale. Al crescere di $n$, $s$ si avvicina a $\sigma$, quindi $T$ si avvicina a $Z$, e la distribuzione $t$ si avvicina alla normale standard. Con un centinaio di dati o più le due distribuzioni sono praticamente uguali.
 
-Per tornare al 95% bisogna allargare l’intervallo, cioè mettere al posto di 1,96 un valore critico più grande. Questo valore non si legge nella tabella della normale, ma in quella della distribuzione $t$. Di quanto deve essere più grande dipende dal numero dei dati. Con pochi dati $s$ balla molto, capita spesso che venga troppo piccola, e bisogna allargare parecchio. Con più dati $s$ si avvicina a $\sigma$, e serve allargare di meno: l’eccesso del valore critico rispetto a 1,96 diminuisce al crescere di $n$. Con un centinaio di dati o più, $s$ è quasi uguale a $\sigma$, $T$ somiglia molto a una normale standard, e il valore critico è praticamente 1,96: la differenza non conta più.
+Che cosa cambia, in pratica? Cambia il valore critico. Il valore critico al 95% è la soglia che lascia fuori il 5% della distribuzione, metà a destra e metà a sinistra. Per la normale standard questa soglia è 1,96. La distribuzione $t$ è più larga, quindi la soglia che lascia fuori lo stesso 5% sta più lontano da zero: il valore critico è più grande di 1,96, e si legge nella tabella della distribuzione $t$ invece che in quella della normale. A parità di livello, dunque, con $s$ al posto di $\sigma$ l’intervallo viene più largo. Di quanto più largo dipende da $n$. Con pochi dati il valore critico è molto più grande di 1,96; l’eccesso rispetto a 1,96 diminuisce al crescere di $n$, e con un centinaio di dati o più non conta più. Se invece tenessimo 1,96 anche con pochi dati, l’intervallo verrebbe troppo stretto, e conterrebbe la media vera meno spesso del 95% delle volte.
 
-Non studieremo la distribuzione $t$ e le sue tabelle. Ci basta ricordare che, con $s$ al posto di $\sigma$, la regola 68–95–99,7 non vale: il valore critico giusto è più grande di quello della normale, tanto più quanto meno sono i dati. La storia di Gosset, e della simulazione fatta a mano con cui si convinse di avere ragione, è raccontata nella [Lettura A](#gosset), insieme a un laboratorio che la rifà al computer.
+Non studieremo la distribuzione $t$ e le sue tabelle. Ci basta ricordare che, con $s$ al posto di $\sigma$, la media standardizzata segue un’altra distribuzione, e quindi, a parità di livello, servono altri valori critici: più grandi di quelli della normale, tanto più quanto meno sono i dati. In particolare la regola 68–95–99,7 non vale più.
 
 Vediamolo nel sondaggio. Con 34 risposte il valore critico della $t$ per il 95% è circa 2,03, quindi l’intervallo di confidenza al 95% per $p$ è
 
@@ -595,7 +595,35 @@ La varianza campionaria indica quanto variano le preferenze dei singoli studenti
 
 Il bootstrap parametrico ha bisogno di un modello. Efron fa un passo in più: non serve nemmeno il modello, perché si può estrarre direttamente dai dati. Data la lista dei valori osservati $x_1,\dots,x_n$, consideriamo la distribuzione che dà probabilità $1/n$ a ciascuno di essi; se un valore compare due volte nella lista, riceve probabilità $2/n$. Si chiama **distribuzione empirica** del campione, si indica con $\hat F$, ed è la stima più semplice di $F$ che si possa fare: la popolazione «somiglia» al campione. Estrarre $n$ valori indipendenti da $\hat F$ vuol dire estrarre $n$ volte un valore a caso dalla lista dei dati, **rimettendolo ogni volta nella lista**. La nuova lista si chiama **campione bootstrap**; la statistica calcolata su un campione bootstrap si chiama **replica bootstrap**.
 
-Il procedimento ha gli stessi passi del parametrico, con una sola differenza: la popolazione finta del primo passo non è un modello con un parametro stimato, ma la distribuzione empirica, e quindi nel secondo passo si estrae dalla lista dei dati. È questo il bootstrap che useremo: da qui in poi, quando diciamo semplicemente **bootstrap**, senza aggettivi, intendiamo il bootstrap di Efron, come fanno quasi tutti i libri e i programmi di statistica. L’altro lo chiameremo sempre per esteso, bootstrap parametrico. Si parte dalla lista dei dati, $x_1,\dots,x_n$. Si estrae dalla lista, con reinserimento, un campione bootstrap di $n$ valori. Si calcola su di esso la statistica che interessa, la replica. Si ripete molte volte, $B$ volte, per esempio $B=10\,000$. La deviazione standard delle $B$ repliche è l’**errore standard bootstrap** della statistica. Lo schema a continuazione mette i due mondi uno sopra l’altro: in alto ciò che vorremmo fare e non possiamo, estrarre nuovi campioni dalla popolazione; in basso ciò che facciamo davvero.
+Il procedimento ha gli stessi passi del parametrico, con una sola differenza: la popolazione finta del primo passo non è un modello con un parametro stimato, ma la distribuzione empirica, e quindi nel secondo passo si estrae dalla lista dei dati. È questo il bootstrap che useremo: da qui in poi, quando diciamo semplicemente **bootstrap**, senza aggettivi, intendiamo il bootstrap di Efron, come fanno quasi tutti i libri e i programmi di statistica. L’altro lo chiameremo sempre per esteso, bootstrap parametrico. Si parte dalla lista dei dati, $x_1,\dots,x_n$. Si estrae dalla lista, con reinserimento, un campione bootstrap di $n$ valori. Si calcola su di esso la statistica che interessa, la replica. Si ripete molte volte, $B$ volte, per esempio $B=10\,000$. La deviazione standard delle $B$ repliche è l’**errore standard bootstrap** della statistica.
+
+!!! important "Il calcolo dell’errore standard bootstrap"
+
+    Le $B$ repliche sono $B$ numeri, e l’errore standard bootstrap è la loro deviazione standard campionaria. Si calcola esattamente come abbiamo calcolato $s$ nella sezione sull’[errore standard](#errore-standard), con una sola differenza: al posto dei dati $x_1,\dots,x_n$ ci sono le repliche. Indichiamo le repliche con $t^*_1,\dots,t^*_B$. L’asterisco ricorda che ciascuna è stata calcolata su un campione bootstrap e non sul campione vero. Il calcolo ha tre passi.
+
+    Il primo passo è la **media delle repliche**, che si indica con $\bar t^*$:
+
+    $$
+    \bar t^*=\frac{1}{B}\sum_{b=1}^{B}t^*_b .
+    $$
+
+    Questa media non è una stima migliore di quella calcolata sul campione vero, e non la sostituisce. Serve soltanto come centro rispetto a cui misurare quanto sono sparse le repliche.
+
+    Il secondo passo è la varianza campionaria delle repliche. Per ogni replica si calcola la distanza dalla media delle repliche e la si eleva al quadrato; poi si sommano i $B$ quadrati e si divide per $B-1$, come nella varianza campionaria dei dati:
+
+    $$
+    \frac{1}{B-1}\sum_{b=1}^{B}\big(t^*_b-\bar t^*\big)^2 .
+    $$
+
+    Il terzo passo è la radice quadrata della varianza delle repliche, che è l’errore standard bootstrap:
+
+    $$
+    \operatorname{SE}_{\text{boot}}=\sqrt{\frac{1}{B-1}\sum_{b=1}^{B}\big(t^*_b-\bar t^*\big)^2}.
+    $$
+
+    Dividere per $B-1$ o per $B$ non cambia quasi nulla: con $B=10\,000$ i due risultati differiscono di meno di un decimillesimo del loro valore.
+
+Lo schema a continuazione mette i due mondi uno sopra l’altro: in alto ciò che vorremmo fare e non possiamo, estrarre nuovi campioni dalla popolazione; in basso ciò che facciamo davvero.
 
 <figure markdown="0">
 <svg viewBox="0 0 580 300" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif;font-size:13px" role="img" aria-label="Schema a due righe. Riga in alto, il mondo vero: la popolazione F, sconosciuta, genera un campione di n valori, da cui si calcola la stima. Riga in basso, il mondo del bootstrap: il campione stesso, con probabilità uno su n per ogni valore, fa da popolazione e genera molti campioni bootstrap di n valori estratti con reinserimento; da ciascuno si calcola una replica della stima, e la dispersione delle repliche misura l’incertezza della stima.">
@@ -646,7 +674,7 @@ Il procedimento ha gli stessi passi del parametrico, con una sola differenza: la
 
 Due dettagli meritano una spiegazione. Perché con reinserimento? Perché senza reinserimento estrarremmo $n$ valori da una lista di $n$ valori, cioè ritroveremmo sempre gli stessi dati in un altro ordine, e la statistica non cambierebbe mai. Con il reinserimento, invece, in ogni campione bootstrap alcuni dati compaiono due o tre volte e altri non compaiono affatto: con $n=12$ la probabilità che un certo dato della lista non sia mai estratto è $(11/12)^{12}\approx0{,}35$, quindi in media un terzo dei dati resta fuori da ogni campione bootstrap. È proprio questa variazione a imitare la variazione tra un campione e l’altro. Perché un campione bootstrap della stessa dimensione $n$? Perché l’incertezza di una statistica dipende da $n$, come l’errore standard della media dipende da $\sqrt n$: con campioni bootstrap più piccoli misureremmo l’incertezza di un campione più piccolo del nostro.
 
-Nel sondaggio succede una cosa curiosa. I dati sono 26 uni e 8 zeri, quindi un campione bootstrap estrae 34 volte un valore che è 1 con probabilità $26/34$ e 0 altrimenti. Ma è esattamente il bootstrap parametrico con $\hat p=26/34$. Per dati fatti di zeri e di uni i due bootstrap coincidono, e infatti il laboratorio darà gli stessi numeri. Per dati con molti valori diversi, come i tempi di risposta, il bootstrap di Efron non ha bisogno di sapere da quale famiglia di distribuzioni vengano i dati, ed è questo che lo rende così utile.
+Nel sondaggio succede una cosa curiosa. I dati sono 26 uni e 8 zeri, quindi un campione bootstrap estrae 34 volte un valore che è 1 con probabilità $26/34$ e 0 altrimenti. Ma è esattamente il bootstrap parametrico con $\hat p=26/34$. Per dati fatti di zeri e di uni i due bootstrap coincidono. Per dati con molti valori diversi, come i tempi di risposta, il bootstrap di Efron non ha bisogno di sapere da quale famiglia di distribuzioni vengano i dati, ed è questo che lo rende così utile.
 
 !!! warning "Nota bene: i valori ripetuti"
 
@@ -656,7 +684,7 @@ Nel sondaggio succede una cosa curiosa. I dati sono 26 uni e 8 zeri, quindi un c
 
 #### Esplora: il ricampionamento, una replica alla volta {: #widget-bootstrap }
 
-Il seguente widget lavora su dodici latenze di un servizio web, in millisecondi, inventate per l’esempio: 38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71 e 139. Il pulsante «Un campione bootstrap» estrae dodici valori con reinserimento: i valori estratti si colorano, con un numero quando sono usciti più di una volta, e quelli non estratti si sbiadiscono. La replica, cioè la media o la mediana del campione bootstrap, si aggiunge all’istogramma. Gli altri pulsanti aggiungono cento o mille repliche alla volta. La linea arancione è il valore calcolato sul campione originale; le due linee blu tratteggiate sono i percentili 2,5% e 97,5% delle repliche, che tra poco useremo per costruire un intervallo.
+Il seguente widget lavora su dodici latenze di un servizio web, in millisecondi, inventate per l’esempio: 38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71 e 139. Il pulsante «Un campione bootstrap» estrae dodici valori con reinserimento: i valori estratti si colorano, con un numero quando sono usciti più di una volta, e quelli non estratti rimangono sbiaditi. La replica, cioè la media o la mediana del campione bootstrap, si aggiunge all’istogramma. Gli altri pulsanti aggiungono cento o mille repliche alla volta. La linea arancione è il valore calcolato sul campione originale; le due linee blu tratteggiate sono i percentili 2,5% e 97,5% delle repliche, che tra poco useremo per costruire un intervallo.
 
 <div class="s10-box" id="s10-boot">
   <label>Statistica: <select id="s10-boot-stat">
@@ -766,6 +794,10 @@ document.addEventListener('DOMContentLoaded', function () {
 Prova prima con un campione bootstrap alla volta, guardando quali valori escono, poi aggiungi qualche migliaio di repliche. Con la media l’istogramma è un po’ asimmetrico, con una coda verso destra: dipende da quante volte il valore 139 entra nel campione bootstrap. Zero volte succede in circa un campione bootstrap su tre, una volta in circa quattro su dieci, due o più volte negli altri, e ogni volta in più sposta la media di circa sette millisecondi. Con la mediana l’istogramma è più stretto e fatto di pochi valori, perché la mediana di dodici numeri è sempre la media di due valori centrali del campione bootstrap: il valore 139, da solo, non la sposta quasi.
 
 ### L’intervallo di confidenza con i percentili {: #percentile }
+
+!!! note "Ricordiamo: quantili, mediana e percentili"
+
+    Nella [Settimana 6](../settimana_06/index.md#quantili) abbiamo chiamato **quantile** di una distribuzione, a un certo livello, la soglia che lascia sotto di sé quella frazione dei valori: il p99 dei tempi di risposta, per esempio, è il quantile al livello 0,99, cioè al 99%. Lo stesso si può fare con una lista di numeri. Si mettono i numeri in ordine crescente, e il quantile al livello 0,99 è il valore sotto cui sta il 99% della lista; allo stesso modo per gli altri livelli. La [mediana](#stima) che abbiamo visto nell’Atto II è il quantile al 50%. Quando il livello si scrive in percentuale, il quantile si chiama anche **percentile**: il percentile 2,5% è il quantile al livello 0,025. In questa sezione la lista di numeri sarà quella delle $B$ repliche bootstrap.
 
 Le repliche bootstrap non servono soltanto a calcolare un errore standard. Il loro istogramma mostra come varierebbe la statistica da un campione all’altro, e da un istogramma si può leggere direttamente un intervallo: basta tagliare il 2,5% delle repliche più piccole e il 2,5% delle più grandi. Ordiniamo le $B$ repliche dalla più piccola alla più grande. Il **percentile** al livello 2,5% è il valore sotto cui sta il 2,5% delle repliche; per $B=10\,000$ è circa la duecentocinquantesima replica dell’elenco ordinato. Il percentile al livello 97,5% è il valore sotto cui sta il 97,5% delle repliche, circa la novemilasettecentocinquantesima. L’intervallo tra i due percentili si chiama **intervallo di confidenza bootstrap al 95% con il metodo dei percentili**.
 

@@ -389,17 +389,31 @@
     </section>
 
     <!-- L1-24 (S) · Esercizio C -->
+    <section id="sony-problema">
+      <p class="badge">Esercizio · il problema</p>
+      <div class="dv-ex sy-ctx">
+        <p>Sony, fine anni '70: lo stesso televisore prodotto in <b>Giappone</b> e a <b>San Diego</b>.</p>
+        <p>$X$ = scostamento della densità del colore dal valore obiettivo ($X=0$: perfetto)</p>
+        <p><b class="model">ottimo (voto A)</b>: $|X|\le5/3$<br>in norma, ma non ottimo: $5/3&lt;|X|\le5$<br><b class="red">fuori norma</b>: $|X|&gt;5$</p>
+        <p>Su 1000 televisori per fabbrica (dati ricostruiti):<br>Giappone <b>683</b> ottimi e <b>3</b> fuori norma; San Diego <b>337</b> ottimi e <b>0</b> fuori norma</p>
+        <p>Modelli per $X$: Giappone <b>normale</b>, media 0, $\sigma=5/3$ (si mira al centro);<br>San Diego <b>uniforme</b> tra −5 e 5 (basta restare in norma)</p>
+        <p class="sy-q">Zero fuori norma contro tre: chi lavora meglio?</p>
+      </div>
+      <aside class="notes">Presenta il problema prima del timer. Di' chiaramente che i dati sono ricostruiti. X è lo scostamento dal valore obiettivo; la tolleranza ±5 decide chi è fuori norma, il voto A va a chi sta entro un terzo della tolleranza. I due modelli raccontano due modi di lavorare: in Giappone si mira al centro, a San Diego basta restare dentro la tolleranza. Lascia la domanda aperta: la risposta arriva alla fine dell'esercizio.</aside>
+    </section>
+
     <section id="es-sony">
       <p class="badge">Esercizio · a gruppi di tre</p>
       <div class="e4-wrap">
         <div class="dv-ex sy-ex">
-          <p>Sony, fine anni '70: lo stesso televisore in Giappone e a San Diego, tolleranza ±5. Voto A se entro ±5/3. Su 1000 televisori per fabbrica (dati ricostruiti): A a <b>683</b> giapponesi e a <b>337</b> americani.</p>
+          <p class="sy-data">Su 1000: Giappone 683 ottimi, 3 fuori norma · San Diego 337 ottimi, 0 fuori norma</p>
           <ol class="dv-steps sy-steps">
-            <li>Proporzioni ed errori standard? <span class="fragment sy-a" data-fragment-index="2">0,683 e 0,337; SE ≈ 0,015 per entrambe</span></li>
-            <li>P(A) con la normale, σ = 5/3? Con l'uniforme tra −5 e 5? <span class="fragment sy-a" data-fragment-index="3">0,683 · 1/3</span></li>
-            <li>Le stime sono compatibili con i modelli? <span class="fragment sy-a" data-fragment-index="4">sì: 0,337 dista da 0,333 meno di ⅓ di SE</span></li>
-            <li>Giappone: 3 su 1000 fuori tolleranza. SE? <span class="fragment sy-a" data-fragment-index="5">0,3% ± 0,17%</span></li>
+            <li>Frazione di ottimi in ogni fabbrica, con l'errore standard? <span class="fragment sy-a" data-fragment-index="2">Giappone 0,683 ± 0,015 · San Diego 0,337 ± 0,015</span></li>
+            <li>Frazione di ottimi prevista da ciascun modello? <span class="fragment sy-a" data-fragment-index="3">Giappone: entro una σ, 0,683 · San Diego: 10/3 su 10, cioè 1/3</span></li>
+            <li>La distanza tra stima (1) e previsione (2) è piccola rispetto all'errore standard? <span class="fragment sy-a" data-fragment-index="4">sì: Giappone 0 · San Diego 0,004, meno di ⅓ di SE</span></li>
+            <li>Frazione di fuori norma (|X| &gt; 5) in Giappone, con l'errore standard? Il modello normale ne prevede lo 0,27%, perché 5 = 3σ: è vicina? <span class="fragment sy-a" data-fragment-index="5">0,3% ± 0,17%: dista da 0,27% molto meno di un SE, quindi sì</span></li>
           </ol>
+          <p class="fragment sy-end" data-fragment-index="6">San Diego: zero fuori norma, ma solo 1 televisore su 3 ottimo. Giappone: 3 fuori norma, ma 2 su 3 ottimi.</p>
         </div>
         <div class="ex-side">
           <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
@@ -407,7 +421,7 @@
         </div>
       </div>
       <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
-      <aside class="notes">(S) Se lo salti, a casa: è l'esercizio 4 della dispensa. Di' chiaramente che i dati sono ricostruiti. Click 1: timer di 9′. Click 2–5: una risposta per click, 5 minuti di correzione; il punto 2 per l'uniforme si fa con un disegno: l'intervallo da −5/3 a 5/3 è un terzo di quello da −5 a 5. La normale entro una σ: Φ(1) − Φ(−1) ≈ 0,683. Punto 4: s ≈ 0,055, SE ≈ 0,0017, compatibile con lo 0,27% che una normale lascia fuori da ±3σ. San Diego scartava o ritarava a mano i pezzi fuori tolleranza, ma metà dei suoi televisori era lontana dal centro. Errori attesi: per l'uniforme usare la regola 68–95–99,7; leggere «0 scarti a San Diego» come processo migliore.</aside>
+      <aside class="notes">(S) Se lo salti, a casa: è l'esercizio 4 della dispensa. Di' chiaramente che i dati sono ricostruiti. Click 1: timer di 9′. Click 2–5: una risposta per click, 5 minuti di correzione. Il punto 3 confronta ogni stima con la previsione del suo modello, usando l'errore standard come unità: una distanza di meno di un paio di SE si spiega con il caso. Click 6: la morale, chi lavora meglio; il punto 2 per l'uniforme si fa con un disegno: l'intervallo da −5/3 a 5/3 è un terzo di quello da −5 a 5. La normale entro una σ: Φ(1) − Φ(−1) ≈ 0,683. Punto 4: s ≈ 0,055, SE ≈ 0,0017, compatibile con lo 0,27% che una normale lascia fuori da ±3σ. San Diego eliminava o ritarava a mano i pezzi fuori tolleranza, ma metà dei suoi televisori era lontana dal centro. Errori attesi: per l'uniforme usare la regola 68–95–99,7; leggere «0 fuori norma a San Diego» come processo migliore.</aside>
     </section>
 
     <!-- L1-25 · uscita -->

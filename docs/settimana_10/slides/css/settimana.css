@@ -284,7 +284,12 @@
 .reveal .ei-ex p { margin: 0 0 8px; }
 .reveal .ei-ex .dv-steps li { margin: 0 0 4px; }
 .reveal .ei-ex .fragment .katex { font-size: 1.08em; }
-.reveal .sy-ex { font-size: .78em; }
+.reveal .sy-ex { font-size: .76em; }
+.reveal .sy-data { color: var(--psi-muted, #9aa4b2); font-size: .85em; }
+.reveal .sy-ctx { font-size: .8em; text-align: left; max-width: 1350px; margin: 0 auto; }
+.reveal .sy-ctx p { margin: 0 0 16px; }
+.reveal .sy-q { font-weight: 700; color: var(--s10-model); margin-top: 24px !important; }
+.reveal .sy-end { margin-top: 6px; font-weight: 700; }
 .reveal .sy-ex p { margin: 0 0 10px; line-height: 1.35; }
 .reveal .sy-steps li { margin: 0 0 8px; line-height: 1.3; }
 .reveal .sy-a { display: block; color: var(--s10-ok); font-weight: 700; }

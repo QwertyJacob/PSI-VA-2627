@@ -591,7 +591,7 @@ Torniamo al sondaggio. Il modello è la distribuzione di Bernoulli e la stima de
 
 !!! warning "Nota bene"
 
-    Il risultato è $0{,}185\pm0{,}04$ e non $0{,}18\pm0{,}04$: la stima della varianza resta quella calcolata sul campione originale. La media delle varianze bootstrap, che si chiamano **repliche**, non la sostituisce, perché le repliche non contengono informazione nuova rispetto al campione. Che venga 0,18 non vuol dire che $S^2$ sia distorto: 0,18 è la varianza della popolazione finta, $\hat p(1-\hat p)=0{,}765\cdot0{,}235\approx0{,}18$, e $S^2$ in media la centra, come deve fare uno stimatore corretto.
+    Il risultato è $0{,}185\pm0{,}04$ e non $0{,}18\pm0{,}04$: la stima della varianza resta quella calcolata sul campione originale. La media delle varianze bootstrap, che si chiamano **repliche**, non la sostituisce, perché le repliche non contengono informazione nuova rispetto al campione. <!--Che venga 0,18 non vuol dire che $S^2$ sia distorto: 0,18 è la varianza della popolazione finta, $\hat p(1-\hat p)=0{,}765\cdot0{,}235\approx0{,}18$, e $S^2$ in media la centra, come deve fare uno stimatore corretto.-->
 
 La varianza campionaria indica quanto variano le preferenze dei singoli studenti attorno alla media campionaria (che è $\bar x=0{,}765$); l’errore standard della varianza indica quanto è incerta la nostra stima **della varianza**. La varianza campionaria e il suo errore standard sono due cose diverse, e confonderle è un errore frequente: la prima riguarda gli studenti, la seconda riguarda il nostro sondaggio.
 
@@ -688,7 +688,9 @@ Nel sondaggio succede una cosa curiosa. I dati sono 26 uni e 8 zeri, quindi un c
 
 #### Esplora: il ricampionamento, una replica alla volta {: #widget-bootstrap }
 
-Il seguente widget lavora su dodici latenze di un servizio web, in millisecondi, inventate per l’esempio: 38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71 e 139. Il pulsante «Un campione bootstrap» estrae dodici valori con reinserimento: i valori estratti si colorano, con un numero quando sono usciti più di una volta, e quelli non estratti rimangono sbiaditi. La replica, cioè la media o la mediana del campione bootstrap, si aggiunge all’istogramma. Gli altri pulsanti aggiungono cento o mille repliche alla volta. La linea arancione è il valore calcolato sul campione originale; le due linee blu tratteggiate sono i percentili 2,5% e 97,5% delle repliche, che tra poco useremo per costruire un intervallo.
+Nel widget qui sotto la statistica è la media, oppure la mediana. Cominciare dalla media può sembrare strano: il bootstrap serve quando non abbiamo una formula per l’errore standard, e per la media la formula c’è, $s/\sqrt n$. Lo facciamo per due motivi. Il primo è un controllo: dove la formula esiste possiamo verificare che il bootstrap dia quasi lo stesso risultato, e questo ci dà fiducia quando la formula manca. Il secondo è che la formula dà soltanto l’errore standard. Per passare da lì a un intervallo di confidenza con il valore critico 1,96 bisogna supporre che la media campionaria sia quasi normale, e con pochi dati asimmetrici, come queste latenze, non lo è. Per la mediana, invece, non abbiamo una formula semplice nemmeno per l’errore standard.
+
+Il seguente widget lavora su dodici latenze di un servizio web, in millisecondi, inventate per l’esempio: 38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71 e 139. Il pulsante «Un campione bootstrap» estrae dodici valori con reinserimento: i valori estratti si colorano, con un numero quando sono usciti più di una volta, e quelli non estratti rimangono sbiaditi. La replica, cioè in questo caso la media o la mediana del campione bootstrap, si aggiunge all’istogramma, che viene automaticamente riscalato per entrare nella figura. Gli altri pulsanti aggiungono cento o mille repliche alla volta. La linea arancione è il valore calcolato sul campione originale; le due linee blu tratteggiate sono i percentili 2,5% e 97,5% delle repliche, che tra poco useremo per costruire un intervallo.
 
 <div class="s10-box" id="s10-boot">
   <label>Statistica: <select id="s10-boot-stat">
@@ -807,11 +809,43 @@ Le repliche bootstrap non servono soltanto a calcolare un errore standard. Il lo
 
 Riassumiamo la procedura completa in prosa, perché è la procedura che all’esame si chiede di saper descrivere. Si parte da un campione di $n$ osservazioni di una metrica, per esempio dodici tempi di risposta, e da una statistica che vogliamo stimare, per esempio il tempo medio. Si calcola la statistica sul campione: è la stima. Poi si ripete $B$ volte, con $B$ dell’ordine delle migliaia, questa operazione: si estrae dal campione, con reinserimento, un campione bootstrap di $n$ osservazioni e si calcola la statistica sul campione bootstrap, conservando il risultato. Si ordinano le $B$ repliche e si prendono i valori ai livelli 2,5% e 97,5%: sono gli estremi dell’intervallo al 95%. La deviazione standard delle repliche è l’errore standard bootstrap. Non serve nessuna formula, nessuna tabella, nessuna ipotesi sulla forma della distribuzione: servono un campione i.i.d., un computer e un ciclo `for`.
 
-Applichiamola alle dodici latenze. Il tempo medio osservato è 58,3 ms. Con 10 000 repliche l’errore standard bootstrap della media è circa 7,5 ms, e l’intervallo al 95% con i percentili è circa $[47;\;75]$ ms. L’intervallo costruito con l’errore standard e 1,96, $58{,}3\pm1{,}96\cdot7{,}8$, è invece $[43;\;74]$ ms, simmetrico attorno alla media. L’intervallo bootstrap non è simmetrico: si allunga verso destra, perché le repliche della media hanno davvero una coda a destra: quando il valore 139 entra due o tre volte nel campione bootstrap, la media viene molto grande. Con soli dodici dati il teorema del limite centrale non ha avuto il tempo di rendere la media normale, e il bootstrap se ne accorge da solo. Per la mediana, 50,5 ms, l’intervallo è circa $[44;\;60{,}5]$ ms, e non esisteva una formula semplice per calcolarlo.
+Applichiamola alle dodici latenze, un numero alla volta. La statistica è la media, e la stima si calcola sul campione vero: i dodici tempi sommati fanno 700 ms, quindi
+
+$$
+\bar x=\frac{700}{12}\approx58{,}3\ \text{ms}.
+$$
+
+Ora il bootstrap, con $B=10\,000$ repliche della media. La deviazione standard delle repliche, cioè l’errore standard bootstrap, è circa 7,5 ms. Il percentile 2,5% delle repliche è circa 47 ms e il percentile 97,5% è circa 75 ms: l’intervallo al 95% con i percentili è quindi $[47;\;75]$ ms.
+
+Per la media abbiamo anche la formula, e possiamo fare un confronto. La deviazione standard campionaria delle dodici latenze è $s\approx27{,}1$ ms, e l’[errore standard](#errore-standard) della media è
+
+$$
+\operatorname{SE}=\frac{s}{\sqrt n}=\frac{27{,}1}{\sqrt{12}}\approx7{,}8\ \text{ms}.
+$$
+
+I due errori standard, 7,5 ms con il bootstrap e 7,8 ms con la formula, stimano la stessa cosa e sono quasi uguali. La piccola differenza nasce dalla deviazione standard da cui si parte. La formula parte da $s\approx27{,}1$ ms, che si calcola dividendo per $n-1=11$, perché le dodici latenze sono un campione. Il bootstrap invece estrae dalla distribuzione empirica, che dà probabilità $1/12$ a ciascuna latenza. Questa distribuzione la conosciamo per intero, quindi la sua deviazione standard non va stimata: si calcola con la definizione, dividendo per 12, e viene 26,0 ms. La media di dodici estrazioni ha allora deviazione standard
+
+$$
+\frac{26{,}0}{\sqrt{12}}\approx7{,}5\ \text{ms},
+$$
+
+ed è il valore che ritroviamo calcolando la deviazione standard campionaria delle $B$ repliche.
+
+Con la formula, e con il valore critico 1,96, l’intervallo è
+
+$$
+58{,}3\pm1{,}96\cdot7{,}8\approx58{,}3\pm15{,}3,
+$$
+
+cioè circa $[43;\;74]$ ms. A voler essere precisi, con $s$ al posto di $\sigma$ e dodici dati soltanto il valore critico andrebbe preso dalla [distribuzione $t$](#t-student): sarebbe circa 2,20, e l’intervallo verrebbe un po’ più largo. Ma sarebbe comunque simmetrico attorno alla media, e per il confronto che ci interessa non cambia nulla.
+
+Guardiamo infatti quanto distano gli estremi dalla media, 58,3 ms. L’intervallo con la formula è simmetrico per costruzione: 15,3 ms a sinistra e 15,3 ms a destra. L’intervallo bootstrap invece si allunga verso destra: l’estremo sinistro, 47 ms, sta a circa 11 ms dalla media, l’estremo destro, 75 ms, a più di 16. Il motivo è il valore 139. Quando non entra nel campione bootstrap, la replica della media vale di solito intorno a 51 ms; quando entra due volte sale intorno a 66 ms, e quando entra tre volte intorno a 73 ms. Le repliche della media hanno quindi davvero una coda a destra. Con soli dodici dati il teorema del limite centrale non ha avuto il tempo di rendere la media normale, e il bootstrap se ne accorge da solo.
+
+Per la mediana, che sul campione vero è 50,5 ms, siamo invece nel caso in cui il bootstrap serve davvero: non abbiamo una formula semplice né per l’errore standard né per l’intervallo. La procedura però è identica, basta calcolare su ogni campione bootstrap la mediana invece della media. L’errore standard bootstrap è circa 4,5 ms, e l’intervallo al 95% con i percentili è circa $[44;\;60{,}5]$ ms.
 
 ### Laboratorio: il bootstrap del sondaggio e delle latenze {: #lab-bootstrap }
 
-Il secondo script fa due cose. Nella prima parte applica al sondaggio i due bootstrap, il parametrico e quello di Efron, con 10 000 repliche ciascuno, e stampa l’errore standard della media, l’errore standard della varianza campionaria e l’intervallo al 95% con i percentili per $p$. Nella seconda parte calcola, sulle dodici latenze, l’errore standard bootstrap e l’intervallo con i percentili della media e della mediana, e per confronto l’intervallo costruito con l’errore standard e 1,96.
+Il secondo script fa due cose. Nella prima parte applica al sondaggio i due bootstrap, il parametrico e quello di Efron, con 10 000 repliche ciascuno, e stampa l’errore standard e l’intervallo al 95% con i percentili, prima per la media e poi per la varianza campionaria: è la risposta completa alla domanda da cui siamo partiti, cioè quanto è incerta la nostra stima della varianza. Nella seconda parte calcola, sulle dodici latenze, l’errore standard bootstrap e l’intervallo con i percentili della media e della mediana, e per confronto l’intervallo costruito con l’errore standard e 1,96.
 
 <div class="psi-exec" markdown="1">
 ```python
@@ -836,12 +870,12 @@ efron = risposte[indici]
 print(f"sondaggio: p stimata = {p_hat:.3f}, "
       f"S^2 = {risposte.var(ddof=1):.3f}")
 for nome, repliche in [("parametrico", param), ("Efron", efron)]:
-    medie = repliche.mean(axis=1)
-    varianze = repliche.var(axis=1, ddof=1)
-    basso, alto = np.percentile(medie, [2.5, 97.5])
-    print(f"{nome:12s} SE(media) = {medie.std(ddof=1):.3f}  "
-          f"SE(S^2) = {varianze.std(ddof=1):.3f}  "
-          f"IC 95% di p: [{basso:.3f}; {alto:.3f}]")
+    medie = repliche.mean(axis=1)               # una media per riga
+    varianze = repliche.var(axis=1, ddof=1)     # una varianza per riga
+    for stat, valori in [("media", medie), ("S^2", varianze)]:
+        basso, alto = np.percentile(valori, [2.5, 97.5])
+        print(f"{nome:12s} {stat:6s} SE = {valori.std(ddof=1):.3f}  "
+              f"IC 95% percentile: [{basso:.3f}; {alto:.3f}]")
 
 # 2. Dodici latenze di un'API, in millisecondi (dati inventati).
 latenze = np.array([38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71, 139])
@@ -863,7 +897,11 @@ print(f"media ± 1,96 SE: [{latenze.mean() - 1.96 * se:.1f}; "
 ```
 </div>
 
-Le prime due righe danno gli stessi numeri, come previsto: per dati fatti di zeri e di uni il bootstrap di Efron e quello parametrico sono lo stesso procedimento. L’errore standard bootstrap della media, 0,073, è quasi uguale all’errore standard $s/\sqrt n=0{,}074$: la piccola differenza viene dal fatto che la distribuzione empirica calcola la varianza dividendo per $n$ e non per $n-1$; l’errore standard della varianza, 0,039, è il «$\pm\,0{,}04$» che non avremmo saputo calcolare con una formula semplice; l’intervallo per $p$, da 0,62 a 0,91, è quasi uguale a quello con 1,96 errori standard. Nella seconda parte si vede l’asimmetria dell’intervallo bootstrap della media, e l’intervallo della mediana, più stretto. Prova a sostituire 139 con 60: l’asimmetria sparisce e i due intervalli della media diventano quasi uguali.
+Il bootstrap parametrico e quello di Efron danno gli stessi numeri, come previsto: per dati fatti di zeri e di uni il bootstrap di Efron e quello parametrico sono lo stesso procedimento. L’errore standard bootstrap della media, 0,073, è quasi uguale all’errore standard $s/\sqrt n=0{,}074$: la piccola differenza ha lo stesso motivo visto per le latenze, perché la distribuzione empirica delle 34 risposte ha deviazione standard 0,424, mentre la formula parte da $s\approx0{,}431$; l’errore standard della varianza, 0,039, è il «$\pm\,0{,}04$» che non avremmo saputo calcolare con una formula semplice; l’intervallo per $p$, da 0,62 a 0,91, è quasi uguale a quello con 1,96 errori standard.
+
+L’intervallo per la varianza va invece da 0,083 a 0,243, e non è simmetrico attorno a $s^2=0{,}185$: si allunga verso sinistra. Il motivo è che la varianza di una variabile bernoulliana, $p(1-p)$, non può superare 0,25, il valore che prende quando $p=1/2$: a destra c’è poco spazio. L’intervallo con 1,96 errori standard, $0{,}185\pm1{,}96\cdot0{,}039$, non lo sa, e arriva fino a 0,26, un valore impossibile.
+
+Nella seconda parte si vede l’asimmetria dell’intervallo bootstrap della media, e l’intervallo della mediana, più stretto. Prova a sostituire 139 con 60: l’asimmetria sparisce e i due intervalli della media diventano quasi uguali.
 
 !!! example "Sosta di verifica"
     Un collega propone di «migliorare» il bootstrap delle dodici latenze estraendo i campioni bootstrap senza reinserimento, «così non si ripetono i valori». Che cosa otterrebbe? E se estraesse con reinserimento campioni bootstrap di 100 valori invece che di 12?

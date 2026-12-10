@@ -8,7 +8,7 @@
 - **Definizioni e calcoli:** costruire e leggere alberi di probabilità; riconoscere partizioni; moltiplicare lungo un cammino e sommare casi disgiunti; applicare probabilità totale e Bayes, anche con più ipotesi. Devi riconoscere probabilità a priori, verosimiglianza, evidenza e probabilità a posteriori e distinguere $P(E \mid H)$ da $P(H \mid E)$.
 - **Comprensione:** spiegare l’effetto del tasso di base (la probabilità iniziale dell’ipotesi) sul risultato. Gli esempi medico, IDS e debugging illustrano lo stesso ragionamento: non devi memorizzarne i valori numerici.
 - **Ragionamenti da ricostruire:** probabilità totale mediante decomposizione in casi disgiunti e Bayes dalla regola del prodotto.
-- **Aggiornamento sequenziale:** comprendere che la probabilità a posteriori può diventare la nuova probabilità a priori e che la stessa evidenza non va contata due volte. La formalizzazione dell’indipendenza condizionata è rinviata alla Settimana 12, nell’applicazione a Naive Bayes.
+- **Aggiornamento sequenziale:** comprendere che la probabilità a posteriori può diventare la nuova probabilità a priori e che la stessa evidenza non va contata due volte.
 
 **Facoltativi e non richiesti all’esame:** sensibilità, specificità e metriche di valutazione dei classificatori (argomenti del corso di Machine Learning); dimostrazione formale del lemma sulle partizioni, verifica completa degli assiomi per la probabilità condizionata, induzione sulla regola del cammino e ricostruzione del tavolo storico di Bayes. Nei problemi d’esame le probabilità necessarie saranno espresse direttamente come $P(E \mid H)$, $P(E \mid H^c)$, ecc., oppure in parole, senza richiedere il lessico delle metriche.
 
@@ -767,13 +767,13 @@ $$
 
 Circa un errore ogni centomila connessioni legittime. Ecco, in numeri, la conclusione di Axelsson: **conta il tasso di falsi allarmi, non la sensibilità**.
 
-!!! info "Più avanti nel corso: la forma a odds"
-    Il Teorema di Bayes ha anche una forma ancora più compatta, che usa le **quote** degli scommettitori (*odds*, «3 contro 1») e il **rapporto di verosimiglianza** $P(E \mid H) / P(E \mid H^c)$. In quella forma ogni nuova evidenza **moltiplica** le quote per un fattore fisso, e in scala logaritmica le evidenze **si sommano**. La vedremo nella Settimana 12, quando servirà per il classificatore Naive Bayes.
+!!! info "Per curiosità: la forma a odds"
+    Il Teorema di Bayes ha anche una forma ancora più compatta, che usa le **quote** degli scommettitori (*odds*, «3 contro 1») e il **rapporto di verosimiglianza** $P(E \mid H) / P(E \mid H^c)$. In quella forma ogni nuova evidenza **moltiplica** le quote per un fattore fisso, e in scala logaritmica le evidenze **si sommano**.
 
 ### 7. La probabilità a posteriori di oggi è la probabilità a priori di domani
 
 !!! info "Per l’esame"
-    È richiesta l’idea della probabilità a posteriori come nuova probabilità a priori e del divieto di contare due volte la stessa evidenza. La definizione formale dell’indipendenza condizionata sarà introdotta nella Settimana 12 per Naive Bayes; qui i dettagli formali e il laboratorio sono facoltativi.
+    È richiesta l’idea della probabilità a posteriori come nuova probabilità a priori e del divieto di contare due volte la stessa evidenza. La definizione formale dell’indipendenza condizionata, gli altri dettagli formali e il laboratorio sono facoltativi.
 
 Torniamo alle tre di notte. Dopo il primo allarme, la probabilità di attacco è salita dall'1% al 50%. Ora scatta un **secondo** allarme, da un altro rilevatore installato sul server (non sulla rete). Come aggiorniamo?
 
@@ -794,7 +794,7 @@ Guardiamo bene che cosa abbiamo messo nella formula. La probabilità a priori $0
 
 Conta **che cosa guardano** i due rilevatori, non quanto sono precisi. Il primo rilevatore sbaglia sull'$1\%$ delle connessioni legittime, il secondo sul $5\%$. Queste percentuali dicono **quanto spesso** sbaglia ciascuno, ma non **su quali connessioni**. Due rilevatori che leggono lo stesso log possono avere percentuali di errore diverse e sbagliare comunque sulle stesse connessioni. Al contrario, due copie dello stesso software, una che analizza il traffico di rete e una che analizza il server, hanno le stesse percentuali di errore ma guardano dati diversi: ciò che inganna una, l'altra non lo vede nemmeno, e quindi non sbagliano insieme.
 
-Quando gli errori dei due rilevatori non hanno cause in comune, si dice che i due allarmi sono **condizionatamente indipendenti** dato lo stato del sistema: indipendenti *una volta che sappiamo* se c'è un attacco oppure no. In formula, $P(E_2 \mid H \cap E_1) = P(E_2 \mid H)$, e lo stesso con $H^c$ al posto di $H$. La definizione precisa la vedremo nella Settimana 12, dove è l'ipotesi su cui si regge il classificatore Naive Bayes.
+Quando gli errori dei due rilevatori non hanno cause in comune, si dice che i due allarmi sono **condizionatamente indipendenti** dato lo stato del sistema: indipendenti *una volta che sappiamo* se c'è un attacco oppure no. In formula, $P(E_2 \mid H \cap E_1) = P(E_2 \mid H)$, e lo stesso con $H^c$ al posto di $H$.
 
 !!! esempio "Il caso estremo: un rilevatore che copia il primo"
     Supponiamo che il «secondo rilevatore» sia una semplice copia del primo (sensibilità $0.99$, falsi positivi $0.01$): suona esattamente quando suona il primo.
@@ -1245,8 +1245,6 @@ Fare debugging significa ragionare **dall'effetto** (il sintomo: un crash, un te
 * **Il denominatore che non si riesce a calcolare.** Il denominatore di Bayes, $P(E) = \sum_i P(E \mid H_i)\,P(H_i)$, è una somma su **tutte** le ipotesi. Con due ipotesi è banale. Ma quando le «ipotesi» sono tutte le possibili configurazioni di milioni di variabili nascoste in un modello di deep learning, quella somma diventa impossibile da calcolare esattamente.
 * **Approssimare invece di calcolare.** I *Variational Autoencoder* ([Kingma & Welling, 2013](https://arxiv.org/abs/1312.6114)) affrontano proprio questo problema: invece di calcolare esattamente la distribuzione a posteriori, la approssimano con una famiglia di distribuzioni più semplici, ottimizzando un limite inferiore (tecnica detta *inferenza variazionale*). Anche i modelli di diffusione che generano immagini ([Ho, Jain & Abbeel, 2020](https://arxiv.org/abs/2006.11239)) vengono addestrati su un limite variazionale di questo tipo.
 
-
-Nella Settimana 12 chiuderemo il cerchio con il classificatore **Naive Bayes**: il Teorema di Bayes con partizione, più l'ipotesi di indipendenza condizionata, riscritto nella forma a odds.
 
 ---
 

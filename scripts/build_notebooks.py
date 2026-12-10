@@ -37,6 +37,7 @@ _FENCE_RE = re.compile(r"^(\s*)(`{3,}|~{3,})\s*([\w-]*)")
 _HEADING_RE = re.compile(r"^\s*(#{1,6})\s+(.+?)\s*$")
 _ADMONITION_RE = re.compile(r'^(\s*)(?:\?\?\?\+?|!!!)\s+[\w-]+.*?"(.+)"\s*$')
 _EXEC_DIV_RE = re.compile(r'^(\s*)<div\s+class="psi-exec"')
+_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 _ATTR_LIST_RE = re.compile(r"\s*\{:?([^}]*)\}\s*$")
 
 
@@ -66,6 +67,9 @@ def extract_scripts(markdown):
     headings such as «Passo 3 — ...» are steps inside a lab, not sections), or
     after the enclosing collapsible block when the script sits inside one.
     """
+    # A script inside an HTML comment is not on the page: blank the comment out,
+    # keeping its newlines so that `div_line` still points into the original page.
+    markdown = _COMMENT_RE.sub(lambda m: "\n" * m.group().count("\n"), markdown)
     lines = markdown.split("\n")
     scripts = []
     section = ("", "")             # (title, anchor) of the nearest heading <= 3

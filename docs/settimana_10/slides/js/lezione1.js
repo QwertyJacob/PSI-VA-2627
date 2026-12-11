@@ -1,7 +1,8 @@
 /*
  * Settimana 10, Lezione 1: le case di Pellegrini (Atto I), le tre serie del
  * campione i.i.d. (Atto II), la distanza K letta nei due versi e il valore
- * critico con s al posto di σ (Atto III). Dati in dati.js, utilità in comuni.js.
+ * critico con s al posto di σ (Atto III), le due fabbriche Sony (esercizio 4).
+ * Dati in dati.js, utilità in comuni.js.
  */
 window.S10L1 = (function () {
   'use strict';
@@ -223,6 +224,43 @@ window.S10L1 = (function () {
     tl.to(excess, { scaleX: 1, duration: .7, stagger: .15 });
     fade(tl, side); tl.addLabel('s2');
     fade(tl, end); tl.addLabel('s3');
+  });
+
+  // ── L1-24 · Sony: i due istogrammi, i due modelli, la fascia del voto A ──
+  PSI.scene('sony-forma', function (el, tl) {
+    var q = PSI.q(el), root = q.one('.scene-svg'), base = 330, u = 255 / 270;
+    var A = [], models = [], bars = [], quota = [];
+    [[300, 'Tokyo', D.sony.tokyo, '2 su 3'], [890, 'San Diego', D.sony.sanDiego, '1 su 3']].forEach(function (f, i) {
+      var X = S.scale(-7.5, 7.5, f[0] - 270, f[0] + 270), a = svg('g', {}, root), m = svg('g', {}, root);
+      A.push(a); models.push(m);
+      svg('rect', { x: X(-5 / 3), y: 50, width: X(5 / 3) - X(-5 / 3), height: base - 50, fill: C.ok, 'fill-opacity': .22 }, a);
+      f[2].n.forEach(function (n, k) {
+        bars.push(svg('rect', { x: X(k - 5) + 1.5, y: base - n * u, width: X(1) - X(0) - 3, height: n * u, fill: C.data, 'fill-opacity': .6 }, root));
+      });
+      f[2].fuori.forEach(function (v) { bars.push(svg('circle', { cx: X(v), cy: base - 9, r: 7, fill: C.red }, root)); });
+      line(root, X(-7.5), base, X(7.5), base, C.axis, 2);
+      [-5, 0, 5].forEach(function (v) {
+        line(root, X(v), base, X(v), base + 7, C.axis, 2);
+        label(root, X(v), base + 32, String(v).replace('-', '−'), 's10-tick');
+      });
+      label(root, f[0], 30, f[1], 's10-label', { 'font-weight': 800 });
+      label(root, X(6.2), base - 28, f[2].fuori.length + ' fuori', 's10-small s10-red', { 'font-weight': 700 });
+      // Il modello, alla stessa scala: 1000 televisori in classi larghe 1.
+      var pts = [];
+      if (i) pts = [[X(-7.5), base], [X(-5), base], [X(-5), base - 100 * u], [X(5), base - 100 * u], [X(5), base], [X(7.5), base]];
+      else for (var x = -7.5; x <= 7.5; x += .1) pts.push([X(x), base - 1000 * S.ndens(x, 0, 5 / 3) * u]);
+      S.poly(m, pts, C.model, 4);
+      label(m, f[0], base + 64, i ? 'uniforme tra −5 e 5' : 'normale, μ = 0, σ = 5/3', 's10-label s10-model', { 'font-weight': 800 });
+      var t = label(root, f[0], 82, 'A: ' + f[3], 's10-label s10-ok halo', { 'font-weight': 800 });
+      quota.push(t);
+    });
+    var ask = q.one('.sf-q'), end = q.one('.sf-end');
+    gsap.set(bars, { opacity: 0 });
+    hide(A.concat(models, quota, [ask, end]));
+    tl.to(bars, { opacity: 1, duration: .3, stagger: .02 }).addLabel('s0');
+    fade(tl, models); tl.addLabel('s1');
+    fade(tl, ask); tl.addLabel('s2');
+    fade(tl, A.concat(quota, [end])); tl.addLabel('s3');
   });
 
   return {};

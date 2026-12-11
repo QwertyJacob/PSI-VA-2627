@@ -388,32 +388,40 @@
       <aside class="notes">Click 1: timer di 6′. Ai bloccati: «gli scarti sono solo due: 0,235 e −0,765». s² = (26 · 0,235² + 8 · 0,765²)/33. Click 2–5: la soluzione, 4 minuti di correzione. Far dire a voce che 0,431 descrive le risposte e 0,074 descrive la stima, circa √34 ≈ 5,8 volte più piccolo. Con 34 dati la differenza tra 2,03 e 1,96 sposta gli estremi di un centesimo. Errori attesi: usare s come errore standard (0,765 ± 0,43); dividere per n invece che per √n (0,013); usare 1,96 «perché è il 95%»; leggere 0,76 ± 0,074 come un intervallo al 68%.</aside>
     </section>
 
-    <!-- L1-24 (S) · Esercizio C -->
+    <!-- L1-24 (S) · Esercizio C: il problema, i numeri, la forma -->
     <section id="sony-problema">
       <p class="badge">Esercizio · il problema</p>
       <div class="dv-ex sy-ctx">
-        <p>Sony, fine anni '70: lo stesso televisore prodotto in <b>Giappone</b> e a <b>San Diego</b>.</p>
+        <p>Sony, fine anni '70: lo stesso televisore, prodotto a <b>Tokyo</b> e a <b>San Diego</b>.</p>
         <p>$X$ = scostamento della densità del colore dal valore obiettivo ($X=0$: perfetto)</p>
-        <p><b class="model">ottimo (voto A)</b>: $|X|\le5/3$<br>in norma, ma non ottimo: $5/3&lt;|X|\le5$<br><b class="red">fuori norma</b>: $|X|&gt;5$</p>
-        <p>Su 1000 televisori per fabbrica (dati ricostruiti):<br>Giappone <b>683</b> ottimi e <b>3</b> fuori norma; San Diego <b>337</b> ottimi e <b>0</b> fuori norma</p>
-        <p>Modelli per $X$: Giappone <b>normale</b>, media 0, $\sigma=5/3$ (si mira al centro);<br>San Diego <b>uniforme</b> tra −5 e 5 (basta restare in norma)</p>
-        <p class="sy-q">Zero fuori norma contro tre: chi lavora meglio?</p>
       </div>
-      <aside class="notes">Presenta il problema prima del timer. Di' chiaramente che i dati sono ricostruiti. X è lo scostamento dal valore obiettivo; la tolleranza ±5 decide chi è fuori norma, il voto A va a chi sta entro un terzo della tolleranza. I due modelli raccontano due modi di lavorare: in Giappone si mira al centro, a San Diego basta restare dentro la tolleranza. Lascia la domanda aperta: la risposta arriva alla fine dell'esercizio.</aside>
+      <svg class="scene-svg sy-zone" width="1000" height="140" viewBox="0 0 1000 140" role="img" aria-label="L'asse dello scostamento X diviso in fasce: voto A tra −5/3 e 5/3, voto B fino a 10/3 dall'obiettivo, voto C fino a 5, voto D oltre 5 da una parte e dall'altra."><rect x="10" y="20" width="140" height="78" fill="#ff6b6b" fill-opacity=".28"/><text class="s10-big" x="80" y="72" text-anchor="middle">D</text><rect x="150" y="20" width="116.7" height="78" fill="#a0aec0" fill-opacity=".28"/><text class="s10-big" x="208.35" y="72" text-anchor="middle">C</text><rect x="266.7" y="20" width="116.7" height="78" fill="#38bdf8" fill-opacity=".28"/><text class="s10-big" x="325.05" y="72" text-anchor="middle">B</text><rect x="383.3" y="20" width="233.3" height="78" fill="#38ef7d" fill-opacity=".28"/><text class="s10-big" x="499.95" y="72" text-anchor="middle">A</text><rect x="616.7" y="20" width="116.7" height="78" fill="#38bdf8" fill-opacity=".28"/><text class="s10-big" x="675.05" y="72" text-anchor="middle">B</text><rect x="733.3" y="20" width="116.7" height="78" fill="#a0aec0" fill-opacity=".28"/><text class="s10-big" x="791.65" y="72" text-anchor="middle">C</text><rect x="850" y="20" width="140" height="78" fill="#ff6b6b" fill-opacity=".28"/><text class="s10-big" x="920" y="72" text-anchor="middle">D</text><line x1="10" y1="98" x2="990" y2="98" stroke="#8292a8" stroke-width="2"/><line x1="150.0" y1="98" x2="150.0" y2="106" stroke="#8292a8" stroke-width="2"/><text class="s10-tick" x="150.0" y="132" text-anchor="middle">−5</text><line x1="266.7" y1="98" x2="266.7" y2="106" stroke="#8292a8" stroke-width="2"/><text class="s10-tick" x="266.7" y="132" text-anchor="middle">−10/3</text><line x1="383.3" y1="98" x2="383.3" y2="106" stroke="#8292a8" stroke-width="2"/><text class="s10-tick" x="383.3" y="132" text-anchor="middle">−5/3</text><line x1="500.0" y1="98" x2="500.0" y2="106" stroke="#8292a8" stroke-width="2"/><text class="s10-tick" x="500.0" y="132" text-anchor="middle">0</text><line x1="616.7" y1="98" x2="616.7" y2="106" stroke="#8292a8" stroke-width="2"/><text class="s10-tick" x="616.7" y="132" text-anchor="middle">5/3</text><line x1="733.3" y1="98" x2="733.3" y2="106" stroke="#8292a8" stroke-width="2"/><text class="s10-tick" x="733.3" y="132" text-anchor="middle">10/3</text><line x1="850.0" y1="98" x2="850.0" y2="106" stroke="#8292a8" stroke-width="2"/><text class="s10-tick" x="850.0" y="132" text-anchor="middle">5</text></svg>
+      <p class="sy-leg"><b class="a">A</b> ottimo · <b class="b">B</b> e <b class="c">C</b> in norma · <b class="d">D</b> fuori norma</p>
+      <p class="sy-q">Contiamo i voti di 1000 televisori per fabbrica:<br>bastano per capire che distribuzione segue $X$?</p>
+      <aside class="notes">Presenta il problema prima del timer. X è lo scostamento dal valore obiettivo; la tolleranza è ±5, e il voto dipende solo dalla distanza dal centro, a passi di un terzo della tolleranza (5/3). Fai notare che le fasce A, B e C sono larghe uguali: servirà. Non nominare ancora nessuna distribuzione: le devono trovare loro dai numeri, nella prossima slide. Di' chiaramente che i dati sono ricostruiti: le misure originali non sono pubbliche.</aside>
     </section>
 
     <section id="es-sony">
       <p class="badge">Esercizio · a gruppi di tre</p>
       <div class="e4-wrap">
         <div class="dv-ex sy-ex">
-          <p class="sy-data">Su 1000: Giappone 683 ottimi, 3 fuori norma · San Diego 337 ottimi, 0 fuori norma</p>
+          <table class="sy-tab">
+            <thead><tr><th>voto</th><th>Tokyo</th><th>San Diego</th><th class="fragment" data-fragment-index="3">Tokyo, somma</th></tr></thead>
+              <tbody>
+                <tr><th><b>A</b> $|X|\le5/3$</th><td>683</td><td>337</td><td class="fragment" data-fragment-index="3">683</td></tr>
+                <tr><th><b>B</b> fino a $10/3$</th><td>271</td><td>333</td><td class="fragment" data-fragment-index="3">954</td></tr>
+                <tr><th><b>C</b> fino a $5$</th><td>43</td><td>330</td><td class="fragment" data-fragment-index="3">997</td></tr>
+                <tr><th><b>D</b> oltre $5$</th><td>3</td><td>0</td><td class="fragment" data-fragment-index="3">1000</td></tr>
+              </tbody>
+          </table>
+          <p class="sy-data">1000 televisori per fabbrica, circa metà sopra e metà sotto l'obiettivo (dati ricostruiti)</p>
           <ol class="dv-steps sy-steps">
-            <li>Frazione di ottimi in ogni fabbrica, con l'errore standard? <span class="fragment sy-a" data-fragment-index="2">Giappone 0,683 ± 0,015 · San Diego 0,337 ± 0,015</span></li>
-            <li>Frazione di ottimi prevista da ciascun modello? <span class="fragment sy-a" data-fragment-index="3">Giappone: entro una σ, 0,683 · San Diego: 10/3 su 10, cioè 1/3</span></li>
-            <li>La distanza tra stima (1) e previsione (2) è piccola rispetto all'errore standard? <span class="fragment sy-a" data-fragment-index="4">sì: Giappone 0 · San Diego 0,004, meno di ⅓ di SE</span></li>
-            <li>Frazione di fuori norma (|X| &gt; 5) in Giappone, con l'errore standard? Il modello normale ne prevede lo 0,27%, perché 5 = 3σ: è vicina? <span class="fragment sy-a" data-fragment-index="5">0,3% ± 0,17%: dista da 0,27% molto meno di un SE, quindi sì</span></li>
+            <li>Che distribuzione segue $X$ in ciascuna fabbrica? Con quali parametri?
+              <span class="fragment sy-a" data-fragment-index="2">San Diego: conteggi quasi uguali → uniforme tra −5 e 5</span>
+              <span class="fragment sy-a" data-fragment-index="3">Tokyo: 68%, 95%, 99,7% → normale, μ = 0, σ = 5/3</span></li>
+            <li>Frazione di voti A: quanto dice il modello? E la stima ± errore standard?
+              <span class="fragment sy-a" data-fragment-index="4">Tokyo: 0,683 e 0,683 ± 0,015 · San Diego: 0,333 e 0,337 ± 0,015</span></li>
           </ol>
-          <p class="fragment sy-end" data-fragment-index="6">San Diego: zero fuori norma, ma solo 1 televisore su 3 ottimo. Giappone: 3 fuori norma, ma 2 su 3 ottimi.</p>
         </div>
         <div class="ex-side">
           <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
@@ -421,7 +429,15 @@
         </div>
       </div>
       <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
-      <aside class="notes">(S) Se lo salti, a casa: è l'esercizio 4 della dispensa. Di' chiaramente che i dati sono ricostruiti. Click 1: timer di 9′. Click 2–5: una risposta per click, 5 minuti di correzione. Il punto 3 confronta ogni stima con la previsione del suo modello, usando l'errore standard come unità: una distanza di meno di un paio di SE si spiega con il caso. Click 6: la morale, chi lavora meglio; il punto 2 per l'uniforme si fa con un disegno: l'intervallo da −5/3 a 5/3 è un terzo di quello da −5 a 5. La normale entro una σ: Φ(1) − Φ(−1) ≈ 0,683. Punto 4: s ≈ 0,055, SE ≈ 0,0017, compatibile con lo 0,27% che una normale lascia fuori da ±3σ. San Diego eliminava o ritarava a mano i pezzi fuori tolleranza, ma metà dei suoi televisori era lontana dal centro. Errori attesi: per l'uniforme usare la regola 68–95–99,7; leggere «0 fuori norma a San Diego» come processo migliore.</aside>
+      <aside class="notes">(S) Se lo salti, a casa: l'esercizio 4 della dispensa. Click 1: timer di 9′. L'esercizio è la domanda 1: non suggerire i nomi delle distribuzioni. Ai bloccati, dopo tre minuti: per San Diego «quanto sono larghe le fasce A, B e C?»; per Tokyo «sommate i conteggi dall'alto: 683, 954… avete già visto questi numeri?» (Settimana 6, la regola 68–95–99,7). Click 2: San Diego, stessa larghezza e stesso conteggio: la probabilità dipende solo dalla lunghezza, quindi uniforme. Click 3: compare la colonna delle somme; entro una fascia il 68,3%, entro due il 95,4%, entro tre il 99,7%: normale, e la larghezza della fascia è σ. La media è 0 perché metà dei televisori sta sopra e metà sotto. Click 4: normale entro una σ, 0,683; uniforme, 10/3 su 10, cioè 1/3. Errore standard: s ≈ 0,47, diviso √1000, fa 0,015 per entrambe. Tutte e due le stime distano dal modello meno di un errore standard. Per precisione: i numeri sono compatibili con i due modelli, non li dimostrano. Errori attesi: «normale tutte e due, perché i dati sono tanti»; usare la regola 68–95–99,7 per San Diego.</aside>
+    </section>
+
+    <section id="sony-forma">
+      <p class="badge">La forma dietro i numeri</p>
+      <svg class="scene-svg" width="1180" height="400" viewBox="0 0 1180 400" role="img" aria-label="Due istogrammi degli scostamenti di 1000 televisori. A Tokyo una campana stretta attorno a zero, con tre televisori fuori norma; a San Diego barre tutte alte uguali tra −5 e 5 e nessuno fuori norma. Sopra, le due densità: normale e uniforme."></svg>
+      <p class="sy-q sf-q">Zero fuori norma contro tre: chi lavora meglio?</p>
+      <p class="sy-end sf-end">San Diego: zero fuori norma, ma solo 1 televisore su 3 ottimo.<br>Tokyo: 3 fuori norma, ma 2 su 3 ottimi.</p>
+      <aside class="notes">(S) Insieme all'esercizio. All'ingresso i due istogrammi degli stessi 1000 televisori. Click 1: i due modelli trovati dai gruppi, la normale e l'uniforme. Click 2: la domanda, lasciala discutere mezzo minuto. Click 3: la fascia del voto A e la risposta. I due modelli raccontano due modi di lavorare: a Tokyo si mira al centro, a San Diego basta restare dentro la tolleranza, e chi esce viene scartato o ritarato a mano. I clienti preferivano i televisori di Tokyo. Errore atteso: leggere «0 fuori norma» come processo migliore.</aside>
     </section>
 
     <!-- L1-25 · uscita -->
@@ -434,6 +450,388 @@
       <aside class="notes">Due risposte a voce, poi click 1. Per te: la t con 8 gradi di libertà dà circa 2,31; agli studenti basta «più largo». Click 2: la frase «con probabilità del 95%» resta una domanda aperta per la prossima lezione. Anche se sei in ritardo, fai la domanda in un minuto. Chiudi entro le 10:45.</aside>
     </section>
 
+    <!-- ═════════════ LEZIONE 2 · venerdì, 11:00–12:45. Scene e widget: js/lezione2.js ═════════════ -->
+
+    <!-- L2-00 · copertina -->
+    <section id="lezione-2">
+      <p class="cover-week">Settimana 10</p>
+      <h2 class="cover-title">Il campione che si solleva da solo</h2>
+      <p class="cover-sub">Quanto è incerta una stima<br>quando nessuna formula ci aiuta?</p>
+      <div class="cover-acts"><span>Efron, il bootstrap e il «95%»</span><span>Lezione 2</span><span>venerdì, 11:00</span></div>
+      <aside class="notes">Data da confermare. Riepilogo di 10 minuti. Poi Efron (10 minuti), il bootstrap parametrico con la domanda del pacco (l'errore standard della varianza), il bootstrap di Efron sulle dodici latenze, l'intervallo con i percentili e la lettura del «95%», frequentista e bayesiana. Le parti segnate (S) si saltano se si è in ritardo.</aside>
+    </section>
+
+    <!-- L2-01 · riepilogo della Lezione 1 -->
+    <section id="riepilogo-l1">
+      <p class="badge">Riepilogo · Lezione 1</p>
+      <h2 class="scene-title">Quattro domande sulle stime</h2>
+      <div class="rq-grid">
+        <div class="rq-list">
+          <p class="rq fragment"><span>1</span>$p$, $\bar X_{34}$ e 0,765: chi è chi?</p>
+          <p class="rq fragment"><span>2</span>Perché $s^2$ si divide per $n-1$?</p>
+          <p class="rq fragment"><span>3</span>$0{,}76\pm0{,}074$: che cosa descrive 0,074?</p>
+          <p class="rq fragment"><span>4</span>Con $s$ al posto di $\sigma$, perché 1,96 non basta?</p>
+        </div>
+        <div class="rq-board">
+          <svg class="scene-svg" width="360" height="230" viewBox="0 0 360 230" role="img" aria-label="Un asse da 0,5 a 1 con la stima 0,765, l'intervallo al 95% da 0,61 a 0,92 e un punto interrogativo per il valore vero p"></svg>
+          risposte alla lavagna
+        </div>
+      </div>
+      <p class="rq-bridge fragment">L'errore standard della media ha una formula. E quello di $s^2$, della mediana, di $r$?</p>
+      <aside class="notes">Una domanda per click, risposte dalla classe. (1) p è il parametro, fisso e ignoto; X̄₃₄ lo stimatore, una variabile aleatoria; 0,765 la stima, il valore che ha preso. (2) Gli scarti sono misurati dalla media del campione, che sta in mezzo ai dati: con la moneta lanciata due volte, 1/8 dividendo per n e 1/4, la varianza vera, dividendo per n − 1. (3) È l'errore standard: quanto balla la stima, non quanto sono diverse le risposte (quello è s = 0,431). (4) Anche s balla, quindi la media standardizzata segue la t di Student, più larga della normale: serve un valore critico più grande, tanto più quanto meno sono i dati. Click 5: il ponte.</aside>
+    </section>
+
+    <!-- ───── Atto IV · Efron (Erlebnis, 10 minuti) ───── -->
+
+    <!-- L2-02 · Efron -->
+    <section id="efron">
+      <p class="badge">Stanford, 1979 · Bradley Efron</p>
+      <div class="ef-grid">
+        <div class="ef-col fragment">
+          <p class="ef-h">la statistica delle formule</p>
+          <p>una formula per ogni statistica, quasi sempre <b>per dati normali</b></p>
+          <p>media: $s/\sqrt n$ e la $t$ di Student<br>varianza: la distribuzione chi quadrato</p>
+          <p class="red">mediana, percentili, dati non normali: <b>nessuno strumento</b></p>
+        </div>
+        <div class="ef-col new fragment">
+          <p class="ef-h">l'eresia</p>
+          <p class="ef-q">perché affidarsi a ipotesi che non si possono controllare, se un computer può <b>rifare il campionamento</b>?</p>
+          <p class="ef-src">B. Efron, <i>Bootstrap methods: another look at the jackknife</i>, The Annals of Statistics 7 (1979)</p>
+        </div>
+      </div>
+      <aside class="notes">Racconto, nessun ritratto (persona vivente). Click 1: settant'anni dopo Gosset c'è un edificio di formule e di tabelle, ricavate una per una e quasi sempre supponendo dati normali. Chi ha dati non normali, o una statistica fuori dall'elenco, resta senza strumenti. Click 2: alla fine degli anni Settanta i computer di Stanford ripetono un calcolo migliaia di volte in pochi minuti, e Efron si pone questa domanda. Il nome viene da «to pull oneself up by one's bootstraps», sollevarsi tirandosi per i lacci degli stivali: un'impresa impossibile, eppure funziona. Nel 2018 riceve per il bootstrap il primo International Prize in Statistics. Se sfori, salta la biografia e passa alla slide seguente.</aside>
+    </section>
+
+    <!-- L2-03 · l'idea: i due mazzi -->
+    <section id="efron-idea">
+      <p class="badge">L'idea: estrarre dal campione</p>
+      <svg class="scene-svg" width="1180" height="430" viewBox="0 0 1180 430" role="img" aria-label="Due mazzi di dodici carte. A sinistra la popolazione F, carte coperte con un punto interrogativo: non la conosciamo. A destra il campione: le carte scoperte con le dodici latenze 38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71 e 139. Una freccia dice che il campione prende il posto della popolazione."></svg>
+      <p class="dm-end">Estraiamo i nuovi campioni <b>dal campione</b>, come se fosse la popolazione</p>
+      <aside class="notes">All'ingresso: se conoscessimo la popolazione, basterebbe estrarre tanti campioni, calcolare la statistica su ciascuno e guardare come balla; è ciò che Gosset fece a mano con 3000 cartoncini (Lettura A). Click 1: il guaio, la popolazione è proprio ciò che non conosciamo. Click 2: abbiamo però un campione; qui dodici latenze di un servizio web, inventate per l'esempio. Se è stato estratto a caso, somiglia alla popolazione. Click 3: l'idea di Efron. «Che cosa ci perdiamo?» Tutto ciò che il campione non ha visto: per esempio i tempi sopra 139 ms. Ci torniamo con i limiti.</aside>
+    </section>
+
+    <!-- L2-04 · sondaggio s10-3 (lancio) -->
+    <section id="sondaggio-3" class="sondaggio" data-poll="s10-3">
+      <p class="badge">Sondaggio · la risposta arriva tra qualche minuto</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Da una lista di <b>12 dati</b> estrai 12 volte un valore a caso, <b>rimettendolo ogni volta</b> nella lista. In media, quanti dei 12 dati non escono mai?</p>
+          <ol class="sondaggio-opts">
+            <li><span>1</span>Nessuno</li>
+            <li><span>2</span>Circa 1</li>
+            <li><span>3</span>Circa 4</li>
+            <li><span>4</span>Circa 6</li>
+          </ol>
+          <p class="sondaggio-hint">Inquadra il QR · voto anonimo, uno per telefono · votate d'istinto</p>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Due minuti, d'istinto, senza commentare. NON premere V: si rivela sul duplicato, dopo il widget. Risposta attesa: 3.</aside>
+    </section>
+
+    <!-- ───── Atto V · il bootstrap ───── -->
+
+    <!-- L2-05 · la domanda in sospeso -->
+    <section id="domanda-varianza">
+      <p class="badge">La domanda in sospeso</p>
+      <p class="dq-q">Nel sondaggio $s^2=0{,}185$. Altri 34 studenti, un'altra $s^2$:<br><b>quanto è incerta?</b></p>
+      <div class="dq-two fragment">
+        <p class="ok"><b>la media</b><span class="dq-sub">$\operatorname{SE}=s/\sqrt n$</span></p>
+        <p class="no"><b>varianza, mediana, percentili, $r$</b><span class="dq-sub">nessuna formula semplice</span></p>
+      </div>
+      <div class="es-def fragment"><b>Errore standard</b> di una statistica $T$:<br>la stima della sua deviazione standard, cioè di quanto balla<br>da un campione all'altro</div>
+      <p class="dq-end fragment">Il bootstrap lo stima <b>senza conoscere $F$</b> e <b>senza una formula</b></p>
+      <aside class="notes">All'ingresso la domanda del pacco: 0,185 è una stima; rifacendo il sondaggio verrebbe un'altra media e un'altra varianza. Click 1: per la media la formula c'è, per le altre statistiche no. Per la varianza esiste la via del chi quadrato, ma vale per dati normali, e qui i dati sono zeri e uni. Click 2: finora «errore standard» voleva dire quello della media; l'idea vale per ogni statistica, perché ogni statistica è una variabile aleatoria con la sua deviazione standard. Click 3: l'obiettivo del bootstrap. Alla lavagna: «SE di T = quanto balla T».</aside>
+    </section>
+
+    <!-- L2-06 · il bootstrap parametrico -->
+    <section id="bootstrap-parametrico">
+      <p class="badge">Il bootstrap parametrico, in cinque passi</p>
+      <div class="bp-rows">
+        <p class="bp-row bp-head"><span class="bp-n"></span><span>in generale</span><span>nel sondaggio</span></p>
+        <p class="bp-row fragment"><span class="bp-n">1</span><span>popolazione finta: il modello, con la <b>stima</b> al posto del parametro</span><span class="bp-v">Bernoulli, con<br>$\hat p=0{,}765$</span></p>
+        <p class="bp-row fragment"><span class="bp-n">2</span><span>un nuovo campione, della <b>stessa dimensione $n$</b></span><span class="bp-v">34 risposte</span></p>
+        <p class="bp-row fragment"><span class="bp-n">3</span><span>la statistica su questo campione</span><span class="bp-v">una varianza</span></p>
+        <p class="bp-row fragment"><span class="bp-n">4</span><span>ripeto $B$ volte i passi 2 e 3</span><span class="bp-v">10 000 varianze</span></p>
+        <p class="bp-row fragment"><span class="bp-n">5</span><span>la <b>deviazione standard</b> dei $B$ valori: è l'errore standard</span><span class="bp-v">0,04</span></p>
+      </div>
+      <p class="bp-res fragment">varianza delle risposte: $\;0{,}185\pm0{,}04$</p>
+      <p class="bp-end fragment">0,185 descrive gli <b>studenti</b> · 0,04 descrive la nostra <b>stima</b></p>
+      <aside class="notes">Un passo per click: prima la regola, poi il sondaggio. Passo 1: la popolazione vera non la conosciamo, usiamo il modello bernoulliano con p stimata, 26/34. Passo 2: 34 perché 34 sono gli studenti; con 50 risposte ne estrarremmo 50. Passo 5: la deviazione standard campionaria delle 10 000 varianze, 0,039. Click 6: il risultato. La stima resta 0,185, quella calcolata sul campione vero: la media delle varianze simulate, 0,18, non la sostituisce, perché la simulazione non aggiunge informazione. Click 7: la varianza e l'errore standard della varianza sono due cose diverse. Si chiama parametrico perché ha bisogno di un modello con un parametro.</aside>
+    </section>
+
+    <!-- L2-07 · i due mondi -->
+    <section id="schema-bootstrap">
+      <p class="badge">Il bootstrap di Efron: nemmeno il modello</p>
+      <svg class="scene-svg" width="1180" height="510" viewBox="0 0 1180 510" role="img" aria-label="Schema a due righe. In alto il mondo vero: la popolazione F, sconosciuta, genera un campione di n valori, da cui si calcola la stima. In basso il mondo del bootstrap: il campione, con probabilità uno su n per ogni valore, prende il posto di F e genera molti campioni bootstrap con reinserimento; da ciascuno si calcola una replica, e la deviazione standard delle repliche è l'errore standard bootstrap."></svg>
+      <aside class="notes">All'ingresso il mondo vero: da F un solo campione, e una sola stima. Click 1: il campione scende di una riga e fa da popolazione. Ogni valore ha probabilità 1/n: si chiama distribuzione empirica, e si scrive F con il cappello, come la stima di p; un valore che compare due volte ha probabilità 2/n. Click 2: da lì si estraggono i campioni bootstrap: n valori con reinserimento, cioè rimettendo ogni volta il valore nella lista. Click 3: su ciascuno la statistica, che si chiama replica; la deviazione standard delle repliche, calcolata dividendo per B − 1, è l'errore standard bootstrap. I passi sono gli stessi di prima: cambia solo il primo. Da qui in poi «bootstrap», senza aggettivi, è questo.</aside>
+    </section>
+
+    <!-- L2-08 · widget: un campione bootstrap alla volta -->
+    <section id="campioni-bootstrap">
+      <p class="badge">Dodici latenze, in millisecondi</p>
+      <div class="wc-box" id="bt-box" data-prevent-swipe>
+        <div class="bt-chips"></div>
+        <div class="wc-ctrl">
+          <label>statistica <select>
+            <option value="media">media</option>
+            <option value="mediana">mediana</option>
+          </select></label>
+          <button class="psi-btn" type="button" data-add="1">Un campione bootstrap</button>
+          <button class="psi-btn ghost" type="button" data-add="100">Altri 100</button>
+          <button class="psi-btn ghost" type="button" data-add="1000">Altri 1000</button>
+          <button class="psi-btn ghost" type="button" data-zero>Azzera</button>
+        </div>
+        <svg class="scene-svg" width="1100" height="330" viewBox="0 0 1100 330" role="img" aria-label="Istogramma verde delle repliche bootstrap della statistica scelta. Una linea arancione segna il valore sul campione vero; due linee azzurre tratteggiate segnano i percentili 2,5 e 97,5 delle repliche."></svg>
+        <p class="wc-out"></p>
+      </div>
+      <aside class="notes">Il widget della dispensa: parte vuoto. Premi «Un campione bootstrap» tre volte: i valori estratti si accendono, ×2 e ×3 sono quelli usciti più volte, gli sbiaditi non sono usciti. Ogni volta leggi la replica. «Quanti sono rimasti fuori?» (è il sondaggio). Poi «Altri 1000» due o tre volte: l'istogramma è un po' storto, con una coda a destra, che dipende da quante volte entra il 139. Poi la mediana: più stretto e fatto di pochi valori, il 139 da solo non la sposta. Le due linee tratteggiate servono tra poco. Perché cominciare dalla media, che la formula ce l'ha? Per controllare il bootstrap dove la risposta è nota.</aside>
+    </section>
+
+    <!-- L2-09 · perché con reinserimento -->
+    <section id="perche-reinserimento">
+      <p class="badge">Due perché</p>
+      <div class="pr-rows">
+        <div class="pr-row fragment">
+          <p class="pr-q">Perché <b>con reinserimento</b>?</p>
+          <p class="pr-a">senza, escono sempre <b>gli stessi 12 valori</b>: stessa media ogni volta, errore standard zero</p>
+        </div>
+        <div class="pr-row fragment">
+          <p class="pr-q">Perché <b>della stessa dimensione $n$</b>?</p>
+          <p class="pr-a">l'incertezza dipende da $n$: campioni di 100 valori danno quella di 100 latenze</p>
+        </div>
+      </div>
+      <p class="pr-end fragment">Dati fatti di 0 e 1: i due bootstrap <b>coincidono</b></p>
+      <aside class="notes">Prima di ogni click lascia rispondere la classe. Click 1: estrarre 12 valori da 12 senza rimetterli vuol dire cambiare solo l'ordine. Sono le ripetizioni a imitare la differenza tra un campione e l'altro. Click 2: con campioni di 100 l'errore standard verrebbe circa un terzo di quello giusto, e l'intervallo illusoriamente stretto. Click 3: nel sondaggio si estrae 34 volte un valore che è 1 con probabilità 26/34: è lo stesso procedimento del bootstrap parametrico. Attenzione: la probabilità va alle posizioni della lista, quindi 26/34 all'uno e 8/34 allo zero, non metà e metà. Poi la rivelazione.</aside>
+    </section>
+
+    <!-- L2-09b · sondaggio s10-3 (rivelazione) -->
+    <section id="sondaggio-3-rivela" class="sondaggio rivela" data-poll="s10-3">
+      <p class="badge">Sondaggio · rivelazione (V)</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Da una lista di <b>12 dati</b> estrai 12 volte un valore a caso, <b>rimettendolo ogni volta</b> nella lista. In media, quanti dei 12 dati non escono mai?</p>
+          <ol class="sondaggio-opts">
+            <li><span>1</span>Nessuno</li>
+            <li><span>2</span>Circa 1</li>
+            <li><span>3</span>Circa 4</li>
+            <li><span>4</span>Circa 6</li>
+          </ol>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <div class="rv-foot">
+        <p class="rv-line fragment">un dato non esce mai con probabilità $\left(\frac{11}{12}\right)^{12}\approx0{,}35$: in media $12\cdot0{,}35\approx4{,}2$ dati</p>
+      </div>
+      <aside class="notes">Premi V. Risposta attesa 3. La 1 viene da chi pensa a un rimescolamento senza reinserimento; la 2 da chi immagina «qualche ripetizione»; la 4 da chi pensa che metà dei valori si ripeta e metà manchi. Click 1: il conto. A ogni estrazione quel dato non esce con probabilità 11/12, e le 12 estrazioni sono indipendenti; la media si ottiene sommando 12 indicatrici (Settimana 4). Per n grande la probabilità tende a 1/e ≈ 0,37.</aside>
+    </section>
+
+    <!-- L2-10 · controllo c3 -->
+    <section id="sondaggio-c3" class="sondaggio" data-poll="s10-c3">
+      <p class="badge">Controllo comprensione</p>
+      <div class="sondaggio-grid">
+        <div>
+          <p class="sondaggio-q">Come va con il <b>bootstrap di Efron</b>?</p>
+          <ol class="sondaggio-opts">
+            <li><span>1</span>Ho capito e saprei rifarlo</li>
+            <li><span>2</span>Ho capito a metà / ho dubbi</li>
+            <li><span>3</span>Mi sono perso</li>
+          </ol>
+          <p class="sondaggio-hint">Inquadra il QR · voto anonimo · risultato immediato</p>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Un minuto, rivelazione immediata (V). Se 2 + 3 superano un terzo, torna al widget e fai due campioni bootstrap commentando ogni passo: estraggo, calcolo, metto da parte. Poi l'esercizio a mano.</aside>
+    </section>
+
+    <!-- L2-11 · Esercizio D -->
+    <section id="es-bootstrap-mano">
+      <p class="badge">Esercizio · a coppie</p>
+      <div class="e4-wrap">
+        <div class="dv-ex ei-ex">
+          <p>Il campione ha due soli valori: <b>2</b> e <b>8</b>.</p>
+          <ol class="dv-steps">
+            <li>Elenca tutti i campioni bootstrap di dimensione 2, e la media di ciascuno.</li>
+            <li>Qual è la deviazione standard di queste medie, cioè l'errore standard bootstrap?</li>
+            <li>Confrontalo con $s/\sqrt n$.</li>
+          </ol>
+          <p class="fragment" data-fragment-index="2">1. $(2,2),\,(2,8),\,(8,2),\,(8,8)$, con probabilità $\tfrac14$: medie $2,\,5,\,5,\,8$</p>
+          <p class="fragment" data-fragment-index="3">2. media 5, varianza $\frac{9+0+0+9}{4}=4{,}5$: errore standard $\sqrt{4{,}5}\approx2{,}12$</p>
+          <p class="fragment" data-fragment-index="4">3. $s^2=\frac{9+9}{1}=18$, quindi $s/\sqrt2=3$: più grande, perché $s^2$ divide per $n-1$. Con $n=2$ si vede, con $n$ grande no</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer di 4′. Click 2–4: la soluzione, 3 minuti di correzione. Qui non si simula: i campioni bootstrap possibili sono solo quattro, quindi la distribuzione delle medie è nota per intero e la varianza si calcola con la definizione, dividendo per 4. Punto 3: la distribuzione empirica di {2, 8} ha varianza 18/2 = 9, e √(9/2) = 2,12; la formula parte da s² = 18, che divide per n − 1 = 1. Con due dati nessuno dei due numeri merita fiducia. Errori attesi: contare solo tre campioni, dimenticando che (2, 8) e (8, 2) sono distinti; usare la varianza 18 dei dati al posto di quella delle medie.</aside>
+    </section>
+
+    <!-- L2-12 · l'intervallo con i percentili -->
+    <section id="percentili">
+      <p class="badge">Le 10 000 repliche della media</p>
+      <div class="s10-grid">
+        <svg class="scene-svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-label="Istogramma delle 10 000 repliche della media delle dodici latenze, con una coda verso destra e la media del campione vero, 58,3, in arancione. I percentili 2,5 e 97,5 sono 47 e 75. Sotto, due segmenti: l'intervallo bootstrap da 47 a 75, più lungo a destra, e quello con la formula da 43 a 74, simmetrico."></svg>
+        <div class="s10-side">
+          <p class="dim pc-1">deviazione standard delle repliche:<br><b class="highlight">SE bootstrap = 7,5 ms</b><br><span class="muted">con la formula: $27{,}1/\sqrt{12}\approx7{,}8$</span></p>
+          <p class="dim pc-2">taglio il 2,5% delle repliche da ogni parte:<br><b class="data">[47; 75] ms</b></p>
+          <p class="dim pc-3">$58{,}3\pm1{,}96\cdot7{,}8$: <b>[43; 74]</b> ms<br>simmetrico; le repliche no</p>
+          <p class="dim pc-4">mediana 50,5: SE <b>4,5</b>, <b>[44; 60,5]</b><br><b class="red">nessuna formula semplice</b></p>
+        </div>
+      </div>
+      <aside class="notes">All'ingresso l'istogramma del widget con 10 000 repliche; in arancione la media del campione vero, 58,3. Click 1: l'errore standard bootstrap; la formula dà quasi lo stesso numero, e ci dice che il bootstrap funziona. Se chiedono perché 7,5 e non 7,8: la formula parte da s, che divide per n − 1 perché stima; la distribuzione empirica la conosciamo per intero, e la sua deviazione standard divide per n. Click 2: ordino le repliche e prendo i percentili 2,5% e 97,5%, la 250ª e la 9750ª: è l'intervallo di confidenza bootstrap con il metodo dei percentili. Click 3: quello con la formula, simmetrico per costruzione. «Perché il bootstrap si allunga a destra?» Il 139: a volte non entra, a volte entra due o tre volte. Per precisione: con s e 12 dati il valore critico sarebbe 2,20, non 1,96; l'intervallo sarebbe più largo, ma sempre simmetrico. Click 4: la mediana, il caso in cui il bootstrap serve davvero. A che serve l'errore standard, se l'intervallo viene dai percentili? A scrivere stima ± SE e a confrontare stimatori: qui la mediana balla meno della media.</aside>
+    </section>
+
+    <!-- L2-13 · Esercizio E -->
+    <section id="es-procedura">
+      <p class="badge">Esercizio · a coppie · domanda d'esame</p>
+      <div class="e4-wrap">
+        <div class="dv-ex ep-ex">
+          <p>Un servizio ha registrato <b>500 tempi di risposta</b> indipendenti.</p>
+          <ol class="dv-steps">
+            <li>Descrivi, passo per passo e senza formule, il bootstrap che dà un intervallo al 95% per il <b>percentile 90</b>, il valore sotto cui cade il 90% dei tempi.</li>
+            <li>Perché per il percentile 99,9 sarebbe poco affidabile?</li>
+          </ol>
+          <div class="fragment ep-list" data-fragment-index="2">
+            <p>la stima: il percentile 90 dei 500 tempi</p>
+            <p>estraggo 500 valori, con reinserimento</p>
+            <p>calcolo il loro percentile 90: una replica</p>
+            <p>ripeto 10 000 volte</p>
+            <p>ordino le 10 000 repliche</p>
+            <p>estremi: i percentili 2,5% e 97,5%</p>
+          </div>
+          <p class="fragment" data-fragment-index="3">2. Sopra quel livello c'è in media <b>mezzo valore</b> su 500: decidono uno o due tempi estremi</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="7" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer di 7′; scrivono in prosa, come all'esame. Poi due coppie leggono la loro procedura e la classe controlla che non manchi niente. Click 2: i sei passi per la correzione. Click 3: il percentile 99,9. Errori attesi: estrarre 90 valori invece di 500; prendere i livelli 5% e 95%; estrarre senza reinserimento; usare 1,96 dentro la procedura. Attenzione ai due «percentili»: il 90 è la statistica, il 2,5 e il 97,5 sono i tagli sulle repliche.</aside>
+    </section>
+
+    <!-- ───── Atto VI · come si legge un intervallo al 95% ───── -->
+
+    <!-- L2-14 · la frase che tutti dicono -->
+    <section id="lettura-domanda">
+      <p class="badge">Come si legge il «95%»?</p>
+      <p class="ld-int">Il sondaggio: [0,62; 0,91] al 95%</p>
+      <p class="ld-q">«$p$ sta tra 0,62 e 0,91<br>con probabilità 0,95»</p>
+      <p class="ld-ask">È giusto?</p>
+      <aside class="notes">È la domanda rimasta aperta alla fine della Lezione 1. Chiedi se la frase è giusta e non rispondere. Poi: «dopo il sondaggio, che cosa c'è ancora di aleatorio?» Prima del sondaggio gli estremi dell'intervallo; dopo, niente: 0,62 e 0,91 sono due numeri, p è un altro numero. L'intervallo è quello con 1,96 errori standard, lo stesso che dà il bootstrap.</aside>
+    </section>
+
+    <!-- L2-15 · widget: cento intervalli -->
+    <section id="copertura">
+      <p class="badge">Cento sondaggi, cento intervalli, un solo $p$</p>
+      <div class="wc-box" id="cp-box" data-prevent-swipe>
+        <div class="wc-ctrl cp-ctrl">
+          <label>$p$ <input type="range" data-k="p" min="0.05" max="0.95" step="0.05" value="0.75"> <b data-v="p">0,75</b></label>
+          <label>$n$ <input type="range" data-k="n" min="5" max="200" step="1" value="34"> <b data-v="n">34</b></label>
+          <label><select>
+            <option value="1">68% (z = 1)</option>
+            <option value="1.96" selected>95% (z = 1,96)</option>
+            <option value="3">99,7% (z = 3)</option>
+          </select></label>
+          <button class="psi-btn" type="button" data-cento>100 sondaggi</button>
+          <button class="psi-btn ghost" type="button" data-raro>caso difficile</button>
+        </div>
+        <svg class="scene-svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-label="Cento segmenti orizzontali, uno per sondaggio simulato, centrati sulla proporzione stimata. Una linea arancione verticale segna il valore vero p. I segmenti che la attraversano sono azzurri, quelli che la mancano sono rossi."></svg>
+        <p class="wc-out"></p>
+      </div>
+      <aside class="notes">Facciamo la parte di chi conosce la verità: p è fissata da noi. Premi «100 sondaggi»: ogni segmento è un sondaggio di n risposte, azzurro se contiene p, rosso se lo manca. Premi altre due o tre volte: la percentuale complessiva si ferma attorno al 94% (il 95% promesso, con un piccolo difetto: 34 risposte bernoulliane non sono una normale perfetta). Poi 68%: un segmento rosso su tre. Poi «caso difficile», p = 0,05 e n = 20 (rimetti il 95%): sotto il 65%, perché quando nessuno risponde sì la stima è 0, l'errore standard è 0 e l'intervallo è un punto. Il messaggio: il 95% è della procedura. Chi ha fatto un solo sondaggio vede un solo segmento, senza colore. Neyman, 1937.</aside>
+    </section>
+
+    <!-- L2-16 · confidenza e credibilità -->
+    <section id="bayesiana">
+      <p class="badge">Due intervalli, due letture del 95%</p>
+      <div class="by-grid">
+        <div class="by-card conf fragment">
+          <p class="by-h">intervallo di confidenza</p>
+          <p class="by-i">[0,62; 0,91]</p>
+          <p>$p$ è <b>fisso</b>; aleatori sono gli estremi, prima dei dati</p>
+          <p class="by-k">il 95% è della <b>procedura</b></p>
+          <p class="by-s">lettura frequentista · J. Neyman, 1937</p>
+        </div>
+        <div class="by-card cred fragment">
+          <p class="by-h">intervallo di credibilità</p>
+          <p class="by-i">[0,60; 0,87]</p>
+          <p>$p$ è <b>incerto per noi</b>: dalla distribuzione a priori a quella a posteriori</p>
+          <p class="by-k">il 95% è di <b>$p$</b>, dati i dati</p>
+          <p class="by-s">lettura bayesiana · Settimana 2</p>
+        </div>
+      </div>
+      <p class="by-end fragment">La frase «$p$ sta qui con probabilità 0,95» è giusta solo a <b>destra</b>, e il prezzo è scegliere una distribuzione a priori</p>
+      <aside class="notes">Click 1: la lettura di oggi. Se tutti gli statistici usano questa procedura, circa il 95% dei loro intervalli contiene il valore vero, e non sanno quali. Click 2: si cambia il modo di intendere la probabilità, come misura della nostra incertezza (Settimana 1), e si aggiorna con il teorema di Bayes (Settimana 2). Se prima dei dati tutti i valori di p tra 0 e 1 sono ugualmente plausibili, dopo 26 sì e 8 no l'intervallo di credibilità è [0,60; 0,87]: il calcolo è soltanto mostrato e non è richiesto. Click 3: la frase di prima. A voce, se c'è tempo: nel 1908 Gosset scriveva che «le probabilità sono circa 666 contro uno che il 2 sia il sonnifero migliore», una frase che oggi chiameremmo bayesiana.</aside>
+    </section>
+
+    <!-- L2-17 · sondaggio s10-4 -->
+    <section id="sondaggio-4" class="sondaggio" data-poll="s10-4">
+      <p class="badge">Sondaggio</p>
+      <div class="sondaggio-grid s4-grid">
+        <div>
+          <p class="sondaggio-q">Intervallo di <b>confidenza</b> al 95% per $p$: da 0,62 a 0,91. Quale frase è corretta?</p>
+          <ol class="sondaggio-opts long">
+            <li><span>1</span>p sta tra 0,62 e 0,91 con probabilità 0,95</li>
+            <li><span>2</span>Il 95% degli studenti ha dato una risposta tra 0,62 e 0,91</li>
+            <li><span>3</span>La procedura produce intervalli che contengono p in circa il 95% dei sondaggi</li>
+            <li><span>4</span>Rifacendo il sondaggio, il 95% delle stime cadrebbe tra 0,62 e 0,91</li>
+          </ol>
+          <p class="sondaggio-hint">Inquadra il QR · voto anonimo, uno per telefono</p>
+        </div>
+        <div class="sondaggio-join"></div>
+      </div>
+      <aside class="notes">Due minuti, poi V. Risposta attesa 3. La 1 è la lettura bayesiana di un intervallo frequentista. La 2 confonde la media con i dati: le risposte sono 0 o 1, nessuna sta tra 0,62 e 0,91. La 4 è sottile, discutila: le nuove stime si distribuirebbero attorno a p, non attorno a 0,765.</aside>
+    </section>
+
+    <!-- L2-18 (S) · i limiti -->
+    <section id="limiti">
+      <p class="badge">Che cosa il bootstrap non garantisce</p>
+      <div class="lt-rows">
+        <p class="lt-row fragment"><span class="lt-h">dati dipendenti</span><span>la crescita delle case: correlazione 0,68 tra anni vicini</span><span class="lt-e">SE troppo piccolo</span></p>
+        <p class="lt-row fragment"><span class="lt-h">pochi dati</span><span>dodici latenze: nessuna estrazione supera 139 ms</span><span class="lt-e">code invisibili</span></p>
+        <p class="lt-row fragment"><span class="lt-h">statistiche estreme</span><span>il massimo: due campioni bootstrap su tre lo ripetono identico</span><span class="lt-e">non dice quanto può salire</span></p>
+        <p class="lt-row fragment"><span class="lt-h">dati falsi</span><span>il bootstrap misura il caso, non la verità dei dati</span><span class="lt-e">numeri precisi, ma falsi</span></p>
+      </div>
+      <p class="lt-end fragment">Prima di ogni errore standard: i dati sono <b>indipendenti</b>?</p>
+      <aside class="notes">(S) Se salti: leggi solo l'ultima frase e assegna la sezione della dispensa. Click 1: le case di Pellegrini: un anno di crescita forte è quasi sempre seguito da un altro, quindi 25 anni valgono come molti meno anni indipendenti; rimescolando gli anni uno per uno si distrugge la memoria della serie. Click 2: il bootstrap può solo riusare i valori che ha. Click 3: il massimo del campione bootstrap coincide con 139 con probabilità 1 − 0,35 = 0,65 e non lo supera mai. Click 4: se i dati sono inventati, il bootstrap descrive con precisione dati inventati; la Lettura B, facoltativa, racconta il caso del fondo di Madoff. Click 5: la frase da ricordare.</aside>
+    </section>
+
+    <!-- L2-19 (S) · Esercizio F -->
+    <section id="es-coppie">
+      <p class="badge">Esercizio · a gruppi di tre</p>
+      <div class="e4-wrap">
+        <div class="dv-ex ei-ex">
+          <p>Pearson e Lee: <b>1078 coppie</b> (padre, figlio), $r=0{,}51$. Ricampionando le coppie: SE 0,021, intervallo al 95% [0,47; 0,55].</p>
+          <p>Un collega ricampiona <b>separatamente</b> le 1078 altezze dei padri e le 1078 dei figli.</p>
+          <ol class="dv-steps">
+            <li>Che cosa ottiene, in media, come correlazione delle repliche?</li>
+            <li>Per quale domanda, diversa dalla nostra, il suo procedimento sarebbe sensato?</li>
+          </ol>
+          <p class="fragment" data-fragment-index="2">1. Circa <b>0</b>: ogni padre riceve un figlio a caso, e il legame sparisce</p>
+          <p class="fragment" data-fragment-index="3">2. «C'è davvero un legame?» Senza legame le repliche ballano attorno a 0 di circa $1/\sqrt{1078}\approx0{,}03$: 0,51 è a 17 deviazioni standard</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="6" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
+      <aside class="notes">(S) Se lo salti, a casa: è l'esercizio 9 della dispensa. Click 1: timer di 6′. Click 2–3: la soluzione, 4 minuti di correzione. La regola: quando i dati sono coppie, si ricampionano le coppie. Punto 2: rimescolare gli abbinamenti mostra quali correlazioni si ottengono per caso, se il legame non c'è; 0,51 è lontanissimo, quindi il caso non basta a spiegarlo. Errore atteso: «viene lo stesso risultato, solo con più variabilità».</aside>
+    </section>
+
+    <!-- L2-20 · uscita -->
+    <section id="uscita-2">
+      <p class="badge">Domanda d'uscita</p>
+      <p class="ux-q ux-big">In una frase: che cosa misura il bootstrap,<br>e che cosa non può misurare?</p>
+      <p class="ux-a fragment">Misura l'incertezza dovuta al caso del campionamento, se il campione è i.i.d. e abbastanza grande.</p>
+      <p class="ux-b fragment">Non vede la dipendenza tra i dati, le code che il campione non mostra, né se i dati sono veri.</p>
+      <p class="ux-home">A casa: dispensa, Atti IV–VI · esercizi 6–10 · laboratorio del bootstrap<br>Facoltative: Lettura A (Gosset) e Lettura B (il fondo di Madoff)</p>
+      <aside class="notes">Due risposte a voce, poi click 1 e 2. Anche se sei in ritardo, fai la domanda in un minuto. Chiudi entro le 12:45.</aside>
+    </section>
+
   </div></div>
   <script src="../../assets/slides/scene.js"></script>
   <script src="../../assets/sondaggi.js"></script>
@@ -441,6 +839,7 @@
   <script src="js/dati.js"></script>
   <script src="js/comuni.js"></script>
   <script src="js/lezione1.js"></script>
-  <script>PSIDeck.start({ onReady: function (deck) { PSISondaggio.bind(deck); S10.timers(deck); } });</script>
+  <script src="js/lezione2.js"></script>
+  <script>PSIDeck.start({ onReady: function (deck) { PSISondaggio.bind(deck); S10.timers(deck); S10L2.widget(); } });</script>
 </body>
 </html>

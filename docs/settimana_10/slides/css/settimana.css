@@ -1,6 +1,6 @@
 /*
  * Settimana 10: dai dati al modello.
- * Scene: js/dati.js, js/comuni.js, js/lezione1.js.
+ * Scene: js/dati.js, js/comuni.js, js/lezione1.js, js/lezione2.js.
  * Le regole comuni (badge, copertine, riepiloghi, esercizi, timer, uscite,
  * varianti dei sondaggi, pannello laterale delle scene) sono riprese dal mazzo
  * della Settimana 9, così questo mazzo non dipende dai fogli delle altre settimane.
@@ -35,6 +35,7 @@
 
 /* ── Testi dentro gli SVG (prima le misure, poi i colori: a parità vince l'ultimo) ── */
 .reveal .scene-svg .s10-label { font: 26px var(--r-main-font); fill: var(--psi-text); }
+.reveal .scene-svg .s10-big { font: 800 34px var(--r-main-font); fill: var(--psi-text); }
 .reveal .scene-svg .s10-small { font: 24px var(--r-main-font); fill: var(--psi-muted); }
 .reveal .scene-svg .s10-tick { font: 22px var(--r-main-font); fill: var(--psi-muted); }
 .reveal .scene-svg .s10-strong { fill: var(--psi-text); }
@@ -292,5 +293,133 @@
 .reveal .sy-end { margin-top: 6px; font-weight: 700; }
 .reveal .sy-ex p { margin: 0 0 10px; line-height: 1.35; }
 .reveal .sy-steps li { margin: 0 0 8px; line-height: 1.3; }
+.reveal #sony-problema .sy-ctx { text-align: center; }
+.reveal .sy-zone { margin: 4px auto 0; }
+.reveal .sy-leg { margin: 8px 0 0; font-size: .8em; }
+.reveal .sy-leg .a { color: var(--s10-ok); } .reveal .sy-leg .b { color: var(--s10-data); }
+.reveal .sy-leg .c { color: var(--psi-muted); } .reveal .sy-leg .d { color: var(--s10-red); }
+.reveal #sony-problema .sy-q { font-size: .95em; }
+.reveal .sy-tab { margin: 0 0 10px; border-collapse: collapse; font-size: 1.25em; }
+.reveal .sy-tab th, .reveal .sy-tab td { padding: 3px 26px; border: 0; border-bottom: 1px solid #ffffff22; text-align: right; font-variant-numeric: tabular-nums; }
+.reveal .sy-tab th:first-child { padding-left: 4px; text-align: left; font-weight: 400; }
+.reveal .sy-tab thead th { font-weight: 700; color: var(--psi-muted); font-size: .9em; }
+.reveal .sy-tab tbody td { color: var(--s10-data); font-weight: 800; }
+.reveal .sy-ex .katex { font-size: 1em; }
+.reveal .sy-tab .fragment, .reveal .sy-tab tbody td.fragment { color: var(--s10-ok); }
+.reveal .sf-q { margin: 6px 0 0 !important; font-size: .95em; }
+.reveal .sf-end { margin: 8px 0 0; font-size: .85em; color: var(--s10-ok); }
 .reveal .sy-a { display: block; color: var(--s10-ok); font-weight: 700; }
 .reveal .ux-b { font-size: .85em; font-weight: 700; color: var(--psi-b); margin: 10px 0 0; }
+
+/* ════════ Lezione 2 ════════ */
+
+/* L2-02 Efron */
+.reveal .ef-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; max-width: 1200px; margin: 0 auto; text-align: left; }
+.reveal .ef-col { padding: 20px 26px; border-radius: 16px; border: 2px solid #ffffff26; background: #ffffff08; }
+.reveal .ef-col.new { border-color: var(--s10-ok); background: #38ef7d10; }
+.reveal .ef-col p { margin: 0 0 16px; font-size: .8em; line-height: 1.4; }
+.reveal .ef-col .ef-h { font-size: .8em; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--psi-muted); }
+.reveal .ef-col.new .ef-h { color: var(--s10-ok); }
+.reveal .ef-col .ef-q { font-size: 1.02em; font-weight: 600; line-height: 1.38; }
+.reveal .ef-q b { color: var(--s10-ok); }
+.reveal .ef-col .ef-src { margin: 22px 0 0; font-size: .67em; color: var(--psi-muted); }
+
+/* L2-03 i due mazzi */
+.reveal .dm-end { margin: 18px 0 0; font-size: .95em; font-weight: 600; }
+.reveal .dm-end b { color: var(--s10-ok); }
+
+/* L2-05 la domanda in sospeso */
+.reveal .dq-q { margin: 6px 0 22px; font-size: 1.1em; line-height: 1.4; }
+.reveal .dq-q b { color: var(--psi-b); }
+.reveal .dq-two { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; max-width: 1080px; margin: 0 auto 22px; }
+.reveal .dq-two p { margin: 0; padding: 14px 18px; border-radius: 14px; border: 2px solid #38ef7d66; background: #ffffff08; font-size: .85em; }
+.reveal .dq-two p.no { border-color: #ff6b6b66; }
+.reveal .dq-two p > .dq-sub { display: block; margin-top: 8px; color: var(--s10-ok); }
+.reveal .dq-two p.no > .dq-sub { color: var(--s10-red); }
+.reveal .dq-end { margin: 20px 0 0; font-size: .95em; font-weight: 600; }
+.reveal .dq-end b { color: var(--s10-ok); }
+
+/* L2-06 bootstrap parametrico */
+.reveal .bp-rows { max-width: 1200px; margin: 0 auto; text-align: left; }
+.reveal .bp-row { display: grid; grid-template-columns: 44px 1fr 290px; gap: 18px; align-items: center; margin: 0 0 9px; padding: 9px 18px; border-radius: 12px; background: #ffffff08; border: 1px solid #ffffff1f; font-size: .8em; line-height: 1.3; }
+.reveal .bp-row.bp-head { padding: 0 18px; background: none; border-color: transparent; font-size: .7em; color: var(--psi-muted); }
+.reveal .bp-row > .bp-n { color: var(--psi-b); font-weight: 800; font-size: 1.15em; }
+.reveal .bp-row > .bp-v { color: var(--s10-data); font-weight: 700; }
+.reveal .bp-res { display: table; margin: 16px auto 0; padding: 8px 28px; border-radius: 14px; border: 3px solid var(--s10-ok); background: #38ef7d10; font-size: .95em; font-weight: 700; }
+.reveal .bp-end { margin: 12px 0 0; font-size: .8em; }
+.reveal .bp-end b { color: var(--s10-ok); }
+
+/* Widget della Lezione 2 (base: Settimana 9) */
+.reveal .wc-box { max-width: 1200px; margin: 0 auto; }
+.reveal .wc-ctrl { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; margin: 0 0 8px; font-size: .72em; }
+.reveal .wc-ctrl label { display: flex; align-items: center; gap: 12px; }
+.reveal .wc-ctrl input[type=range] { width: 170px; accent-color: var(--s10-ok); }
+.reveal .wc-ctrl select { font: inherit; background: #1f2933; color: var(--psi-text); border: 1px solid #ffffff40; border-radius: 8px; padding: 2px 8px; }
+.reveal .wc-ctrl label b { display: inline-block; min-width: 2.2em; text-align: left; }
+.reveal .wc-ctrl .psi-btn { font-size: 1em; padding: 6px 18px; }
+.reveal .cp-ctrl { gap: 16px; flex-wrap: nowrap; white-space: nowrap; }
+.reveal .cp-ctrl input[type=range] { width: 125px; }
+.reveal .wc-out { margin: 6px auto 0; font-size: .75em; line-height: 1.35; min-height: 1.4em; }
+.reveal .wc-out b.ok { color: var(--s10-ok); }
+.reveal .wc-out b.vera { color: var(--s10-data); }
+.reveal .wc-out b.lim { color: var(--s10-red); }
+.reveal .bt-chips { display: flex; justify-content: center; gap: 14px; margin: 6px 0 18px; }
+.reveal .bt-chip { position: relative; min-width: 76px; padding: 8px 4px; border-radius: 12px; border: 2.5px solid var(--s10-data); background: #38bdf81f; font-size: .95em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.reveal .bt-chip.on { border-color: var(--s10-model); background: #fb923c3d; }
+.reveal .bt-chip.off { opacity: .28; border-style: dashed; }
+.reveal .bt-chip i { position: absolute; top: -18px; right: -12px; padding: 0 9px; border-radius: 14px; background: var(--s10-model); color: #191919; font-size: .72em; font-style: normal; font-weight: 800; line-height: 1.45; }
+
+/* L2-09 due perché */
+.reveal .pr-rows { max-width: 1150px; margin: 10px auto 0; }
+.reveal .pr-row { display: grid; grid-template-columns: 380px 1fr; gap: 26px; align-items: center; margin: 0 0 22px; padding: 20px 26px; border-radius: 16px; background: #ffffff08; border: 1px solid #ffffff1f; text-align: left; }
+.reveal .pr-row p { margin: 0; line-height: 1.38; }
+.reveal .pr-q { font-size: .95em; font-weight: 600; }
+.reveal .pr-q b { color: var(--psi-b); }
+.reveal .pr-a { font-size: .85em; }
+.reveal .pr-a b { color: var(--s10-ok); }
+.reveal .pr-end { margin: 26px 0 0; font-size: .9em; }
+.reveal .pr-end b { color: var(--s10-ok); }
+
+/* L2-12 percentili */
+.reveal #percentili .s10-side p { margin-bottom: 18px; }
+.reveal #percentili .s10-side b.data { color: var(--s10-data); }
+
+/* L2-13 la procedura */
+.reveal .ep-ex { font-size: .76em; }
+.reveal .ep-ex p { margin: 0 0 8px; line-height: 1.32; }
+.reveal .ep-ex .dv-steps li { margin: 0 0 6px; line-height: 1.32; }
+.reveal .ep-list { counter-reset: ep; display: grid; grid-template-columns: 1fr; gap: 3px; margin: 6px 0 10px; padding: 10px 18px; border-radius: 12px; border: 1px solid #38ef7d55; background: #38ef7d0d; }
+.reveal .ep-list p { counter-increment: ep; margin: 0; padding-left: 1.5em; position: relative; }
+.reveal .ep-list p::before { content: counter(ep); position: absolute; left: 0; font-weight: 800; }
+
+/* L2-14 la frase che tutti dicono */
+.reveal .ld-int { margin: 10px 0 34px; font-size: 1em; color: var(--s10-data); font-weight: 700; }
+.reveal .ld-q { margin: 0; font-size: 1.6em; font-weight: 800; line-height: 1.3; }
+.reveal .ld-ask { margin: 40px 0 0; font-size: 1.3em; font-weight: 800; color: var(--psi-b); }
+
+/* L2-16 confidenza e credibilità */
+.reveal .by-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1180px; margin: 0 auto; }
+.reveal .by-card { padding: 18px 24px; border-radius: 16px; border: 3px solid var(--s10-data); background: #38bdf80d; }
+.reveal .by-card.cred { border-color: var(--s10-third); background: #c084fc0d; }
+.reveal .by-card p { margin: 0 0 12px; font-size: .8em; line-height: 1.38; }
+.reveal .by-card .by-h { font-weight: 800; font-size: .9em; color: var(--s10-data); }
+.reveal .by-card.cred .by-h { color: var(--s10-third); }
+.reveal .by-card .by-i { font-size: 1.15em; font-weight: 800; }
+.reveal .by-card .by-k { font-size: .95em; font-weight: 600; }
+.reveal .by-card .by-k b { color: var(--s10-ok); }
+.reveal .by-card .by-s { margin: 0; font-size: .67em; color: var(--psi-muted); }
+.reveal .by-end { max-width: 1120px; margin: 22px auto 0; font-size: .85em; line-height: 1.4; }
+.reveal .by-end b { color: var(--s10-third); }
+
+/* L2-18 limiti */
+.reveal .lt-rows { max-width: 1200px; margin: 0 auto; text-align: left; }
+.reveal .lt-row { display: grid; grid-template-columns: 270px 1fr 290px; gap: 22px; align-items: center; margin: 0 0 14px; padding: 14px 22px; border-radius: 14px; background: #ffffff08; border: 1px solid #ff6b6b44; font-size: .8em; line-height: 1.35; }
+.reveal .lt-row > .lt-h { font-weight: 800; color: var(--psi-b); }
+.reveal .lt-row > .lt-e { font-weight: 700; color: var(--s10-red); }
+/* Righe bilanciate: niente parole sole a fine capoverso */
+.reveal .lt-row > span, .reveal .pr-a, .reveal .by-card p, .reveal .by-end, .reveal #uscita-2 p { text-wrap: balance; }
+.reveal .lt-end { margin: 24px 0 0; font-size: 1em; font-weight: 700; }
+.reveal .lt-end b { color: var(--s10-ok); }
+
+/* L2-20 uscita */
+.reveal .ux-big { font-size: 1.35em; margin: 10px 0 26px; }

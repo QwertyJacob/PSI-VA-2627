@@ -2,7 +2,8 @@
  * Settimana 10: dai dati al modello (campioni, stime, intervallo di confidenza).
  * Utilità comuni alle scene (base: Settimana 9): testi SVG, numeri
  * all'italiana, assi, la funzione Φ e la densità normale, i timer degli
- * esercizi. Dati delle figure in dati.js; scene della Lezione 1 in lezione1.js.
+ * esercizi. Dati delle figure in dati.js; scene in lezione1.js e
+ * lezione2.js.
  */
 window.S10 = (function () {
   'use strict';
@@ -30,7 +31,7 @@ window.S10 = (function () {
   function it(x, digits) {
     return x.toFixed(digits).replace('.', ',').replace('-', '−');
   }
-  function migliaia(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function migliaia(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   // Valori [v0, v1] → pixel [P0, P1] (anche decrescente, per gli assi verticali).
   function scale(v0, v1, P0, P1) {
     return function (v) { return P0 + (v - v0) * (P1 - P0) / (v1 - v0); };

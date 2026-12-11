@@ -23,24 +23,21 @@
 .s10-chip sup { position: absolute; top: -8px; right: -6px; background: #e07a1f; color: #fff; border-radius: 8px; font-size: 0.75em; padding: 0 4px; }
 </style>
 
-*Fino a oggi conoscevamo la distribuzione e calcolavamo la probabilità dei dati. Che cosa possiamo dire della distribuzione quando abbiamo soltanto i dati? Quanto sono incerte le nostre stime, e come si misura questa incertezza quando nessuna formula è a portata di mano? Dalle case americane di Paolo Pellegrini ai cartoncini di William Gosset nella birreria Guinness, fino al computer di Bradley Efron a Stanford e al fondo troppo perfetto di Bernard Madoff.*
+*Fino a oggi conoscevamo la distribuzione e calcolavamo la probabilità dei dati. Che cosa possiamo dire della distribuzione quando abbiamo soltanto i dati? Quanto sono incerte le nostre stime, e come si misura questa incertezza quando nessuna formula è a portata di mano? Dalle case americane di Paolo Pellegrini ai cartoncini di William Gosset nella birreria Guinness, fino al computer di Bradley Efron a Stanford.*
 
-[:material-presentation: Apri le slide della Lezione 1](slides/index.html){ .md-button .md-button--primary target="_blank" }
-
-!!! note "Seconda parte in arrivo"
-    Per ora è pubblicata la prima parte della settimana, quella della Lezione 1: le case di Pellegrini, popolazione, campione e stima, e quanto ci si può fidare di una stima (Atti I–III), con gli esercizi 1–5 e la Lettura A su Gosset. La seconda parte, con Efron, il bootstrap, il fondo di Madoff e la lettura del «95%», sarà pubblicata con la Lezione 2.
+[:material-presentation: Apri Slide della Lezione](slides/index.html){ .md-button .md-button--primary target="_blank" }
 
 ## Il percorso e ciò che è richiesto all’esame {: #esame }
 
 In tutte le settimane passate abbiamo seguito la stessa direzione. Prima fissavamo un modello, cioè una distribuzione con i suoi numeri (una moneta con $p=1/2$, tempi esponenziali con media 10 ms, altezze normali con media e varianza date), e poi calcolavamo la probabilità di ciò che avremmo osservato. Anche nella Settimana 9 il teorema del limite centrale partiva da una media $\mu$ e da una varianza $\sigma^2$ note e ci diceva dove sarebbe caduta la media di $n$ osservazioni. Questa settimana giriamo la freccia. Abbiamo davanti dei dati, e la distribuzione che li ha prodotti è sconosciuta. Che cosa possiamo dire di lei? È il passaggio dalla probabilità alla **statistica**, e la domanda che lo accompagna è sempre la stessa: quanto ci possiamo fidare di ciò che diciamo?
 
-Il lavoro è diviso in due parti, che corrispondono alle due lezioni. Nella prima parte diamo un nome alle cose: la popolazione, il campione, il parametro, lo stimatore e la stima. Scopriamo che uno stimatore è una variabile aleatoria, che cambia da un campione all’altro, e che la sua deviazione standard misura quanto è incerta la stima. Impariamo poi perché la varianza di un campione si calcola dividendo per $n-1$ e costruiamo il primo **intervallo di confidenza**. Nella seconda parte affrontiamo le stime per cui nessuna formula è comoda, come la deviazione standard o la correlazione di un campione, e impariamo il **bootstrap**: si chiede al computer di rifare migliaia di volte il campionamento, usando il campione stesso al posto della popolazione. Con il bootstrap costruiamo intervalli di confidenza per qualunque statistica, lo usiamo su dati veri, e infine ci chiediamo che cosa voglia dire, esattamente, la frase «al 95%».
+Il lavoro è diviso in due parti, che corrispondono alle due lezioni. Nella prima parte diamo un nome alle cose: la popolazione, il campione, il parametro, lo stimatore e la stima. Scopriamo che uno stimatore è una variabile aleatoria, che cambia da un campione all’altro, e che la sua deviazione standard misura quanto è incerta la stima. Impariamo poi perché la varianza di un campione si calcola dividendo per $n-1$ e costruiamo il primo **intervallo di confidenza**. Nella seconda parte affrontiamo le stime per cui nessuna formula è comoda, come la varianza, la mediana o la correlazione di un campione, e impariamo il **bootstrap**: si chiede al computer di rifare migliaia di volte il campionamento, usando il campione stesso al posto della popolazione. Con il bootstrap costruiamo intervalli di confidenza per qualunque statistica, e infine ci chiediamo che cosa voglia dire, esattamente, la frase «al 95%».
 
-Tre storie accompagnano le due lezioni. La prima lezione si apre nel 2005 a New York, dove un analista italiano, Paolo Pellegrini, guardò trent’anni di prezzi delle case americane e decise che gli ultimi anni non somigliavano a quelli di prima. La seconda lezione si apre a Stanford nel 1979, dove Bradley Efron propose di lasciare al computer il lavoro che gli statistici facevano con le formule, e si chiude con Harry Markopolos, che dal 1999 cercò per nove anni di convincere le autorità americane che i guadagni che il finanziere Bernard Madoff dichiarava ogni mese erano troppo belli per essere veri. Una quarta storia, quella di William Gosset, chimico della birreria Guinness, che nel 1908 scoprì che con pochi dati le stime ingannano più di quanto sembri, è nella Lettura A, facoltativa. Non devi ricordare date e nomi: le storie servono a capire perché le idee sono nate e quale problema risolvono.
+Due storie accompagnano le due lezioni. La prima lezione si apre nel 2005 a New York, dove un analista italiano, Paolo Pellegrini, guardò trent’anni di prezzi delle case americane e decise che gli ultimi anni non somigliavano a quelli di prima. La seconda lezione si apre a Stanford nel 1979, dove Bradley Efron propose di lasciare al computer il lavoro che gli statistici facevano con le formule. Altre due storie sono nelle letture facoltative. La Lettura A racconta di William Gosset, chimico della birreria Guinness, che nel 1908 scoprì che con pochi dati le stime ingannano più di quanto sembri. La Lettura B racconta di Harry Markopolos, che per nove anni cercò di convincere le autorità americane che i guadagni dichiarati dal finanziere Bernard Madoff erano troppo belli per essere veri. Non devi ricordare date e nomi: le storie servono a capire perché le idee sono nate e quale problema risolvono.
 
 All’esame devi saper spiegare con parole tue e con i simboli che cosa sono la popolazione, il campione i.i.d., il parametro, la statistica (o stimatore) e la stima, e perché uno stimatore è una variabile aleatoria, che con un altro campione prenderebbe un altro valore. Devi conoscere la definizione di stimatore corretto, sapere che la media campionaria e la varianza campionaria con il divisore $n-1$ sono stimatori corretti e saper spiegare a parole perché si divide per $n-1$; la dimostrazione è nel testo ma non è richiesta. Devi saper costruire e calcolare l’intervallo di confidenza per una media quando la deviazione standard è nota, $\bar x\pm z\,\sigma/\sqrt n$, con il ragionamento che lo ricava, e devi conoscere la definizione e il significato dell’**errore standard**, $\operatorname{SE}=s/\sqrt n$, e saperlo calcolare, anche per una proporzione. Devi sapere che, con $s$ al posto di $\sigma$, la regola 68–95–99,7 non si può usare con pochi dati. Devi saper descrivere a passi la procedura bootstrap che costruisce un intervallo di confidenza al 95% per una metrica osservata, per esempio un tempo di risposta, con il metodo dei percentili. Devi saper spiegare la differenza tra la lettura frequentista di un intervallo di confidenza (il 95% riguarda la procedura) e la lettura bayesiana di un intervallo di credibilità (il 95% riguarda il parametro), e saper dire quali frasi sul «95%» sono giuste e quali no. Infine devi saper dire quando l’errore standard e il bootstrap non meritano fiducia: dati dipendenti, come quelli di molte serie storiche, campioni molto piccoli, statistiche come il massimo.
 
-La distribuzione $t$ di Student compare soltanto come un fatto: non sono richieste né le sue tabelle né le sue formule, e quando serve un suo valore critico il testo lo fornisce. Il calcolo esplicito dell’intervallo di credibilità per il sondaggio è soltanto mostrato: il meccanismo della distribuzione a posteriori si studia nella Settimana 12. Le due letture, la A sulla storia di Gosset e la B sul test di permutazione, sono facoltative. Per codice, widget e fonti valgono le [indicazioni generali per lo studio](../index.md#esame).
+La distribuzione $t$ di Student compare soltanto come un fatto: non sono richieste né le sue tabelle né le sue formule, e quando serve un suo valore critico il testo lo fornisce. Il calcolo esplicito dell’intervallo di credibilità per il sondaggio è soltanto mostrato e non è richiesto. Le due letture, la A sulla storia di Gosset e la B sul fondo di Madoff, sono facoltative. Per codice, widget e fonti valgono le [indicazioni generali per lo studio](../index.md#esame).
 
 ## Da dove ripartiamo {: #prima-di-cominciare }
 
@@ -555,9 +552,482 @@ Un informatico incontra stime e errori standard ogni giorno, spesso senza chiama
 
 Abbiamo così una prima cassetta degli attrezzi: la media campionaria per stimare una media, la varianza campionaria con $n-1$ per stimare una varianza, l’errore standard $s/\sqrt n$ per dire quanto è incerta la stima della media, e l’intervallo di confidenza per riassumere tutto in una frase con un livello di fiducia. Ci manca però qualcosa. L’errore standard della media ha una formula semplice, $s/\sqrt n$, perché la varianza di una media si calcola facilmente. Ma quanto è incerta la deviazione standard $s$ stessa, che, come abbiamo visto, cambia anch’essa da un campione all’altro? E la correlazione $r=0{,}51$ di Pearson e Lee, o la mediana di dodici tempi di risposta? Per queste statistiche le formule sono difficili, o valgono solo per dati normali, o non esistono affatto. È il problema della seconda lezione.
 
-## Atti IV–VII — Efron, il bootstrap e come si legge un intervallo al 95% {: #efron }
 
-*Seconda parte in arrivo…* Questa parte della dispensa sarà pubblicata con la Lezione 2. Andremo a Stanford nel 1979, dove Bradley Efron propose di lasciare al computer il lavoro che gli statistici facevano con le formule: è il **bootstrap**, che rifà migliaia di volte il campionamento usando il campione stesso al posto della popolazione. Con il bootstrap costruiremo intervalli di confidenza per qualunque statistica e lo useremo su dati veri, i rendimenti mensili del fondo di Bernard Madoff, che erano troppo belli per essere veri. Infine ci chiederemo che cosa voglia dire, esattamente, la frase «al 95%».
+## Atto IV — Bradley Efron e l’eresia del computer {: #efron }
+
+Settant’anni dopo Gosset, la statistica aveva costruito un edificio enorme di formule e di tabelle. Per ogni statistica importante qualcuno aveva ricavato, con molta matematica, come varia da un campione all’altro, quasi sempre supponendo che i dati fossero normali: la distribuzione $t$ per la media standardizzata con $s$, la distribuzione detta _chi quadrato_ per la varianza campionaria, formule approssimate per la correlazione. Chi aveva dati non normali, o una statistica fuori dall’elenco, come la mediana o un percentile, restava senza strumenti.
+
+Bradley Efron, nato nel 1938 a Saint Paul, nel Minnesota, figlio di immigrati russi, insegnava statistica a Stanford, in California. Alla fine degli anni Settanta i computer dell’università erano ormai abbastanza veloci da ripetere un calcolo migliaia di volte in pochi minuti, e Efron si pose una domanda che allora suonava come un’eresia: perché affidarsi a formule ricavate da ipotesi che non si possono controllare, quando un computer può semplicemente rifare il campionamento? Nel 1979 pubblicò sulla rivista *The Annals of Statistics* l’articolo *Bootstrap methods: another look at the jackknife*.<!--, «Metodi bootstrap: un altro sguardo al coltellino», dove il coltellino era il nome di un metodo più vecchio. --> Tra i primi esempi dell’articolo c’è proprio una statistica per cui le formule erano scomode: la varianza della mediana di un campione.
+
+L’idea si capisce pensando a una simulazione. Per vedere come varia una statistica da un campione all’altro, basterebbe estrarre tanti campioni dalla popolazione, calcolare la statistica su ciascuno e guardare come si distribuiscono i risultati: è ciò che Gosset fece a mano, con un mazzo di 3000 cartoncini, come racconta la [Lettura A](#gosset). Il guaio è che, nei problemi veri, la popolazione non è nota: è proprio ciò che vorremmo conoscere. Efron propose di estrarre i nuovi campioni non dalla popolazione, che non abbiamo, ma dal campione stesso. Se il campione è stato estratto a caso, somiglia alla popolazione da cui viene, e allora estrarre dal campione è un buon sostituto dell’estrarre dalla popolazione. Il nome viene dall’espressione inglese *to pull oneself up by one’s bootstraps*, «sollevarsi tirandosi per i lacci degli stivali», un’impresa impossibile, insomma: <!--che le storie attribuiscono al barone di Münchhausen:--> sembra che il campione debba dire di sé più di quanto contenga. Eppure funziona, e oggi il bootstrap è uno degli strumenti più usati della statistica e dell’informatica. Nel 2018 Efron ha ricevuto, proprio per il bootstrap, il primo International Prize in Statistics.
+
+## Atto V — Il bootstrap {: #bootstrap }
+
+Torniamo al sondaggio e alla domanda che avevamo lasciato in sospeso. La stima della varianza di una risposta è $s^2\approx0{,}185$. Se il sondaggio fosse rifatto da capo, con altri 34 studenti, avremmo un’altra $\bar x$ e quindi anche un’altra $s^2$. Prima di fidarci dunque del valore ottenuto per la varianza campionaria ci piacerebbe sapere quanto è _incerto_: qual è l’_errore standard della stima della varianza_? Per la media avevamo una formula; per la varianza è un po’ più complicato.
+
+Conviene dire con precisione che cosa cerchiamo. Finora abbiamo incontrato l’[errore standard](#errore-standard) soltanto per la media campionaria, ma l’idea vale per qualunque statistica. Ogni statistica, come la varianza campionaria, la mediana, un percentile o il coefficiente di correlazione, è una variabile aleatoria: cambia da un campione all’altro, e ha quindi una sua deviazione standard. La stima di questa deviazione standard si chiama **errore standard** di quella statistica. Esistono dunque l’errore standard della media, che conosciamo già, l’errore standard della varianza campionaria, l’errore standard della mediana, e così via. Solo per il primo abbiamo una formula semplice, $s/\sqrt n$.
+
+!!! important "Che cosa cerca il bootstrap"
+
+    Abbiamo un campione $X_1,\dots,X_n$ di variabili i.i.d. con distribuzione $F$ sconosciuta, e una statistica $T$ calcolata dal campione, per esempio la varianza campionaria $S^2$ o la mediana. L’obiettivo del bootstrap è stimare l’**errore standard** di $T$, cioè la deviazione standard di $T$, senza conoscere $F$ e senza bisogno di una formula. 
+    
+Le simulazioni del bootstrap mostrano anche come si distribuisce $T$ da un campione all’altro, e più avanti ne ricaveremo un intervallo di confidenza, ma per ora conviene fissare in mente un obiettivo semplice: avere un'idea sul grado dell'incertezza di una determinata statistica $T$ così come ottenuta da un campione. 
+
+### Il bootstrap parametrico {: #bootstrap-parametrico }
+
+Se conoscessimo la popolazione, il problema sarebbe facile: si estraggono al computer molti campioni di dimensione $n$, si calcola la varianza di ciascuno, e la deviazione standard delle varianze ottenute è l’errore standard della varianza campionaria. Non serve nessuna formula. Il bootstrap prende questa idea e risolve l’unico problema rimasto, cioè che la popolazione non la conosciamo, sostituendola con la migliore approssimazione che di essa abbiamo. Ci sono due modi di farlo.
+
+Il primo modo si chiama **bootstrap parametrico**. Se abbiamo un modello della popolazione con un parametro sconosciuto, usiamo la stima al posto del parametro e simuliamo. Per una statistica qualsiasi, calcolata su un campione di dimensione $n$, il procedimento ha cinque passi, che conviene leggere con calma.
+
+1. Si costruisce la popolazione «finta»: il modello, con la stima ottenuta dal campione al posto del parametro sconosciuto.
+2. Si estrae dalla popolazione finta un nuovo campione della **stessa dimensione $n$** del campione osservato, come se rifacessimo la raccolta dei dati.
+3. Si calcola su questo nuovo campione la statistica che interessa e si mette da parte il risultato.
+4. Si ripetono il secondo e il terzo passo molte volte, $B$ volte, per esempio $B=10\,000$, così che alla fine abbiamo $B$ valori della statistica.
+5. Si calcola la deviazione standard di questi $B$ valori: è _l’errore standard della statistica_.
+
+Torniamo al sondaggio. Il modello è la distribuzione di Bernoulli e la stima del parametro è $\hat p=26/34\approx0{,}765$, che coincide con la media campionaria. La domanda che si fa il bootstrap è: come calcolare l’errore standard della varianza campionaria? Seguiamo i cinque passi. La popolazione finta del primo passo è una variabile bernoulliana con parametro $0{,}765$. Nel secondo passo estraiamo da questa variabile 34 risposte, perché 34 sono gli studenti che hanno risposto al sondaggio vero: se avessero risposto in 50, estrarremmo 50 risposte. Nel terzo passo calcoliamo la varianza campionaria di queste 34 risposte e la mettiamo da parte. Nel quarto passo ripetiamo il secondo e il terzo 10 000 volte, così che alla fine abbiamo 10 000 varianze campionarie. La loro media è circa 0,18. Nel quinto passo calcoliamo la loro deviazione standard, che viene circa 0,04: è _l’errore standard della varianza campionaria_. Il risultato dunque si riporta con il suo errore standard: la varianza delle risposte è $0{,}185\pm0{,}04$.
+
+!!! warning "Nota bene"
+
+    Il risultato è $0{,}185\pm0{,}04$ e non $0{,}18\pm0{,}04$: la stima della varianza resta quella calcolata sul campione originale. La media delle varianze bootstrap, che si chiamano **repliche**, non la sostituisce, perché le repliche non contengono informazione nuova rispetto al campione. <!--Che venga 0,18 non vuol dire che $S^2$ sia distorto: 0,18 è la varianza della popolazione finta, $\hat p(1-\hat p)=0{,}765\cdot0{,}235\approx0{,}18$, e $S^2$ in media la centra, come deve fare uno stimatore corretto.-->
+
+La varianza campionaria indica quanto variano le preferenze dei singoli studenti attorno alla media campionaria (che è $\bar x=0{,}765$); l’errore standard della varianza indica quanto è incerta la nostra stima **della varianza**. La varianza campionaria e il suo errore standard sono due cose diverse, e confonderle è un errore frequente: la prima riguarda gli studenti, la seconda riguarda il nostro sondaggio.
+
+### Il bootstrap di Efron: il campione al posto della popolazione {: #bootstrap-efron }
+
+Il bootstrap parametrico ha bisogno di un modello. Efron fa un passo in più: non serve nemmeno il modello, perché si può estrarre direttamente dai dati. Data la lista dei valori osservati $x_1,\dots,x_n$, consideriamo la distribuzione che dà probabilità $1/n$ a ciascuno di essi; se un valore compare due volte nella lista, riceve probabilità $2/n$. Si chiama **distribuzione empirica** del campione, si indica con $\hat F$, ed è la stima più semplice di $F$ che si possa fare: la popolazione «somiglia» al campione. Estrarre $n$ valori indipendenti da $\hat F$ vuol dire estrarre $n$ volte un valore a caso dalla lista dei dati, **rimettendolo ogni volta nella lista**. La nuova lista si chiama **campione bootstrap**; la statistica calcolata su un campione bootstrap si chiama **replica bootstrap**.
+
+Il procedimento ha gli stessi passi del bootstrap parametrico, con una sola differenza: la popolazione finta del primo passo non è un modello con un parametro stimato, ma la distribuzione empirica, e quindi nel secondo passo si estrae dalla lista dei dati. È questo il bootstrap che useremo: da qui in poi, quando diciamo semplicemente _**bootstrap**_, senza aggettivi, intendiamo il bootstrap di Efron, come fanno quasi tutti i libri e i programmi di statistica. L’altro lo chiameremo sempre per esteso, _bootstrap parametrico_. Si parte dalla lista dei dati, $x_1,\dots,x_n$. Si estrae dalla lista, con reinserimento, un campione bootstrap di $n$ valori. Si calcola su di esso la statistica che interessa, la replica. Si ripete molte volte, $B$ volte, per esempio $B=10\,000$. La deviazione standard delle $B$ repliche è l’**errore standard bootstrap** della statistica.
+
+!!! important "Il calcolo dell’errore standard bootstrap"
+
+    Le $B$ repliche sono $B$ numeri, e l’errore standard bootstrap è la loro deviazione standard campionaria. Si calcola esattamente come abbiamo calcolato $s$ nella sezione sull’[errore standard](#errore-standard), con una sola differenza: al posto dei dati $x_1,\dots,x_n$ ci sono le repliche. Indichiamo le repliche con $t^*_1,\dots,t^*_B$. L’asterisco ricorda che ciascuna è stata calcolata su un campione bootstrap e non sul campione vero. Il calcolo ha tre passi.
+
+    Il primo passo è la **media delle repliche**, che si indica con $\bar t^*$:
+
+    $$
+    \bar t^*=\frac{1}{B}\sum_{b=1}^{B}t^*_b .
+    $$
+
+    Questa media non è una stima migliore di quella calcolata sul campione vero, e non la sostituisce. Serve soltanto come centro rispetto a cui misurare quanto sono sparse le repliche.
+
+    Il secondo passo è la varianza campionaria delle repliche. Per ogni replica si calcola la distanza dalla media delle repliche e la si eleva al quadrato; poi si sommano i $B$ quadrati e si divide per $B-1$, come nella varianza campionaria dei dati:
+
+    $$
+    \frac{1}{B-1}\sum_{b=1}^{B}\big(t^*_b-\bar t^*\big)^2 .
+    $$
+
+    Il terzo passo è la radice quadrata della varianza delle repliche, che è l’errore standard bootstrap:
+
+    $$
+    \operatorname{SE}_{\text{boot}}=\sqrt{\frac{1}{B-1}\sum_{b=1}^{B}\big(t^*_b-\bar t^*\big)^2}.
+    $$
+
+    Dividere per $B-1$ o per $B$ non cambia quasi nulla: con $B=10\,000$ i due risultati differiscono di meno di un decimillesimo del loro valore.
+
+Lo schema a continuazione mette i due mondi uno sopra l’altro: in alto ciò che vorremmo fare e non possiamo, estrarre nuovi campioni dalla popolazione; in basso ciò che facciamo davvero.
+
+<figure markdown="0">
+<svg viewBox="0 0 580 300" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif;font-size:13px" role="img" aria-label="Schema a due righe. Riga in alto, il mondo vero: la popolazione F, sconosciuta, genera un campione di n valori, da cui si calcola la stima. Riga in basso, il mondo del bootstrap: il campione stesso, con probabilità uno su n per ogni valore, fa da popolazione e genera molti campioni bootstrap di n valori estratti con reinserimento; da ciascuno si calcola una replica della stima, e la dispersione delle repliche misura l’incertezza della stima.">
+<defs><marker id="s10-fb" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="currentColor"/></marker></defs>
+<text x="20.0" y="30.0" text-anchor="start" fill="currentColor" font-weight="bold">Il mondo vero</text>
+<rect x="10" y="45" width="130" height="55" rx="8" fill="#8a4fbf" fill-opacity="0.85"/>
+<text x="75.0" y="70.5" text-anchor="middle" fill="#fff" font-weight="bold">popolazione F</text>
+<text x="75.0" y="86.5" text-anchor="middle" fill="#fff">sconosciuta</text>
+<rect x="225" y="45" width="130" height="55" rx="8" fill="#4051b5" fill-opacity="0.85"/>
+<text x="290.0" y="70.5" text-anchor="middle" fill="#fff" font-weight="bold">il campione</text>
+<text x="290.0" y="86.5" text-anchor="middle" fill="#fff">x₁, …, xₙ</text>
+<rect x="440" y="45" width="130" height="55" rx="8" fill="#2e9e5b" fill-opacity="0.85"/>
+<text x="505.0" y="70.5" text-anchor="middle" fill="#fff" font-weight="bold">la stima</text>
+<text x="505.0" y="86.5" text-anchor="middle" fill="#fff">per esempio s o r</text>
+<line x1="140" y1="72" x2="223" y2="72" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<text x="181.5" y="65.0" text-anchor="middle" fill="currentColor">n estrazioni</text>
+<line x1="355" y1="72" x2="438" y2="72" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<text x="396.5" y="65.0" text-anchor="middle" fill="currentColor">calcolo</text>
+<text x="20.0" y="150.0" text-anchor="start" fill="currentColor" font-weight="bold">Il mondo del bootstrap</text>
+<rect x="10" y="165" width="130" height="55" rx="8" fill="#4051b5" fill-opacity="0.85"/>
+<text x="75.0" y="190.5" text-anchor="middle" fill="#fff" font-weight="bold">il campione</text>
+<text x="75.0" y="206.5" text-anchor="middle" fill="#fff">ogni xᵢ con prob. 1/n</text>
+<rect x="225" y="160" width="130" height="28" rx="6" fill="#e07a1f" fill-opacity="0.8"/>
+<text x="290.0" y="179.0" text-anchor="middle" fill="#fff" font-size="12">campione bootstrap 1</text>
+<rect x="440" y="160" width="130" height="28" rx="6" fill="#2e9e5b" fill-opacity="0.65"/>
+<text x="505.0" y="179.0" text-anchor="middle" fill="#fff">replica 1</text>
+<line x1="140" y1="192" x2="223" y2="174" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<line x1="355" y1="174" x2="438" y2="174" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<rect x="225" y="195" width="130" height="28" rx="6" fill="#e07a1f" fill-opacity="0.8"/>
+<text x="290.0" y="214.0" text-anchor="middle" fill="#fff" font-size="12">campione bootstrap 2</text>
+<rect x="440" y="195" width="130" height="28" rx="6" fill="#2e9e5b" fill-opacity="0.65"/>
+<text x="505.0" y="214.0" text-anchor="middle" fill="#fff">replica 2</text>
+<line x1="140" y1="192" x2="223" y2="209" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<line x1="355" y1="209" x2="438" y2="209" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<rect x="225" y="230" width="130" height="28" rx="6" fill="#e07a1f" fill-opacity="0.8"/>
+<text x="290.0" y="249.0" text-anchor="middle" fill="#fff" font-size="12">campione bootstrap B</text>
+<rect x="440" y="230" width="130" height="28" rx="6" fill="#2e9e5b" fill-opacity="0.65"/>
+<text x="505.0" y="249.0" text-anchor="middle" fill="#fff">replica B</text>
+<line x1="140" y1="192" x2="223" y2="244" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<line x1="355" y1="244" x2="438" y2="244" stroke="currentColor" stroke-width="1.6" marker-end="url(#s10-fb)"/>
+<text x="290.0" y="276.0" text-anchor="middle" fill="currentColor">n estrazioni con reinserimento</text>
+<text x="505.0" y="276.0" text-anchor="middle" fill="currentColor">dispersione = incertezza</text>
+<line x1="290.0" y1="100.0" x2="290.0" y2="150.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+<text x="298.0" y="128.0" text-anchor="start" fill="currentColor">il campione prende il posto di F</text>
+</svg>
+<figcaption>Il bootstrap in uno schema. In alto, ciò che vorremmo fare e non possiamo: estrarre nuovi campioni dalla popolazione. In basso, ciò che facciamo: estrarre campioni bootstrap dal campione, con reinserimento, e guardare come cambia la stima da un campione bootstrap all’altro.</figcaption>
+</figure>
+
+Due dettagli meritano una spiegazione. Perché con reinserimento? Perché senza reinserimento estrarremmo $n$ valori da una lista di $n$ valori, cioè ritroveremmo sempre gli stessi dati in un altro ordine, e la statistica non cambierebbe mai. Con il reinserimento, invece, in ogni campione bootstrap alcuni dati compaiono due o tre volte e altri non compaiono affatto: con $n=12$ la probabilità che un certo dato della lista non sia mai estratto è $(11/12)^{12}\approx0{,}35$, quindi in media un terzo dei dati resta fuori da ogni campione bootstrap. È proprio questa variazione a imitare la variazione tra un campione e l’altro. Perché un campione bootstrap della stessa dimensione $n$? Perché l’incertezza di una statistica dipende da $n$, come l’errore standard della media dipende da $\sqrt n$: con campioni bootstrap più piccoli misureremmo l’incertezza di un campione più piccolo del nostro.
+
+Nel sondaggio succede una cosa curiosa. I dati sono 26 uni e 8 zeri, quindi un campione bootstrap estrae 34 volte un valore che è 1 con probabilità $26/34$ e 0 altrimenti. Ma è esattamente il bootstrap parametrico con $\hat p=26/34$. Per dati fatti di zeri e di uni i due bootstrap coincidono. Per dati con molti valori diversi, come i tempi di risposta, il bootstrap di Efron non ha bisogno di sapere da quale famiglia di distribuzioni vengano i dati, ed è questo che lo rende così utile.
+
+!!! warning "Nota bene: i valori ripetuti"
+
+    Quando nella lista dei dati un valore compare più volte, la distribuzione empirica si può costruire in due modi. Il primo modo è dare probabilità $1/n$ a ciascuna delle $n$ posizioni della lista ed estrarre una posizione a caso. Il secondo modo è prendere l’insieme dei valori distinti e dare a ciascuno la sua frequenza relativa: un valore che compare $k$ volte riceve probabilità $k/n$. I due modi danno la stessa distribuzione, perché nel primo un valore che occupa $k$ posizioni viene estratto proprio con probabilità $k/n$. Nel sondaggio la lista ha 34 posizioni ma due soli valori, e la distribuzione empirica dà $26/34$ all’uno e $8/34$ allo zero.
+
+    Bisogna però fare attenzione a due cose. La prima: sui valori distinti la distribuzione non è uniforme. Dare probabilità $1/2$ all’uno e $1/2$ allo zero vorrebbe dire buttare via le frequenze, cioè proprio l’informazione che il campione contiene. La seconda: il calcolo di prima, $(1-1/n)^n$, è la probabilità che resti fuori una certa *posizione* della lista. Un valore che compare $k$ volte resta fuori da un campione bootstrap con probabilità $(1-k/n)^n$, che è più piccola. Prima di andare avanti è un buon esercizio capire da dove vengono queste espressioni.  
+
+#### Esplora: il ricampionamento, una replica alla volta {: #widget-bootstrap }
+
+Nel widget qui sotto la statistica è la media, oppure la mediana. Cominciare dalla media può sembrare strano: il bootstrap serve quando non abbiamo una formula per l’errore standard, e per la media la formula c’è, $s/\sqrt n$. Lo facciamo per due motivi. Il primo è un controllo: dove la formula esiste possiamo verificare che il bootstrap dia quasi lo stesso risultato, e questo ci dà fiducia quando la formula manca. Il secondo è che la formula dà soltanto l’errore standard. Per passare da lì a un intervallo di confidenza con il valore critico 1,96 bisogna supporre che la media campionaria sia quasi normale, e con pochi dati asimmetrici, come queste latenze, non lo è. Per la mediana, invece, non abbiamo una formula semplice nemmeno per l’errore standard.
+
+Il seguente widget lavora su dodici latenze di un servizio web, in millisecondi, inventate per l’esempio: 38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71 e 139. Il pulsante «Un campione bootstrap» estrae dodici valori con reinserimento: i valori estratti si colorano, con un numero quando sono usciti più di una volta, e quelli non estratti rimangono sbiaditi. La replica, cioè in questo caso la media o la mediana del campione bootstrap, si aggiunge all’istogramma, che viene automaticamente riscalato per entrare nella figura. Gli altri pulsanti aggiungono cento o mille repliche alla volta. La linea arancione è il valore calcolato sul campione originale; le due linee blu tratteggiate sono i percentili 2,5% e 97,5% delle repliche, che tra poco useremo per costruire un intervallo.
+
+<div class="s10-box" id="s10-boot">
+  <label>Statistica: <select id="s10-boot-stat">
+    <option value="media">media</option>
+    <option value="mediana">mediana</option>
+  </select></label>
+  <button type="button" id="s10-boot-1">Un campione bootstrap</button>
+  <button type="button" id="s10-boot-100">Altri 100</button>
+  <button type="button" id="s10-boot-1000">Altri 1000</button>
+  <button type="button" id="s10-boot-0">Azzera</button>
+  <div class="s10-chips" id="s10-boot-chips"></div>
+  <svg class="s10-svg" id="s10-boot-svg" viewBox="0 0 560 250" role="img" aria-label="Istogramma verde delle repliche bootstrap della statistica scelta, calcolate sui campioni bootstrap delle dodici latenze. Una linea arancione segna il valore della statistica sul campione originale; due linee blu tratteggiate segnano i percentili 2,5 e 97,5 delle repliche."></svg>
+  <div class="s10-out" id="s10-boot-out"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var DATI = [38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71, 139];
+  var n = DATI.length, NS = 'http://www.w3.org/2000/svg';
+  var sel = document.getElementById('s10-boot-stat');
+  var svg = document.getElementById('s10-boot-svg');
+  var chips = document.getElementById('s10-boot-chips');
+  var out = document.getElementById('s10-boot-out');
+  var rep = [], ultimo = null, r = rng(1979);
+  function rng(a) {
+    return function () {
+      a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function it(x, d) { return x.toFixed(d).replace('.', ','); }
+  function stat(v) {
+    if (sel.value === 'media') { var s = 0; for (var i = 0; i < v.length; i++) s += v[i]; return s / v.length; }
+    var w = v.slice().sort(function (a, b) { return a - b; });
+    return (w[n / 2 - 1] + w[n / 2]) / 2;
+  }
+  function campioneBoot() {
+    var c = new Array(n).fill(0), v = [];
+    for (var i = 0; i < n; i++) { var k = Math.floor(r() * n); c[k]++; v.push(DATI[k]); }
+    rep.push(stat(v)); ultimo = c;
+  }
+  function quantile(w, q) {
+    var h = q * (w.length - 1), lo = Math.floor(h), hi = Math.ceil(h);
+    return w[lo] + (h - lo) * (w[hi] - w[lo]);
+  }
+  function el(tag, attrs, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (txt != null) e.textContent = txt;
+    svg.appendChild(e); return e;
+  }
+  function render() {
+    chips.innerHTML = '';
+    DATI.forEach(function (x, i) {
+      var d = document.createElement('span');
+      d.className = 's10-chip' + (ultimo ? (ultimo[i] > 0 ? ' s10-preso' : ' s10-escluso') : '');
+      d.textContent = x;
+      if (ultimo && ultimo[i] > 1) { var s = document.createElement('sup'); s.textContent = '×' + ultimo[i]; d.appendChild(s); }
+      chips.appendChild(d);
+    });
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var media = sel.value === 'media', lo = media ? 35 : 38, hi = media ? 105 : 75, w = media ? 2 : 1;
+    var x0 = 30, x1 = 545, y0 = 205, y1 = 25, nb = Math.round((hi - lo) / w), bins = new Array(nb).fill(0);
+    function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }
+    rep.forEach(function (v) { var k = Math.floor((v - lo) / w); if (k >= 0 && k < nb) bins[k]++; });
+    var m = Math.max.apply(null, bins.concat([1]));
+    for (var k = 0; k < nb; k++) {
+      if (!bins[k]) continue;
+      var hgt = bins[k] / m * (y0 - y1);
+      el('rect', { x: X(lo + k * w) + 0.5, y: y0 - hgt, width: X(lo + w) - X(lo) - 1, height: hgt, fill: '#2e9e5b', 'fill-opacity': 0.6 });
+    }
+    el('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: 'currentColor' });
+    for (var t = lo; t <= hi; t += (media ? 10 : 5)) {
+      el('line', { x1: X(t), y1: y0, x2: X(t), y2: y0 + 5, stroke: 'currentColor' });
+      el('text', { x: X(t), y: y0 + 18, 'text-anchor': 'middle', fill: 'currentColor' }, t);
+    }
+    el('text', { x: (x0 + x1) / 2, y: y0 + 38, 'text-anchor': 'middle', fill: 'currentColor' },
+      (media ? 'media' : 'mediana') + ' del campione bootstrap (ms)');
+    var oss = stat(DATI);
+    el('line', { x1: X(oss), y1: y0, x2: X(oss), y2: y1 - 5, stroke: '#e07a1f', 'stroke-width': 2.2 });
+    var txt = 'Valore sul campione originale: <b>' + it(oss, 1) + ' ms</b>. Repliche finora: <b>' + rep.length + '</b>.';
+    if (ultimo) {
+      var fuori = ultimo.filter(function (c) { return c === 0; }).length;
+      txt += ' Nell’ultimo campione bootstrap ' + fuori + ' dei 12 valori non sono stati estratti; la replica vale ' + it(rep[rep.length - 1], 1) + ' ms.';
+    }
+    if (rep.length >= 100) {
+      var s = rep.slice().sort(function (a, b) { return a - b; }), mm = 0, vv = 0;
+      s.forEach(function (v) { mm += v; }); mm /= s.length;
+      s.forEach(function (v) { vv += (v - mm) * (v - mm); }); vv /= (s.length - 1);
+      var a = quantile(s, 0.025), b = quantile(s, 0.975);
+      [a, b].forEach(function (q) { el('line', { x1: X(q), y1: y0, x2: X(q), y2: y1, stroke: '#4051b5', 'stroke-width': 1.6, 'stroke-dasharray': '5,3' }); });
+      txt += ' Errore standard bootstrap: <b class="s10-blu">' + it(Math.sqrt(vv), 1) + ' ms</b>; intervallo al 95% con i percentili: <b class="s10-blu">[' + it(a, 1) + '; ' + it(b, 1) + '] ms</b>.';
+    }
+    out.innerHTML = txt;
+  }
+  function aggiungi(k) { for (var i = 0; i < k; i++) campioneBoot(); render(); }
+  document.getElementById('s10-boot-1').addEventListener('click', function () { aggiungi(1); this.blur(); });
+  document.getElementById('s10-boot-100').addEventListener('click', function () { aggiungi(100); this.blur(); });
+  document.getElementById('s10-boot-1000').addEventListener('click', function () { aggiungi(1000); this.blur(); });
+  document.getElementById('s10-boot-0').addEventListener('click', function () { rep = []; ultimo = null; render(); this.blur(); });
+  sel.addEventListener('change', function () { rep = []; ultimo = null; r = rng(1979); aggiungi(1000); });
+  aggiungi(1000);
+});
+</script>
+
+Prova prima con un campione bootstrap alla volta, guardando quali valori escono, poi aggiungi qualche migliaio di repliche. Con la media l’istogramma è un po’ asimmetrico, con una coda verso destra: dipende da quante volte il valore 139 entra nel campione bootstrap. Zero volte succede in circa un campione bootstrap su tre, una volta in circa quattro su dieci, due o più volte negli altri, e ogni volta in più sposta la media di circa sette millisecondi. Con la mediana l’istogramma è più stretto e fatto di pochi valori, perché la mediana di dodici numeri è sempre la media di due valori centrali del campione bootstrap: il valore 139, da solo, non la sposta quasi.
+
+### L’intervallo di confidenza con i percentili {: #percentile }
+
+!!! note "Ricordiamo: quantili, mediana e percentili"
+
+    Nella [Settimana 6](../settimana_06/index.md#quantili) abbiamo chiamato **quantile** di una distribuzione, a un certo livello, la soglia che lascia sotto di sé quella frazione dei valori: il p99 dei tempi di risposta, per esempio, è il quantile al livello 0,99, cioè al 99%. Lo stesso si può fare con una lista di numeri. Si mettono i numeri in ordine crescente, e il quantile al livello 0,99 è il valore sotto cui sta il 99% della lista; allo stesso modo per gli altri livelli. La [mediana](#stima) che abbiamo visto nell’Atto II è il quantile al 50%. Quando il livello si scrive in percentuale, il quantile si chiama anche **percentile**: il percentile 2,5% è il quantile al livello 0,025. In questa sezione la lista di numeri sarà quella delle $B$ repliche bootstrap.
+
+Le repliche bootstrap non servono soltanto a calcolare un errore standard. Il loro istogramma mostra come varierebbe la statistica da un campione all’altro, e da un istogramma si può leggere direttamente un intervallo: basta tagliare il 2,5% delle repliche più piccole e il 2,5% delle più grandi. Ordiniamo le $B$ repliche dalla più piccola alla più grande. Il **percentile** al livello 2,5% è il valore sotto cui sta il 2,5% delle repliche; per $B=10\,000$ è circa la duecentocinquantesima replica dell’elenco ordinato. Il percentile al livello 97,5% è il valore sotto cui sta il 97,5% delle repliche, circa la novemilasettecentocinquantesima. L’intervallo tra i due percentili si chiama **intervallo di confidenza bootstrap al 95% con il metodo dei percentili**.
+
+Riassumiamo la procedura completa in prosa, perché è la procedura che all’esame si chiede di saper descrivere. Si parte da un campione di $n$ osservazioni di una metrica, per esempio dodici tempi di risposta, e da una statistica che vogliamo stimare, per esempio il tempo medio. Si calcola la statistica sul campione: è la stima. Poi si ripete $B$ volte, con $B$ dell’ordine delle migliaia, questa operazione: si estrae dal campione, con reinserimento, un campione bootstrap di $n$ osservazioni e si calcola la statistica sul campione bootstrap, conservando il risultato. Si ordinano le $B$ repliche e si prendono i valori ai livelli 2,5% e 97,5%: sono gli estremi dell’intervallo al 95%. La deviazione standard delle repliche è l’errore standard bootstrap. Non serve nessuna formula, nessuna tabella, nessuna ipotesi sulla forma della distribuzione: servono un campione i.i.d., un computer e un ciclo `for`.
+
+Applichiamola alle dodici latenze, un numero alla volta. La statistica è la media, e la stima si calcola sul campione vero: i dodici tempi sommati fanno 700 ms, quindi
+
+$$
+\bar x=\frac{700}{12}\approx58{,}3\ \text{ms}.
+$$
+
+Ora il bootstrap, con $B=10\,000$ repliche della media. La deviazione standard delle repliche, cioè l’errore standard bootstrap, è circa 7,5 ms. Il percentile 2,5% delle repliche è circa 47 ms e il percentile 97,5% è circa 75 ms: l’intervallo al 95% con i percentili è quindi $[47;\;75]$ ms.
+
+Per la media abbiamo anche la formula, e possiamo fare un confronto. La deviazione standard campionaria delle dodici latenze è $s\approx27{,}1$ ms, e l’[errore standard](#errore-standard) della media è
+
+$$
+\operatorname{SE}=\frac{s}{\sqrt n}=\frac{27{,}1}{\sqrt{12}}\approx7{,}8\ \text{ms}.
+$$
+
+I due errori standard, 7,5 ms con il bootstrap e 7,8 ms con la formula, stimano la stessa cosa e sono quasi uguali. La piccola differenza nasce dalla deviazione standard da cui si parte. La formula parte da $s\approx27{,}1$ ms, che si calcola dividendo per $n-1=11$, perché le dodici latenze sono un campione. Il bootstrap invece estrae dalla distribuzione empirica, che dà probabilità $1/12$ a ciascuna latenza. Questa distribuzione la conosciamo per intero, quindi la sua deviazione standard non va stimata: si calcola con la definizione, dividendo per 12, e viene 26,0 ms. La media di dodici estrazioni ha allora deviazione standard
+
+$$
+\frac{26{,}0}{\sqrt{12}}\approx7{,}5\ \text{ms},
+$$
+
+ed è il valore che ritroviamo calcolando la deviazione standard campionaria delle $B$ repliche.
+
+Con la formula, e con il valore critico 1,96, l’intervallo è
+
+$$
+58{,}3\pm1{,}96\cdot7{,}8\approx58{,}3\pm15{,}3,
+$$
+
+cioè circa $[43;\;74]$ ms. A voler essere precisi, con $s$ al posto di $\sigma$ e dodici dati soltanto il valore critico andrebbe preso dalla [distribuzione $t$](#t-student): sarebbe circa 2,20, e l’intervallo verrebbe un po’ più largo. Ma sarebbe comunque simmetrico attorno alla media, e per il confronto che ci interessa non cambia nulla.
+
+Guardiamo infatti quanto distano gli estremi dalla media, 58,3 ms. L’intervallo con la formula è simmetrico per costruzione: 15,3 ms a sinistra e 15,3 ms a destra. L’intervallo bootstrap invece si allunga verso destra: l’estremo sinistro, 47 ms, sta a circa 11 ms dalla media, l’estremo destro, 75 ms, a più di 16. Il motivo è il valore 139. Quando non entra nel campione bootstrap, la replica della media vale di solito intorno a 51 ms; quando entra due volte sale intorno a 66 ms, e quando entra tre volte intorno a 73 ms. Le repliche della media hanno quindi davvero una coda a destra. Con soli dodici dati il teorema del limite centrale non ha avuto il tempo di rendere la media normale, e il bootstrap se ne accorge da solo.
+
+Per la mediana, che sul campione vero è 50,5 ms, siamo invece nel caso in cui il bootstrap serve davvero: non abbiamo una formula semplice né per l’errore standard né per l’intervallo. La procedura però è identica, basta calcolare su ogni campione bootstrap la mediana invece della media. L’errore standard bootstrap è circa 4,5 ms, e l’intervallo al 95% con i percentili è circa $[44;\;60{,}5]$ ms.
+
+A che serve l’errore standard bootstrap, se poi l’intervallo si legge dai percentili? Per l’intervallo con i percentili, in effetti, non serve: sono due riassunti diversi delle stesse repliche, e calcolarli entrambi non costa nulla in più. L’errore standard serve ad altre due cose. La prima è riportare la stima con un numero solo che ne dica l’incertezza, quello che si scrive dopo il segno $\pm$: la varianza del sondaggio, per esempio, è $0{,}185\pm0{,}04$. La seconda è confrontare due stimatori: sulle latenze la mediana, con un errore standard di 4,5 ms, balla meno della media, che ne ha uno di 7,5 ms.
+
+Dall’errore standard bootstrap si può ricavare anche un intervallo al 95%, la stima $\pm\,1{,}96\cdot\operatorname{SE}$. Va bene se l’istogramma delle repliche è quasi una campana; se è asimmetrico, come per la media delle latenze, si usano i percentili.
+
+Resta la correlazione di Pearson e Lee, che avevamo lasciato in sospeso nell’[Atto III](#fiducia). Qui il campione è fatto di 1078 coppie (padre, figlio), e c’è un dettaglio importante: dobbiamo ricampionare le **coppie**, così che ogni campione bootstrap conservi il legame tra padre e figlio. Se ricampionassimo separatamente la lista dei padri e quella dei figli, distruggeremmo proprio la correlazione che vogliamo misurare. Il bootstrap dà per $r=0{,}51$ un errore standard di circa 0,021 e un intervallo al 95% da 0,47 a 0,55.
+
+### Laboratorio: il bootstrap del sondaggio e delle latenze {: #lab-bootstrap }
+
+Lo script fa due cose. Nella prima parte applica al sondaggio i due bootstrap, il parametrico e quello di Efron, con 10 000 repliche ciascuno, e stampa l’errore standard e l’intervallo al 95% con i percentili, prima per la media e poi per la varianza campionaria: è la risposta completa alla domanda da cui siamo partiti, cioè quanto è incerta la nostra stima della varianza. Nella seconda parte calcola, sulle dodici latenze, l’errore standard bootstrap e l’intervallo con i percentili della media e della mediana, e per confronto l’intervallo costruito con l’errore standard e 1,96.
+
+<div class="psi-exec" markdown="1">
+```python
+import numpy as np
+
+rng = np.random.default_rng(1979)
+B = 10_000                                  # numero di repliche
+
+# 1. Il sondaggio: 26 sì (1) e 8 no (0) su 34 risposte.
+risposte = np.array([1] * 26 + [0] * 8)
+n = len(risposte)
+p_hat = risposte.mean()
+
+# Bootstrap parametrico: si simula il modello (bernoulliano) con il
+# parametro stimato al posto di quello vero.
+param = rng.binomial(1, p_hat, size=(B, n))
+# Bootstrap di Efron: si ricampionano le 34 risposte osservate, con
+# reinserimento. Ogni riga è un campione "rifatto" di 34 risposte.
+indici = rng.integers(0, n, size=(B, n))
+efron = risposte[indici]
+
+print(f"sondaggio: p stimata = {p_hat:.3f}, "
+      f"S^2 = {risposte.var(ddof=1):.3f}")
+for nome, repliche in [("parametrico", param), ("Efron", efron)]:
+    medie = repliche.mean(axis=1)               # una media per riga
+    varianze = repliche.var(axis=1, ddof=1)     # una varianza per riga
+    for stat, valori in [("media", medie), ("S^2", varianze)]:
+        basso, alto = np.percentile(valori, [2.5, 97.5])
+        print(f"{nome:12s} {stat:6s} SE = {valori.std(ddof=1):.3f}  "
+              f"IC 95% percentile: [{basso:.3f}; {alto:.3f}]")
+
+# 2. Dodici latenze di un'API, in millisecondi (dati inventati).
+latenze = np.array([38, 41, 43, 45, 46, 49, 52, 55, 58, 63, 71, 139])
+n = len(latenze)
+indici = rng.integers(0, n, size=(B, n))
+campioni_boot = latenze[indici]
+print(f"\nlatenze: media {latenze.mean():.1f} ms, "
+      f"mediana {np.median(latenze):.1f} ms")
+for nome, funzione in [("media", np.mean), ("mediana", np.median)]:
+    repliche = funzione(campioni_boot, axis=1)
+    basso, alto = np.percentile(repliche, [2.5, 97.5])
+    print(f"{nome:8s} SE bootstrap = {repliche.std(ddof=1):5.1f} ms  "
+          f"IC 95% percentile: [{basso:.1f}; {alto:.1f}] ms")
+
+# Per confronto, l'intervallo con l'errore standard e 1,96.
+se = latenze.std(ddof=1) / np.sqrt(n)
+print(f"media ± 1,96 SE: [{latenze.mean() - 1.96 * se:.1f}; "
+      f"{latenze.mean() + 1.96 * se:.1f}] ms")
+```
+</div>
+
+Il bootstrap parametrico e quello di Efron danno gli stessi numeri, come previsto: per dati fatti di zeri e di uni il bootstrap di Efron e quello parametrico sono lo stesso procedimento. L’errore standard bootstrap della media, 0,073, è quasi uguale all’errore standard $s/\sqrt n=0{,}074$: la piccola differenza ha lo stesso motivo visto per le latenze, perché la distribuzione empirica delle 34 risposte ha deviazione standard 0,424, mentre la formula parte da $s\approx0{,}431$; l’errore standard della varianza, 0,039, è il «$\pm\,0{,}04$» che non avremmo saputo calcolare con una formula semplice; l’intervallo per $p$, da 0,62 a 0,91, è quasi uguale a quello con 1,96 errori standard.
+
+L’intervallo per la varianza va invece da 0,083 a 0,243, e non è simmetrico attorno a $s^2=0{,}185$: si allunga verso sinistra. Il motivo è che la varianza di una variabile bernoulliana, $p(1-p)$, non può superare 0,25, il valore che prende quando $p=1/2$: a destra c’è poco spazio. L’intervallo con 1,96 errori standard, $0{,}185\pm1{,}96\cdot0{,}039$, non lo sa, e arriva fino a 0,26, un valore impossibile.
+
+Nella seconda parte si vede l’asimmetria dell’intervallo bootstrap della media, e l’intervallo della mediana, più stretto. Prova a sostituire 139 con 60: l’asimmetria sparisce e i due intervalli della media diventano quasi uguali.
+
+!!! example "Sosta di verifica"
+    Un collega propone di «migliorare» il bootstrap delle dodici latenze estraendo i campioni bootstrap senza reinserimento, «così non si ripetono i valori». Che cosa otterrebbe? E se estraesse con reinserimento campioni bootstrap di 100 valori invece che di 12?
+
+    ??? esempio-svolto "Risposta"
+        Senza reinserimento ogni campione bootstrap di 12 valori conterrebbe tutti e soli i 12 dati, in un ordine diverso: la media e la mediana sarebbero sempre 58,3 e 50,5 ms, l’istogramma sarebbe una sola barra e l’errore standard bootstrap verrebbe zero. Le ripetizioni sono proprio ciò che imita la differenza tra un campione e l’altro. Con campioni bootstrap di 100 valori, invece, il bootstrap misurerebbe l’incertezza della media di 100 latenze, non di 12: l’errore standard verrebbe circa $\sqrt{12/100}\approx0{,}35$ volte quello giusto, e l’intervallo sarebbe illusoriamente stretto. I campioni bootstrap devono avere la stessa dimensione del campione.
+
+## Atto VI — Come si legge un intervallo al 95% {: #lettura }
+
+Abbiamo costruito molti intervalli «al 95%»: con la $\sigma$ nota, con l’errore standard, con i percentili del bootstrap. Che cosa vuol dire, esattamente, quel 95%? Per il sondaggio abbiamo ottenuto $[0{,}62;\;0{,}91]$. Viene spontaneo dire: «la probabilità che la vera frazione $p$ stia tra 0,62 e 0,91 è del 95%». Questa frase, che quasi tutti dicono, nella statistica che abbiamo costruito è sbagliata. Vediamo perché, e vediamo anche in quale altra statistica diventa giusta.
+
+### La lettura frequentista: una procedura che copre {: #frequentista }
+
+Nel ragionamento dell’Atto III il parametro $p$ è un numero fisso. Non è una variabile aleatoria: la frazione di sì in tutto il corso è quella che è, anche se non la conosciamo. Aleatori sono i dati, e quindi gli estremi dell’intervallo. Prima del sondaggio, l’intervallo $\bar X_n\pm1{,}96\,\operatorname{SE}$ è un intervallo aleatorio, e la frase giusta è: la **procedura** produce un intervallo che contiene $p$ con probabilità circa 0,95. Dopo il sondaggio l’intervallo è diventato $[0{,}62;\;0{,}91]$, due numeri fissi, e $p$ è un altro numero fisso: o $p$ sta tra 0,62 e 0,91, o non ci sta. Non c’è più niente di aleatorio a cui dare una probabilità. Il 95% descrive la procedura, non questo intervallo: se tutti gli statistici del mondo usano questa procedura per tutta la vita, circa il 95% dei loro intervalli contiene il valore vero, e non sanno quali. Questa lettura, in cui la probabilità è una frequenza su ripetizioni immaginate, si chiama **frequentista**. <!-- Di solito la si associa al polo ontico della [Settimana 1](../settimana_01/index.md), perché una frequenza è un fatto del mondo, ma l’associazione non è obbligatoria: qui «frequentista» indica un metodo, che può usare anche chi pensa che il caso sia soltanto ignoranza. -->Il nome *intervallo di confidenza* e la sua teoria si devono al matematico polacco Jerzy Neyman, che li pubblicò nel 1937 proprio per evitare di dare probabilità ai parametri.
+
+Possiamo controllare questa lettura con una simulazione, facendo per un momento la parte di chi conosce la verità. Il widget fissa una frazione vera $p$ e simula cento sondaggi di $n$ risposte. Per ciascuno calcola $\hat p$ e l’intervallo $\hat p\pm z\cdot\operatorname{SE}$, con l’errore standard $s/\sqrt n$ calcolato sulle sue $n$ risposte, e lo disegna come un segmento: blu se contiene $p$, rosso se lo manca. La linea arancione verticale è il valore vero.
+
+#### Esplora: cento intervalli, un solo valore vero {: #widget-copertura }
+
+<div class="s10-box" id="s10-cop">
+  <label>p vera = <input type="range" id="s10-cop-p" min="0.05" max="0.95" step="0.05" value="0.75"> <b id="s10-cop-pv">0,75</b></label>
+  <label>n = <input type="range" id="s10-cop-n" min="5" max="200" step="1" value="34"> <b id="s10-cop-nv">34</b></label>
+  <label>Livello: <select id="s10-cop-z">
+    <option value="1">68% (z = 1)</option>
+    <option value="1.96" selected>95% (z = 1,96)</option>
+    <option value="3">99,7% (z = 3)</option>
+  </select></label>
+  <button type="button" id="s10-cop-b">Altri 100 sondaggi</button>
+  <svg class="s10-svg" id="s10-cop-svg" viewBox="0 0 560 358" role="img" aria-label="Cento segmenti orizzontali, uno per sondaggio simulato, ciascuno centrato sulla proporzione stimata in quel sondaggio. Una linea arancione verticale segna il valore vero p. I segmenti che la attraversano sono blu, quelli che la mancano sono rossi."></svg>
+  <div class="s10-out" id="s10-cop-out"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var NS = 'http://www.w3.org/2000/svg', seed = 1937, r, tot = 0, coperti = 0;
+  var sp = document.getElementById('s10-cop-p'), sn = document.getElementById('s10-cop-n');
+  var sz = document.getElementById('s10-cop-z'), svg = document.getElementById('s10-cop-svg');
+  var out = document.getElementById('s10-cop-out');
+  function rng(a) {
+    return function () {
+      a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function it(x, d) { return x.toFixed(d).replace('.', ','); }
+  function el(tag, attrs, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (txt != null) e.textContent = txt;
+    svg.appendChild(e); return e;
+  }
+  function riparti() { r = rng(seed); tot = 0; coperti = 0; }
+  function cento() {
+    var p = +sp.value, n = +sn.value, z = +sz.value, x0 = 30, x1 = 545, top = 12;
+    function X(v) { return x0 + v * (x1 - x0); }
+    document.getElementById('s10-cop-pv').textContent = it(p, 2);
+    document.getElementById('s10-cop-nv').textContent = n;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var qui = 0;
+    for (var j = 0; j < 100; j++) {
+      var k = 0; for (var i = 0; i < n; i++) if (r() < p) k++;
+      var ph = k / n, se = Math.sqrt(ph * (1 - ph) / (n - 1)), a = ph - z * se, b = ph + z * se;
+      var ok = a <= p + 1e-12 && p <= b + 1e-12; if (ok) qui++;
+      var y = top + j * 3;
+      el('line', { x1: X(Math.max(0, a)), y1: y, x2: X(Math.min(1, b)) + 0.8, y2: y, stroke: ok ? '#4051b5' : '#e03a3a', 'stroke-width': 2 });
+    }
+    tot += 100; coperti += qui;
+    var yb = top + 300 + 4;
+    el('line', { x1: X(p), y1: top - 6, x2: X(p), y2: yb, stroke: '#e07a1f', 'stroke-width': 2 });
+    el('line', { x1: x0, y1: yb, x2: x1, y2: yb, stroke: 'currentColor' });
+    for (var t = 0; t <= 10; t += 1) {
+      el('line', { x1: X(t / 10), y1: yb, x2: X(t / 10), y2: yb + 5, stroke: 'currentColor' });
+      el('text', { x: X(t / 10), y: yb + 18, 'text-anchor': 'middle', fill: 'currentColor' }, it(t / 10, 1));
+    }
+    el('text', { x: X(p), y: yb + 34, 'text-anchor': 'middle', fill: '#e07a1f' }, 'valore vero p');
+    out.innerHTML = 'In questi 100 sondaggi l’intervallo contiene p <b class="s10-blu">' + qui + '</b> volte e lo manca <b class="s10-rosso">' + (100 - qui) + '</b> volte. ' +
+      'In tutti i ' + tot + ' sondaggi simulati con questi valori lo contiene il <b class="s10-blu">' + it(100 * coperti / tot, 1) + '%</b> delle volte.';
+  }
+  [sp, sn, sz].forEach(function (c) { c.addEventListener('input', function () { riparti(); cento(); }); });
+  sz.addEventListener('change', function () { riparti(); cento(); });
+  document.getElementById('s10-cop-b').addEventListener('click', function () { cento(); this.blur(); });
+  riparti();
+  cento();
+});
+</script>
+
+Premi più volte «Altri 100 sondaggi». Ogni volta qualche segmento rosso cambia posto, ma la percentuale complessiva si stabilizza attorno al 94%: è il 95% promesso, con un piccolo difetto dovuto al fatto che 34 risposte bernoulliane non sono ancora una normale perfetta. Con il livello del 68% i segmenti rossi diventano circa uno su tre; con il 99,7% quasi spariscono, ma i segmenti si allungano. Poi prova un caso difficile: $p=0{,}05$ con $n=20$. Molti sondaggi non trovano nessun sì, la stima vale 0 e l’errore standard calcolato vale 0 anch’esso, quindi l’intervallo si riduce a un punto e manca $p$. La copertura scende sotto il 65%. La formula dell’errore standard, e anche il bootstrap, che in quei sondaggi ricampionerebbe soltanto zeri, hanno bisogno di campioni abbastanza ricchi da mostrare la variabilità della popolazione.
+
+Il widget mostra anche perché, davanti a un solo intervallo, la frase «$p$ sta lì dentro con probabilità 95%» non ha senso frequentista: noi, che fissiamo $p$, vediamo quali segmenti sono rossi; chi ha fatto un solo sondaggio vede un solo segmento, senza colore.
+
+### La lettura bayesiana: l’intervallo di credibilità {: #bayesiana }
+
+Eppure la frase sbagliata è quella che vorremmo dire: vorremmo un intervallo che contiene il parametro con probabilità del 95%, dati i nostri dati. Per poterla dire bisogna dare una probabilità al parametro. Nel nostro sondaggio $p$ è un numero fisso, che nessun meccanismo ha estratto a sorte: la sua probabilità può essere soltanto una misura della nostra incertezza<!--, cioè una probabilità epistemica, nel senso della [Settimana 1](../settimana_01/index.md)-->. In questa lettura, che si chiama **bayesiana**, il parametro $p$ non è aleatorio nel mondo, ma è incerto per noi, e la nostra incertezza su di lui si descrive con una distribuzione. Prima dei dati abbiamo una distribuzione **a priori**; dopo i dati la aggiorniamo con il teorema di Bayes della [Settimana 2](../settimana_02/index.md) e otteniamo la distribuzione **a posteriori**. Un intervallo che contiene il 95% della probabilità a posteriori si chiama **intervallo di credibilità** al 95%, e per lui la frase «con probabilità 0,95 il parametro sta qui, dati i dati osservati» è esattamente giusta.
+
+<!-- Anche «bayesiano» ed «epistemico» vanno spesso insieme, ma rispondono a due domande diverse. La prima è che cosa sia la probabilità: una proprietà del mondo o una misura della nostra informazione. La seconda è come si passa dai dati al parametro: valutando una procedura o aggiornando una distribuzione. Se una macchina estrae a caso una moneta da un’urna di cui conosciamo la composizione, e noi la lanciamo per capire quale moneta sia uscita, la distribuzione a priori è fatta di frequenze reali: il ragionamento è bayesiano, e le sue probabilità si possono leggere in senso ontico. -->
+
+Non studiamo il meccanismo che produce la distribuzione a posteriori: ci limitiamo a mostrarne il risultato. Se prima del sondaggio consideriamo tutti i valori di $p$ tra 0 e 1 ugualmente plausibili, dopo 26 sì e 8 no la distribuzione a posteriori di $p$ è una distribuzione detta Beta, che ha media $27/36=0{,}75$, e l’intervallo che lascia fuori il 2,5% della probabilità da ciascuna parte è $[0{,}60;\;0{,}87]$. I numeri sono vicini a quelli dell’intervallo di confidenza, $[0{,}62;\;0{,}91]$, e con campioni grandi lo diventano sempre di più. Il significato è diverso. L’intervallo di confidenza è il risultato di una procedura che, ripetuta, ha successo il 95% delle volte; l’intervallo di credibilità è una affermazione sul parametro, che richiede di aver dichiarato una distribuzione a priori.
+
+Curiosamente, Gosset ragionava già così. Nell’articolo del 1908 confronta due sonniferi su dieci pazienti e conclude che «le probabilità sono circa 666 contro uno che il 2 sia il sonnifero migliore»: una frase sulla probabilità di un’affermazione sul parametro, cioè una frase che oggi chiameremmo bayesiana. Fu proprio per separare le due letture che, trent’anni dopo, Neyman costruì la teoria degli intervalli di confidenza. Nella pratica conviene ricordare la regola più semplice: quando qualcuno scrive «intervallo di confidenza al 95%», il 95% riguarda la procedura; quando scrive «intervallo di credibilità al 95%», riguarda il parametro.
+
+!!! example "Sosta di verifica"
+    Per un benchmark otteniamo l’intervallo di confidenza al 95% $[3{,}02;\;3{,}38]$ secondi per il tempo medio di esecuzione. Quali frasi sono corrette nella lettura frequentista? (1) «Il tempo medio vero sta tra 3,02 e 3,38 con probabilità 0,95.» (2) «Il 95% delle esecuzioni dura tra 3,02 e 3,38 secondi.» (3) «Se rifacessimo il benchmark molte volte, circa il 95% degli intervalli costruiti così conterrebbe il tempo medio vero.» (4) «Con un intervallo di credibilità al 95% calcolato da una distribuzione a posteriori, la frase (1) sarebbe corretta.»
+
+    ??? esempio-svolto "Risposta"
+        Sono corrette la (3) e la (4). La (1) dà una probabilità al parametro, che nella lettura frequentista è un numero fisso: dopo i dati l’intervallo contiene il tempo medio vero oppure no. La (2) è un errore diverso e frequentissimo: l’intervallo riguarda la **media** dei tempi, non le singole esecuzioni, che sono molto più disperse; una singola esecuzione può durare 4 secondi anche se l’intervallo della media è stretto. La (3) è la definizione della procedura. La (4) è la lettura bayesiana, che però richiede di aver scelto una distribuzione a priori.
+
+### Che cosa garantisce il bootstrap, e che cosa no {: #limiti }
+
+Il bootstrap sembra magico, e conviene sapere con precisione quando funziona. Funziona quando il campione è un campione i.i.d. della popolazione ed è abbastanza grande da somigliarle: allora la distribuzione empirica è vicina a $F$, e le repliche si distribuiscono quasi come le stime che otterremmo con nuovi campioni. Ognuna delle tre condizioni può mancare.
+
+La prima condizione è l’indipendenza. Torniamo alle case di Pellegrini, e all’errore standard 0,71 della crescita media dal 1976 al 2000. Quel numero suppone che i 25 tassi annui siano indipendenti. Non lo sono: la correlazione tra il tasso di un anno e quello dell’anno successivo è 0,68. Le case attraversano periodi di boom e periodi di crisi che durano parecchi anni, e un anno di forte crescita è quasi sempre seguito da un altro anno di forte crescita. È l’avvertenza che Gosset aveva scritto già nel 1908, e che trovi nella [Lettura A](#gosset): quando gli esperimenti successivi sono correlati positivamente, la variabilità che si vede è troppo bassa, e anche l’errore standard. Con una correlazione di 0,68 tra anni vicini, la media di 25 anni è molto meno precisa di quanto direbbe la formula, perché 25 anni che si somigliano a gruppi valgono come molti meno anni indipendenti. Il bootstrap che ricampiona gli anni uno per uno ha lo stesso difetto: rimescolando gli anni distrugge proprio la memoria che rende la serie incerta, e dà intervalli troppo stretti. Per le serie storiche esistono versioni che ricampionano blocchi di anni consecutivi, ma il punto è più generale e vale per ogni metodo di questa settimana: prima di calcolare un errore standard bisogna chiedersi se i dati sono indipendenti. Per Pellegrini la conclusione non cambia, perché nove errori standard sono tanti anche se l’errore standard vero fosse il doppio; ma il numero «nove» non va preso alla lettera.
+
+La seconda condizione è un campione abbastanza grande. Il bootstrap può soltanto rimescolare i valori che ha: nel campione bootstrap delle dodici latenze non comparirà mai un valore sopra 139 ms, anche se nella popolazione i tempi di 300 ms esistono. Con pochi dati le code della popolazione sono quasi invisibili, e il bootstrap le sottostima, come ha mostrato il caso di $p=0{,}05$ con $n=20$ nel widget. La terza condizione riguarda la statistica: il bootstrap funziona bene per le medie, le mediane, le deviazioni standard e le correlazioni, ma male per le statistiche che dipendono da un solo valore estremo, come il massimo del campione. Il massimo di un campione bootstrap non può mai superare il massimo dei dati, e coincide con lui in circa due campioni bootstrap su tre: la distribuzione bootstrap del massimo è schiacciata contro il valore osservato e non dice nulla di quanto potrebbe essere grande il massimo vero.
+
+C’è infine un limite che nessun metodo può superare. Il bootstrap misura l’incertezza dovuta al caso del campionamento, non la verità dei dati. Se i dati sono falsi, come quelli della [Lettura B](#madoff), o raccolti male, il bootstrap descrive con precisione dati falsi. I numeri, da soli, non sanno da dove vengono.
+
+### Il bootstrap in informatica {: #bootstrap-informatica }
+
+Per un informatico il bootstrap è prezioso perché trasforma un problema di matematica in un problema di programmazione. Nei benchmark si usa per dare l’intervallo di confidenza della mediana o di un percentile dei tempi di risposta, che sono quasi sempre asimmetrici e per cui l’errore standard della media dice poco; con la cautela, vista sopra, che percentili molto alti come il p99 richiedono molti dati. Nei test A/B, quando si confrontano due versioni di un sito o di un algoritmo, si usa per l’intervallo della differenza tra le due medie, ricampionando separatamente gli utenti delle due versioni. Nell’apprendimento automatico si usa per dare un intervallo all’accuratezza di un modello sull’insieme di prova, ricampionando gli esempi; e un’intera famiglia di algoritmi, che il loro inventore Leo Breiman chiamò *bagging* nel 1996, cioè *bootstrap aggregating*, addestra molti modelli su molti campioni bootstrap dei dati e ne fa la media, come le *random forest*.
+
+In tutti questi casi valgono le stesse avvertenze: i dati devono essere indipendenti, per esempio richieste di utenti diversi e non misure ravvicinate dello stesso server, che spesso si somigliano; il campione deve essere abbastanza grande per la statistica che si stima; e il risultato misura il rumore del campionamento, non gli errori di misura o i dati sbagliati. Il messaggio della settimana per un ingegnere del software si può riassumere così: non serve memorizzare decine di tabelle statistiche, perché con un ciclo `for` di dieci righe si possono calcolare l’errore standard e l’intervallo di confidenza di qualunque metrica, purché i dati siano un vero campione e si sappia leggere che cosa vuol dire il «95%».
 
 ## Lettura A — William Gosset, la birreria e i cartoncini {: #gosset .psi-facoltativo }
 
@@ -574,7 +1044,7 @@ In altre parole: anche $s$ è una stima, che cambia da un campione all’altro, 
 
 Prese le misure di 3000 detenuti inglesi, l’altezza e la lunghezza del dito medio sinistro, che un collega aveva pubblicato qualche anno prima. Scrisse le misure di ciascun detenuto su un cartoncino, mescolò con cura i 3000 cartoncini, li estrasse uno a uno e ricopiò i numeri in un registro nell’ordine di estrazione. Poi divise il registro in gruppi consecutivi di quattro: 750 campioni di dimensione 4, presi da una popolazione nota. Per ciascuno calcolò la media, la deviazione standard e il rapporto tra la distanza della media dal valore vero e la deviazione standard del campione, e confrontò i 750 valori con la sua curva. Era una simulazione, fatta a mano quarant’anni prima che esistessero i computer: per controllare la sua curva, Gosset estrasse tanti campioni da una popolazione conosciuta e guardò come si distribuivano le stime. È esattamente ciò che faremo nel laboratorio qui sotto, ed è anche l’idea da cui è nato il [bootstrap](#efron).
 
-Nello stesso articolo c’è un’avvertenza che a noi interessa moltissimo. Per stimare la deviazione standard con più dati, scrive Gosset, si possono mettere insieme molte serie di esperimenti fatti in tempi diversi; ma «a causa dei cambiamenti nel tempo, il valore ottenuto è quasi sempre troppo basso, perché gli esperimenti successivi sono correlati positivamente». Quando i dati vicini nel tempo si somigliano, la variabilità che vediamo sottostima quella vera. È l’ipotesi di indipendenza che si incrina, come abbiamo visto con le [case di Pellegrini](#campione-iid).
+Nello stesso articolo c’è un’avvertenza che a noi interessa moltissimo. Per stimare la deviazione standard con più dati, scrive Gosset, si possono mettere insieme molte serie di esperimenti fatti in tempi diversi; ma «a causa dei cambiamenti nel tempo, il valore ottenuto è quasi sempre troppo basso, perché gli esperimenti successivi sono correlati positivamente». Quando i dati vicini nel tempo si somigliano, la variabilità che vediamo sottostima quella vera. È l’ipotesi di indipendenza che si incrina, come abbiamo visto con le [case di Pellegrini](#limiti).
 
 ### Laboratorio: i cartoncini di Gosset al computer {: #lab-gosset }
 
@@ -634,13 +1104,275 @@ print(f"\nn = 4 con 3,18 al posto di 1,96: copre il {copre.mean():.1%}")
 
 Leggiamo i risultati. Nella prima colonna la media delle varianze campionarie, calcolate dividendo per $n-1$, è vicina a 48,7 per ogni $n$: lo stimatore è corretto, come promesso. Nella seconda, dividendo per $n$, con quattro dati si ottiene circa 36, cioè i tre quarti della varianza vera, come prevede il fattore $(n-1)/n=3/4$; con cento dati la differenza quasi scompare. Nella terza colonna l’intervallo costruito con la $\sigma$ vera contiene la media vera circa il 95% delle volte, per ogni $n$. Nella quarta si vede la scoperta di Gosset: con la $s$ del campione e quattro dati, l’intervallo contiene la media vera soltanto nell’86% dei campioni circa, non nel 95%. Con dieci dati si sale al 92%, con 34 e con 100 si è di nuovo vicini al 95%. L’ultima riga mostra il rimedio: con 3,18 al posto di 1,96 la copertura torna al 94–95% anche con quattro dati. Prova a cambiare il seme del generatore, o le dimensioni dei campioni: i numeri oscillano di qualche decimale, ma il quadro resta lo stesso.
 
-## Lettura B — Il test di permutazione, con i dati di Student {: #permutazione .psi-facoltativo }
+## Lettura B — Il fondo troppo perfetto: il bootstrap su dati veri {: #madoff .psi-facoltativo }
 
-*In arrivo…*
+Questa lettura è facoltativa e non è richiesta all’esame. Applica il bootstrap a un caso vero, una truffa finanziaria, e mostra che cosa si può scoprire confrontando due stime con un modello.
+
+Nel 1999 a Boston un analista finanziario, Harry Markopolos, ricevette dal suo capo un compito che sembrava semplice: capire come faceva un finanziere di New York, Bernard Madoff, a ottenere guadagni così regolari, e copiarne la strategia. Madoff era uno degli uomini più stimati di Wall Street, ex presidente del Nasdaq, una delle borse americane, e gestiva i soldi di migliaia di clienti: banche, fondi, enti di beneficenza, privati. Molti fondi raccoglievano denaro e lo affidavano a lui; il più grande si chiamava Fairfield Sentry. Madoff prometteva circa l’1% al mese, quasi senza mai perdere, e dichiarava una strategia precisa: comprare le azioni delle cento maggiori aziende americane, quelle dell’indice S&P 100, e proteggersi con contratti che tagliavano le perdite grandi in cambio di una parte dei guadagni grandi. Un portafoglio così deve salire e scendere insieme al mercato, con oscillazioni smussate in alto e in basso, ma non sparite.
+
+Markopolos fece i conti e trovò che i guadagni dichiarati da Madoff erano impossibili. Dal 2000 lo segnalò ripetutamente all’autorità americana che vigila sulla borsa, e nel 2005 le inviò un documento intitolato *The world’s largest hedge fund is a fraud*, «Il più grande fondo speculativo del mondo è una truffa», con 29 campanelli d’allarme. Nessuno intervenne. Nell’autunno del 2008 la crisi finanziaria spinse molti clienti a chiedere indietro i propri soldi tutti insieme, e i soldi non c’erano. Nel dicembre 2008 Madoff confessò: non aveva mai investito nulla, e pagava i vecchi clienti con i soldi dei nuovi. Era la più grande truffa finanziaria mai scoperta: secondo le stime più citate, circa 65 miliardi di dollari di guadagni dichiarati e mai esistiti.
+
+Rifacciamo una parte dei conti di Markopolos con i dati che oggi sono pubblici. Come per il S&P 500 nell’[Atto II](#campione-iid), il rendimento di un mese è la variazione percentuale da un mese al successivo: per un cliente del fondo, dice di quanto è cresciuto o diminuito, in percentuale, il denaro che aveva investito. I dati sono i rendimenti mensili di Fairfield Sentry, da dicembre 1990 a ottobre 2008, pubblicati da due ricercatori, Carole Bernard e Phelim Boyle, nel 2009, e quelli dell’indice S&P 100 negli stessi 215 mesi. La figura li mette sullo stesso grafico, con la fascia che va dalla media del mercato meno una sua deviazione standard alla media più una deviazione standard.
+
+<figure markdown="0">
+<svg viewBox="0 0 580 310" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif;font-size:13px" role="img" aria-label="Rendimenti mensili dal dicembre 1990 all’ottobre 2008. In grigio l’indice S&amp;P 100, che oscilla tra meno 15 e più 11 per cento e esce spesso dalla fascia colorata di una deviazione standard attorno alla sua media. In blu il fondo Fairfield Sentry, quasi una linea piatta poco sopra lo zero, che non esce mai dalla fascia.">
+<text x="290.0" y="18.0" text-anchor="middle" fill="currentColor" font-weight="bold">Il fondo e il mercato, mese per mese (215 mesi)</text>
+<rect x="45" y="110.1" width="520" height="61.8" fill="#e07a1f" opacity="0.15"/>
+<line x1="45.0" y1="145.4" x2="565.0" y2="145.4" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.6"/>
+<polyline points="45.0,134.2 47.4,109.4 49.9,95.7 52.3,130.1 54.7,145.4 57.1,115.3 59.6,178.9 62.0,110.4 64.4,138.7 66.9,163.9 69.3,137.3 71.7,177.3 74.2,76.0 76.6,155.6 79.0,136.4 81.4,159.2 83.9,122.6 86.3,142.9 88.7,158.6 91.2,122.6 93.6,166.6 96.0,145.6 98.5,148.4 100.9,126.1 103.3,138.2 105.7,136.4 108.2,134.4 110.6,133.5 113.0,158.2 115.5,126.8 117.9,146.9 120.3,149.5 122.8,120.9 125.2,156.7 127.6,134.2 130.0,149.6 132.5,139.1 134.9,117.9 137.3,165.0 139.8,181.4 142.2,140.5 144.6,130.0 147.1,168.8 149.5,119.1 151.9,124.2 154.3,161.0 156.8,129.0 159.2,172.6 161.6,133.0 164.1,132.0 166.5,113.5 168.9,122.9 171.4,117.5 173.8,116.0 176.2,130.1 178.6,121.8 181.1,151.3 183.5,110.3 185.9,145.7 188.4,117.3 190.8,134.6 193.2,115.6 195.7,136.9 198.1,139.4 200.5,135.7 202.9,127.4 205.4,143.8 207.8,180.5 210.2,129.8 212.7,108.2 215.1,124.6 217.5,89.0 220.0,158.8 222.4,93.0 224.8,148.5 227.2,175.2 229.7,97.5 232.1,107.4 234.5,115.0 237.0,87.3 239.4,193.2 241.8,107.8 244.3,177.6 246.7,108.1 249.1,144.1 251.5,131.4 254.0,93.9 256.4,106.2 258.8,135.0 261.3,155.6 263.7,110.3 266.1,150.2 268.6,251.2 271.0,111.1 273.4,80.6 275.8,90.9 278.3,111.6 280.7,101.5 283.1,170.5 285.6,112.2 288.0,112.7 290.4,163.7 292.9,94.7 295.3,167.4 297.7,135.9 300.1,166.3 302.6,97.1 305.0,123.4 307.4,92.1 309.9,180.8 312.3,160.5 314.7,70.0 317.1,175.5 319.6,163.9 322.0,118.0 324.4,152.4 326.9,103.8 329.3,205.0 331.7,154.0 334.2,197.4 336.6,156.7 339.0,114.9 341.4,221.3 343.9,201.2 346.3,79.1 348.7,144.6 351.2,161.5 353.6,156.8 356.0,197.8 358.5,201.3 360.9,129.9 363.3,91.4 365.7,146.1 368.2,158.9 370.6,159.5 373.0,125.4 375.5,202.8 377.9,149.8 380.3,199.2 382.8,191.9 385.2,142.4 387.6,230.1 390.0,66.8 392.5,100.8 394.9,197.3 397.3,165.4 399.8,157.6 402.2,138.9 404.6,83.6 407.1,117.7 409.5,134.6 411.9,132.2 414.3,139.5 416.8,152.4 419.2,114.1 421.6,144.3 424.1,103.4 426.5,132.8 428.9,140.0 431.4,162.8 433.8,159.0 436.2,139.7 438.6,133.8 441.1,166.7 443.5,144.0 445.9,150.7 448.4,137.6 450.8,122.8 453.2,122.1 455.7,158.6 458.1,133.1 460.5,161.4 462.9,157.2 465.4,129.9 467.8,153.7 470.2,126.5 472.7,156.0 475.1,142.1 477.5,158.3 480.0,122.1 482.4,151.2 484.8,134.2 487.2,142.9 489.7,136.8 492.1,135.4 494.5,163.4 497.0,147.5 499.4,133.9 501.8,129.0 504.3,123.6 506.7,121.3 509.1,135.1 511.5,133.3 514.0,138.4 516.4,170.6 518.8,138.4 521.3,111.0 523.7,122.1 526.1,155.5 528.6,163.4 531.0,132.8 533.4,116.8 535.8,135.3 538.3,178.0 540.7,152.1 543.1,190.7 545.6,178.8 548.0,145.4 550.4,113.0 552.9,147.5 555.3,211.6 557.7,141.9 560.1,136.8 562.6,203.8 565.0,251.7" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+<polyline points="45.0,125.2 47.4,123.5 49.9,135.2 52.3,141.6 54.7,135.8 57.1,132.2 59.6,143.2 62.0,131.0 64.4,138.1 66.9,140.1 69.3,125.4 71.7,145.4 74.2,134.1 76.6,142.4 79.0,125.6 81.4,138.6 83.9,125.1 86.3,147.4 88.7,136.5 91.2,146.1 93.6,139.2 96.0,143.0 98.5,135.7 100.9,135.6 103.3,135.5 105.7,146.1 108.2,131.9 110.6,132.4 113.0,145.5 115.5,133.4 117.9,139.7 120.3,145.3 122.8,133.0 125.2,143.4 127.6,133.0 130.0,144.0 132.5,142.6 134.9,130.1 137.3,148.6 139.8,134.9 142.2,132.7 144.6,142.2 147.1,143.8 149.5,133.0 151.9,142.9 154.3,140.0 156.8,132.2 159.2,150.1 161.6,141.1 164.1,139.2 166.5,140.4 168.9,139.7 171.4,133.6 173.8,133.4 176.2,142.3 178.6,138.0 181.1,147.2 183.5,133.6 185.9,134.3 188.4,142.2 190.8,137.9 193.2,135.1 195.7,140.6 198.1,137.0 200.5,141.3 202.9,135.7 205.4,144.3 207.8,131.9 210.2,144.0 212.7,137.0 215.1,137.9 217.5,134.4 220.0,142.4 222.4,128.1 224.8,140.5 227.2,139.6 229.7,137.4 232.1,141.3 234.5,136.1 237.0,140.5 239.4,143.4 241.8,128.5 244.3,141.9 246.7,134.6 249.1,142.8 251.5,139.2 254.0,136.5 256.4,133.2 258.8,142.8 261.3,133.1 263.7,136.5 266.1,139.9 268.6,143.9 271.0,138.3 273.4,131.9 275.8,139.7 278.3,143.5 280.7,130.9 283.1,144.6 285.6,129.3 288.0,143.3 290.4,134.9 292.9,133.0 295.3,142.8 297.7,139.1 300.1,140.6 302.6,137.8 305.0,134.2 307.4,143.1 309.9,129.8 312.3,144.5 314.7,132.5 317.1,143.5 319.6,136.0 322.0,140.1 324.4,141.2 326.9,136.2 329.3,144.1 331.7,139.2 334.2,140.9 336.6,142.8 339.0,129.8 341.4,144.8 343.9,137.6 346.3,136.2 348.7,143.5 351.2,144.2 353.6,142.7 356.0,138.6 358.5,140.6 360.9,136.5 363.3,137.1 365.7,144.6 368.2,145.7 370.6,141.6 373.0,142.6 375.5,137.5 377.9,130.5 380.3,144.0 382.8,121.5 385.2,146.4 387.6,145.0 390.0,140.6 392.5,144.8 394.9,145.4 397.3,148.0 399.8,145.8 402.2,131.9 404.6,145.2 407.1,138.9 409.5,138.7 411.9,135.4 414.3,144.3 416.8,139.2 419.2,136.2 421.6,146.4 424.1,143.6 426.5,139.0 428.9,142.2 431.4,145.5 433.8,142.7 436.2,141.1 438.6,136.6 441.1,145.3 443.5,136.2 445.9,142.1 448.4,145.2 450.8,139.7 453.2,143.7 455.7,141.7 458.1,142.7 460.5,139.2 462.9,144.4 465.4,140.8 467.8,142.1 470.2,144.5 472.7,144.3 475.1,138.9 477.5,133.7 480.0,140.0 482.4,141.5 484.8,140.3 487.2,144.0 489.7,135.9 492.1,138.6 494.5,140.3 497.0,141.7 499.4,137.7 501.8,139.8 504.3,140.5 506.7,142.4 509.1,139.2 511.5,139.2 514.0,143.3 516.4,146.2 518.8,133.5 521.3,138.3 523.7,139.5 526.1,143.0 528.6,144.2 531.0,143.2 533.4,138.4 535.8,142.1 538.3,137.9 540.7,143.8 543.1,140.8 545.6,145.0 548.0,144.1 550.4,138.7 552.9,139.5 555.3,145.9 557.7,140.2 560.1,140.3 562.6,141.8 565.0,145.9" fill="none" stroke="#4051b5" stroke-width="1.8"/>
+<line x1="45.0" y1="262.0" x2="565.0" y2="262.0" stroke="currentColor" stroke-width="1"/>
+<line x1="45.0" y1="262.0" x2="45.0" y2="58.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="254.7" x2="45.0" y2="254.7" stroke="currentColor" stroke-width="1"/>
+<text x="37.0" y="258.7" text-anchor="end" fill="currentColor">−15%</text>
+<line x1="40.0" y1="218.3" x2="45.0" y2="218.3" stroke="currentColor" stroke-width="1"/>
+<text x="37.0" y="222.3" text-anchor="end" fill="currentColor">−10%</text>
+<line x1="40.0" y1="181.9" x2="45.0" y2="181.9" stroke="currentColor" stroke-width="1"/>
+<text x="37.0" y="185.9" text-anchor="end" fill="currentColor">−5%</text>
+<line x1="40.0" y1="145.4" x2="45.0" y2="145.4" stroke="currentColor" stroke-width="1"/>
+<text x="37.0" y="149.4" text-anchor="end" fill="currentColor">0%</text>
+<line x1="40.0" y1="109.0" x2="45.0" y2="109.0" stroke="currentColor" stroke-width="1"/>
+<text x="37.0" y="113.0" text-anchor="end" fill="currentColor">5%</text>
+<line x1="40.0" y1="72.6" x2="45.0" y2="72.6" stroke="currentColor" stroke-width="1"/>
+<text x="37.0" y="76.6" text-anchor="end" fill="currentColor">10%</text>
+<line x1="76.6" y1="262.0" x2="76.6" y2="267.0" stroke="currentColor" stroke-width="1"/>
+<text x="76.6" y="280.0" text-anchor="middle" fill="currentColor">1992</text>
+<line x1="193.2" y1="262.0" x2="193.2" y2="267.0" stroke="currentColor" stroke-width="1"/>
+<text x="193.2" y="280.0" text-anchor="middle" fill="currentColor">1996</text>
+<line x1="309.9" y1="262.0" x2="309.9" y2="267.0" stroke="currentColor" stroke-width="1"/>
+<text x="309.9" y="280.0" text-anchor="middle" fill="currentColor">2000</text>
+<line x1="426.5" y1="262.0" x2="426.5" y2="267.0" stroke="currentColor" stroke-width="1"/>
+<text x="426.5" y="280.0" text-anchor="middle" fill="currentColor">2004</text>
+<line x1="543.1" y1="262.0" x2="543.1" y2="267.0" stroke="currentColor" stroke-width="1"/>
+<text x="543.1" y="280.0" text-anchor="middle" fill="currentColor">2008</text>
+<line x1="45.0" y1="38.0" x2="65.0" y2="38.0" stroke="#4051b5" stroke-width="2.5"/>
+<text x="70.0" y="42.0" text-anchor="start" fill="#4051b5" font-weight="bold">fondo: 0 uscite su 215</text>
+<line x1="240.0" y1="38.0" x2="260.0" y2="38.0" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+<text x="265.0" y="42.0" text-anchor="start" fill="currentColor">S&amp;P 100: 55 uscite</text>
+<rect x="405" y="32" width="18" height="12" fill="#e07a1f" opacity="0.3"/>
+<text x="428.0" y="42.0" text-anchor="start" fill="#e07a1f">media ± 1 s del mercato</text>
+</svg>
+<figcaption>Rendimenti mensili del fondo Fairfield Sentry (blu) e dell’indice S&amp;P 100 (grigio), dicembre 1990–ottobre 2008. La fascia è la media del mercato ± una sua deviazione standard (4,24%). Il mercato ne esce 55 volte, il fondo mai. Fonti: Bernard e Boyle (2009), Yahoo Finance.</figcaption>
+</figure>
+
+Prima di tutto, possiamo trattare i 215 mesi come un campione? Per il mercato la risposta è sì, con buona approssimazione, per la ragione vista con le tre serie: i rendimenti mensili non hanno andamento né stagioni, e la correlazione tra un mese e il successivo è praticamente zero. Per il fondo vale lo stesso, almeno in prima battuta. Possiamo quindi stimare e confrontare. Il fondo ha un rendimento medio dello 0,84% al mese e una deviazione standard campionaria dello 0,71%; il mercato ha media 0,61% e deviazione standard 4,24%, sei volte tanto. Il fondo ha 16 mesi negativi su 215, il mercato 85. Il mercato esce dalla propria fascia di una deviazione standard in 55 mesi su 215; il fondo, che dichiara di possedere le azioni del mercato, non ne esce mai.
+
+Leggiamo l’ultimo fatto con la probabilità. Se i rendimenti del fondo si comportassero come quelli del mercato, ogni mese cadrebbero dentro la fascia con una probabilità che possiamo stimare con la frequenza osservata sul mercato stesso, $160/215\approx0{,}744$. Se i mesi sono indipendenti, la probabilità di cadere dentro la fascia tutti i 215 mesi è il prodotto delle probabilità, $0{,}744^{215}\approx3\cdot10^{-28}$: un numero così piccolo da non avere alcun senso pratico. Ma attenzione: questo conto confronta il fondo con il mercato, e un fondo prudente può legittimamente oscillare meno del mercato. La domanda giusta è un’altra: le oscillazioni del fondo sono compatibili con la strategia che Madoff dichiarava? Bernard e Boyle simularono mese per mese quella strategia, con i prezzi veri dei contratti di protezione, e trovarono che avrebbe dovuto avere una deviazione standard di circa il 10,7% all’anno, cioè circa $10{,}7/\sqrt{12}\approx3{,}1\%$ al mese, e una correlazione con l’indice sempre superiore a 0,73, qualunque fosse la scelta dei contratti. Il fondo ha $s=0{,}71\%$ e $r=0{,}35$.
+
+Potrebbe essere sfortuna? Sono stime, calcolate su un campione, e una stima può cadere lontano dal valore vero. È esattamente la domanda a cui il bootstrap risponde, e qui non abbiamo formule comode: per la deviazione standard e per la correlazione di dati che non sono normali, le formule classiche non valgono. Facciamo il bootstrap dei 215 mesi. Per la correlazione vale la regola vista con [i padri e i figli](#percentile) di Pearson e Lee: si ricampionano le coppie. Qui ogni coppia è un **mese**, con il rendimento del fondo e quello del mercato, così che ogni campione bootstrap conservi il legame tra le due serie. La figura mostra le 10 000 repliche.
+
+<figure markdown="0">
+<svg viewBox="0 0 580 265" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif;font-size:13px" role="img" aria-label="Due istogrammi verdi di 10 000 repliche bootstrap. A sinistra la deviazione standard mensile del fondo: le repliche stanno tra 0,6 e 0,8 per cento, con intervallo al 95% da 0,63 a 0,78; il valore richiesto dalla strategia dichiarata, 3,1 per cento, sarebbe molto più a destra, fuori dal grafico. A destra la correlazione con il mercato: le repliche stanno tra 0,15 e 0,55, con intervallo da 0,22 a 0,46, mentre la strategia richiede almeno 0,73, segnato da una linea rossa lontana dall’istogramma.">
+<text x="150.0" y="30.0" text-anchor="middle" fill="currentColor" font-weight="bold">deviazione standard del fondo (%)</text>
+<rect x="30.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="36.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="42.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="48.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="54.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="60.5" y="204.9" width="5.0" height="0.1" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="66.5" y="204.8" width="5.0" height="0.2" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="72.5" y="204.9" width="5.0" height="0.1" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="78.5" y="204.6" width="5.0" height="0.4" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="84.5" y="203.7" width="5.0" height="1.3" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="90.5" y="201.5" width="5.0" height="3.5" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="96.5" y="198.6" width="5.0" height="6.4" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="102.5" y="193.3" width="5.0" height="11.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="108.5" y="182.6" width="5.0" height="22.4" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="114.5" y="172.1" width="5.0" height="32.9" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="120.5" y="153.1" width="5.0" height="51.9" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="126.5" y="135.0" width="5.0" height="70.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="132.5" y="117.3" width="5.0" height="87.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="138.5" y="103.8" width="5.0" height="101.2" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="144.5" y="82.4" width="5.0" height="122.6" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="150.5" y="75.0" width="5.0" height="130.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="156.5" y="84.6" width="5.0" height="120.4" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="162.5" y="102.3" width="5.0" height="102.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="168.5" y="118.0" width="5.0" height="87.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="174.5" y="132.5" width="5.0" height="72.5" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="180.5" y="150.5" width="5.0" height="54.5" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="186.5" y="169.0" width="5.0" height="36.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="192.5" y="182.1" width="5.0" height="22.9" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="198.5" y="191.0" width="5.0" height="14.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="204.5" y="196.8" width="5.0" height="8.2" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="210.5" y="201.8" width="5.0" height="3.2" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="216.5" y="202.8" width="5.0" height="2.2" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="222.5" y="203.7" width="5.0" height="1.3" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="228.5" y="204.4" width="5.0" height="0.6" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="234.5" y="204.9" width="5.0" height="0.1" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="240.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="246.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="252.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="258.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="264.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<line x1="109.8" y1="205.0" x2="109.8" y2="70.0" stroke="#4051b5" stroke-width="1.5" stroke-dasharray="5,3"/>
+<line x1="198.2" y1="205.0" x2="198.2" y2="70.0" stroke="#4051b5" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="154.0" y="59.0" text-anchor="middle" fill="#4051b5">IC 95%: [0,63; 0,78]</text>
+<line x1="30.0" y1="205.0" x2="270.0" y2="205.0" stroke="currentColor" stroke-width="1"/>
+<line x1="30.0" y1="205.0" x2="30.0" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="30.0" y="221.0" text-anchor="middle" fill="currentColor">0,5</text>
+<line x1="90.0" y1="205.0" x2="90.0" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="90.0" y="221.0" text-anchor="middle" fill="currentColor">0,6</text>
+<line x1="150.0" y1="205.0" x2="150.0" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="150.0" y="221.0" text-anchor="middle" fill="currentColor">0,7</text>
+<line x1="210.0" y1="205.0" x2="210.0" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="210.0" y="221.0" text-anchor="middle" fill="currentColor">0,8</text>
+<line x1="270.0" y1="205.0" x2="270.0" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="270.0" y="221.0" text-anchor="middle" fill="currentColor">0,9</text>
+<text x="150.0" y="245.0" text-anchor="middle" fill="#e03a3a" font-weight="bold">la strategia richiede circa 3,1%: fuori scala →</text>
+<text x="440.0" y="30.0" text-anchor="middle" fill="currentColor" font-weight="bold">correlazione con il mercato r</text>
+<rect x="320.5" y="204.4" width="5.0" height="0.6" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="326.5" y="204.3" width="5.0" height="0.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="332.5" y="204.3" width="5.0" height="0.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="338.5" y="203.0" width="5.0" height="2.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="344.5" y="200.9" width="5.0" height="4.1" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="350.5" y="196.6" width="5.0" height="8.4" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="356.5" y="191.8" width="5.0" height="13.2" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="362.5" y="185.6" width="5.0" height="19.4" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="368.5" y="171.3" width="5.0" height="33.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="374.5" y="154.5" width="5.0" height="50.5" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="380.5" y="139.4" width="5.0" height="65.6" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="386.5" y="116.1" width="5.0" height="88.9" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="392.5" y="96.3" width="5.0" height="108.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="398.5" y="81.7" width="5.0" height="123.3" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="404.5" y="77.7" width="5.0" height="127.3" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="410.5" y="75.0" width="5.0" height="130.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="416.5" y="83.2" width="5.0" height="121.8" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="422.5" y="106.7" width="5.0" height="98.3" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="428.5" y="128.0" width="5.0" height="77.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="434.5" y="154.8" width="5.0" height="50.2" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="440.5" y="178.4" width="5.0" height="26.6" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="446.5" y="190.3" width="5.0" height="14.7" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="452.5" y="197.0" width="5.0" height="8.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="458.5" y="202.4" width="5.0" height="2.6" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="464.5" y="203.9" width="5.0" height="1.1" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="470.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="476.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="482.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="488.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="494.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="500.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="506.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="512.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="518.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="524.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="530.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="536.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="542.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="548.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<rect x="554.5" y="205.0" width="5.0" height="0.0" fill="#2e9e5b" fill-opacity="0.6"/>
+<line x1="361.9" y1="205.0" x2="361.9" y2="70.0" stroke="#4051b5" stroke-width="1.5" stroke-dasharray="5,3"/>
+<line x1="444.9" y1="205.0" x2="444.9" y2="70.0" stroke="#4051b5" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="403.4" y="59.0" text-anchor="middle" fill="#4051b5">IC 95%: [0,22; 0,46]</text>
+<line x1="320.0" y1="205.0" x2="560.0" y2="205.0" stroke="currentColor" stroke-width="1"/>
+<line x1="536.0" y1="205.0" x2="536.0" y2="85.0" stroke="#e03a3a" stroke-width="2.2"/>
+<text x="540.0" y="237.0" text-anchor="end" fill="#e03a3a" font-weight="bold">strategia: almeno 0,73</text>
+<line x1="320.0" y1="205.0" x2="320.0" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="320.0" y="221.0" text-anchor="middle" fill="currentColor">0,1</text>
+<line x1="388.6" y1="205.0" x2="388.6" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="388.6" y="221.0" text-anchor="middle" fill="currentColor">0,3</text>
+<line x1="457.1" y1="205.0" x2="457.1" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="457.1" y="221.0" text-anchor="middle" fill="currentColor">0,5</text>
+<line x1="525.7" y1="205.0" x2="525.7" y2="209.0" stroke="currentColor" stroke-width="1"/>
+<text x="525.7" y="221.0" text-anchor="middle" fill="currentColor">0,7</text>
+</svg>
+<figcaption>Le 10 000 repliche bootstrap della deviazione standard del fondo e della sua correlazione con l’indice S&amp;P 100, ottenute ricampionando i 215 mesi. Le linee tratteggiate sono i percentili 2,5% e 97,5%. I valori compatibili con la strategia dichiarata stanno molto fuori da entrambi gli intervalli.</figcaption>
+</figure>
+
+L’intervallo al 95% per la deviazione standard mensile del fondo va da 0,63% a 0,78%: il valore richiesto dalla strategia, 3,1%, è quattro volte più grande dell’estremo superiore. L’intervallo per la correlazione va da 0,22 a 0,46: il valore minimo richiesto dalla strategia, 0,73, è lontanissimo. Non è sfortuna. Con 215 mesi le stime sono abbastanza precise da escludere con grande sicurezza che il fondo stesse facendo ciò che diceva. Per la correlazione di Pearson e Lee l’intervallo andava da 0,47 a 0,55, cioè era circa tre volte più stretto: in parte perché il campione è cinque volte più grande, e $\sqrt5\approx2{,}2$, in parte perché una correlazione più vicina a 1 è anche più stabile da un campione all’altro.
+
+Il bootstrap, da solo, non avrebbe scoperto nulla: la deviazione standard di 0,71% era stimata benissimo, ma su dati falsi. La truffa si vede soltanto confrontando le stime con ciò che la strategia dichiarata imponeva, cioè con un modello.
+
+### Laboratorio: i 215 mesi di Fairfield Sentry {: #lab-madoff }
+
+Lo script contiene i 215 rendimenti mensili del fondo e del mercato. Stampa per ciascuna serie la media, la deviazione standard campionaria, il numero di mesi negativi e la correlazione tra ogni mese e il successivo, che serve a controllare l’ipotesi di indipendenza. Poi calcola la correlazione tra le due serie e fa il bootstrap dei mesi, con 10 000 repliche, per la deviazione standard del fondo e per la correlazione, con gli intervalli al 95% con i percentili.
+
+<div class="psi-exec" markdown="1">
+```python
+import numpy as np
+
+# Rendimenti mensili in %, da dicembre 1990 a ottobre 2008 (215 mesi):
+# il fondo Fairfield Sentry, che girava i soldi a Madoff, e l'indice
+# S&P 100, cioè le azioni che Madoff diceva di comprare.
+FONDO = """
+2.77 3.01 1.4 0.52 1.32 1.82 0.3 1.98 1 0.73 2.75 0.01 1.56 0.42 2.72
+0.94 2.79 -0.27 1.22 -0.09 0.85 0.33 1.33 1.35 1.36 -0.09 1.86 1.79
+-0.01 1.65 0.79 0.02 1.71 0.28 1.71 0.19 0.39 2.11 -0.44 1.45 1.75 0.44
+0.23 1.71 0.35 0.75 1.81 -0.64 0.6 0.85 0.69 0.78 1.62 1.65 0.43 1.02
+-0.24 1.63 1.53 0.44 1.03 1.42 0.66 1.16 0.57 1.34 0.15 1.86 0.2 1.16
+1.03 1.51 0.41 2.38 0.67 0.8 1.1 0.57 1.28 0.68 0.28 2.32 0.49 1.49 0.36
+0.85 1.23 1.68 0.36 1.69 1.22 0.76 0.21 0.98 1.86 0.78 0.26 1.99 0.11
+2.22 0.29 1.45 1.7 0.36 0.87 0.66 1.05 1.54 0.32 2.14 0.13 1.77 0.27 1.3
+0.73 0.58 1.26 0.18 0.86 0.62 0.36 2.14 0.08 1.07 1.26 0.26 0.17 0.38
+0.94 0.66 1.22 1.14 0.12 -0.04 0.53 0.39 1.09 2.05 0.19 3.29 -0.13 0.06
+0.66 0.09 0 -0.35 -0.05 1.85 0.03 0.9 0.93 1.37 0.16 0.86 1.26 -0.14
+0.25 0.88 0.44 -0.01 0.37 0.59 1.21 0.02 1.26 0.46 0.03 0.79 0.24 0.51
+0.37 0.85 0.14 0.63 0.46 0.13 0.16 0.89 1.61 0.75 0.54 0.7 0.2 1.31 0.94
+0.7 0.51 1.06 0.77 0.68 0.42 0.86 0.86 0.29 -0.11 1.64 0.98 0.81 0.34
+0.17 0.31 0.97 0.46 1.04 0.23 0.63 0.06 0.18 0.93 0.81 -0.06 0.72 0.71
+0.5 -0.06
+"""
+MERCATO = """
+1.54 4.95 6.83 2.11 0 4.14 -4.60 4.81 0.92 -2.54 1.12 -4.37 9.53 -1.39
+1.24 -1.89 3.14 0.35 -1.81 3.13 -2.90 -0.03 -0.41 2.65 0.99 1.24 1.52
+1.64 -1.75 2.56 -0.20 -0.56 3.36 -1.55 1.54 -0.57 0.87 3.78 -2.68 -4.94
+0.67 2.12 -3.21 3.61 2.91 -2.14 2.26 -3.73 1.70 1.84 4.38 3.09 3.83 4.04
+2.10 3.25 -0.81 4.82 -0.04 3.86 1.49 4.10 1.17 0.83 1.33 2.47 0.23 -4.82
+2.15 5.11 2.86 7.74 -1.83 7.20 -0.42 -4.08 6.58 5.22 4.17 7.98 -6.55
+5.17 -4.42 5.13 0.18 1.92 7.07 5.38 1.43 -1.39 4.82 -0.65 -14.52 4.71
+8.90 7.49 4.65 6.03 -3.44 4.56 4.49 -2.51 6.96 -3.01 1.31 -2.87 6.64
+3.03 7.32 -4.86 -2.07 10.35 -4.13 -2.54 3.77 -0.96 5.72 -8.17 -1.17
+-7.14 -1.55 4.19 -10.42 -7.66 9.10 0.12 -2.20 -1.56 -7.19 -7.67 2.13
+7.42 -0.09 -1.85 -1.93 2.75 -7.87 -0.60 -7.38 -6.38 0.42 -11.62 10.79
+6.13 -7.12 -2.74 -1.67 0.89 8.48 3.80 1.49 1.81 0.82 -0.95 4.30 0.15
+5.77 1.73 0.75 -2.38 -1.86 0.79 1.60 -2.92 0.20 -0.73 1.08 3.11 3.20
+-1.81 1.69 -2.19 -1.62 2.13 -1.14 2.60 -1.45 0.45 -1.77 3.20 -0.79 1.54
+0.35 1.19 1.38 -2.47 -0.28 1.58 2.26 2.99 3.31 1.42 1.66 0.96 -3.46 0.96
+4.73 3.20 -1.38 -2.46 1.73 3.93 1.39 -4.47 -0.92 -6.21 -4.58 0.01 4.45
+-0.29 -9.08 0.49 1.19 -8.01 -14.59
+"""
+fondo = np.array(FONDO.split(), dtype=float)
+mercato = np.array(MERCATO.split(), dtype=float)
+n = len(fondo)
+
+
+def autocorrelazione(x):
+    """Correlazione tra ogni mese e il mese successivo."""
+    return np.corrcoef(x[:-1], x[1:])[0, 1]
+
+
+for nome, x in [("fondo", fondo), ("mercato", mercato)]:
+    print(f"{nome:8s} media {x.mean():5.2f}%  s {x.std(ddof=1):5.2f}%  "
+          f"mesi negativi {np.sum(x < 0):3d}  "
+          f"autocorrelazione {autocorrelazione(x):5.2f}")
+r = np.corrcoef(fondo, mercato)[0, 1]
+print(f"correlazione fondo-mercato r = {r:.2f}")
+
+# Bootstrap: si ricampionano i MESI, cioè le coppie (fondo, mercato),
+# così che ogni replica conservi il legame tra le due serie.
+rng = np.random.default_rng(2008)
+B = 10_000
+indici = rng.integers(0, n, size=(B, n))
+s_rep = fondo[indici].std(axis=1, ddof=1)
+r_rep = np.array([np.corrcoef(fondo[i], mercato[i])[0, 1]
+                  for i in indici])
+for nome, rep in [("s del fondo", s_rep), ("r", r_rep)]:
+    basso, alto = np.percentile(rep, [2.5, 97.5])
+    print(f"{nome:12s} SE bootstrap {rep.std(ddof=1):.3f}  "
+          f"IC 95% [{basso:.2f}; {alto:.2f}]")
+
+# Che cosa dovremmo vedere se la strategia dichiarata fosse vera:
+# deviazione standard circa 10,7% all'anno, cioè 10,7 / radice(12)
+# al mese, e correlazione con l'indice almeno 0,73.
+print(f"strategia dichiarata: s circa {10.7 / np.sqrt(12):.1f}% al mese,"
+      f" r almeno 0,73")
+```
+</div>
+
+L’ultima riga ricorda i valori della strategia dichiarata, che stanno fuori da entrambi gli intervalli. Una curiosità: la correlazione tra un mese e il successivo è praticamente zero per il mercato, ma è $-0{,}22$ per il fondo, come se un mese un po’ più alto fosse seguito da uno un po’ più basso. Rendimenti scelti a tavolino per sembrare regolari tendono a comportarsi così. Prova a togliere dal campione gli ultimi dodici mesi, quelli della crisi, cambiando `n` e le due liste: gli intervalli si allargano di poco e le conclusioni non cambiano.
 
 ## Esercizi: prima prova, poi apri la soluzione {: #esercizi }
 
-Gli esercizi 1–5 riguardano la prima lezione; quelli della seconda lezione saranno pubblicati con la Lezione 2. Per i conti con la normale usa la tabella di $\Phi$ della Settimana 6.
+Gli esercizi 1–5 riguardano la prima lezione, gli esercizi 6–10 la seconda. Per i conti con la normale usa la tabella di $\Phi$ della Settimana 6; per quelli con il bootstrap, se vuoi controllare i numeri, modifica lo script del [laboratorio](#lab-bootstrap).
 
 ### Esercizio 1 — Quanti studenti? {: #esercizio-1 }
 Nel sondaggio sullo spostamento della lezione, supponiamo di sapere che la vera deviazione standard di una risposta è $\sigma=0{,}4$. (a) Quanti studenti avremmo dovuto interpellare perché la frazione di sì cadesse entro 0,05 dal valore vero con probabilità del 95%? (b) E entro 0,025? (c) Che cosa dice il risultato sulla «tassa della radice»?
@@ -649,10 +1381,10 @@ Nel sondaggio sullo spostamento della lezione, supponiamo di sapere che la vera 
     (a) Serve $P(|\bar X_n-p|<0{,}05)=0{,}95$. Standardizzando, $2\Phi(0{,}05\sqrt n/0{,}4)-1=0{,}95$, cioè $0{,}125\sqrt n=1{,}96$, $\sqrt n=15{,}68$, $n=245{,}9$: servono 246 studenti. (b) Con $\varepsilon=0{,}025$: $n\ge(1{,}96\cdot0{,}4/0{,}025)^2=983{,}4$, cioè 984. (c) Dimezzare l’errore ammesso quadruplica il numero di risposte necessarie, perché la precisione cresce come $\sqrt n$. Nota: $\sigma=0{,}4$ corrisponde a $p(1-p)=0{,}16$, cioè $p=0{,}2$ oppure $p=0{,}8$; il valore più prudente sarebbe $\sigma=0{,}5$, il massimo possibile per una variabile bernoulliana, che darebbe 385 studenti.
 
 ### Esercizio 2 — Parametro, stimatore o stima? {: #esercizio-2 }
-Per ciascuno dei numeri seguenti, di’ se è un parametro, il valore di una stima, o nessuno dei due, e indica a quale popolazione si riferisce. (a) La frazione di tutti gli studenti del corso che preferiscono spostare la lezione. (b) 116,4, la media dell’indice delle case dal 1975 al 2000, usata per giudicare il 2006. (c) 0,51, la correlazione tra le altezze di 1078 padri e figli. (d) La deviazione standard mensile dei rendimenti che la strategia dichiarata da Madoff avrebbe dovuto avere. (e) Il numero 34 delle risposte al sondaggio.
+Per ciascuno dei numeri seguenti, di’ se è un parametro, il valore di una stima, o nessuno dei due, e indica a quale popolazione si riferisce. (a) La frazione di tutti gli studenti del corso che preferiscono spostare la lezione. (b) 116,4, la media dell’indice delle case dal 1975 al 2000, usata per giudicare il 2006. (c) 0,51, la correlazione tra le altezze di 1078 padri e figli. (d) La deviazione standard $\sigma=0{,}4$ di una risposta al sondaggio, che nell’esercizio 1 supponiamo di conoscere. (e) Il numero 34 delle risposte al sondaggio.
 
 ??? esempio-svolto "Soluzione ragionata"
-    (a) È un parametro, $p$: fisso e sconosciuto, riguarda la popolazione degli studenti del corso. (b) È una stima della media $\mu$ della distribuzione da cui, secondo l’ipotesi di Pellegrini, verrebbero i valori «normali» dell’indice; vale solo se gli anni sono un campione di una stessa distribuzione, e abbiamo visto che per i livelli l’ipotesi è discutibile. (c) È una stima, $r$, della correlazione $\rho$ nella popolazione delle famiglie inglesi di quegli anni. (d) È un parametro di un modello, la deviazione standard della distribuzione dei rendimenti della strategia; Bernard e Boyle lo hanno calcolato simulando quel modello, e vale circa il 3,1% al mese. (e) Non è né un parametro né una stima: è la dimensione del campione, una scelta di chi raccoglie i dati.
+    (a) È un parametro, $p$: fisso e sconosciuto, riguarda la popolazione degli studenti del corso. (b) È una stima della media $\mu$ della distribuzione da cui, secondo l’ipotesi di Pellegrini, verrebbero i valori «normali» dell’indice; vale solo se gli anni sono un campione di una stessa distribuzione, e abbiamo visto che per i livelli l’ipotesi è discutibile. (c) È una stima, $r$, della correlazione $\rho$ nella popolazione delle famiglie inglesi di quegli anni. (d) È un parametro, $\sigma$, della distribuzione di una singola risposta: nell’esercizio 1 lo fissiamo noi per ipotesi, non lo calcoliamo dai dati, quindi non è una stima. (e) Non è né un parametro né una stima: è la dimensione del campione, una scelta di chi raccoglie i dati.
 
 ### Esercizio 3 — Il divisore, con un dado a tre facce {: #esercizio-3 }
 Un dado a tre facce dà 1, 2 o 3 con la stessa probabilità. (a) Calcola la media $\mu$ e la varianza $\sigma^2$. (b) Elenca i nove campioni possibili di dimensione $n=2$ e, per ciascuno, la somma dei quadrati degli scarti dalla media del campione. (c) Verifica che la media della somma dei quadrati, divisa per $n-1=1$, è $\sigma^2$, e che divisa per $n=2$ è $\sigma^2/2$.
@@ -672,15 +1404,45 @@ Dal 1976 al 2000 i 25 tassi di crescita annua dell’indice reale delle case han
 ??? esempio-svolto "Soluzione ragionata"
     (a) $\operatorname{SE}=3{,}54/\sqrt{25}=0{,}708$; l’intervallo è $0{,}96\pm2{,}06\cdot0{,}708=0{,}96\pm1{,}46$, cioè circa $[-0{,}50;\;2{,}42]$ punti all’anno. Il valore 1,4% di Zuckerman, calcolato con un altro indice, ci sta dentro. (b) $(7{,}4-0{,}96)/0{,}708\approx9{,}1$ errori standard. (c) Gli anni non sono indipendenti: un anno di crescita forte tende a essere seguito da un altro. La formula $s/\sqrt n$ suppone l’indipendenza, e con dati correlati positivamente sottostima l’incertezza, come aveva avvertito Gosset: l’errore standard vero è più grande di 0,71, e il «9» va preso come un ordine di grandezza. La conclusione qualitativa, cioè che dopo il 2000 la crescita era fuori dalla storia, resta.
 
+### Esercizio 6 — Il bootstrap a mano {: #esercizio-6 }
+Il campione è formato da due valori, 2 e 8. (a) Elenca tutti i campioni bootstrap di dimensione 2, con la loro probabilità, e la media di ciascuno. (b) Calcola l’errore standard bootstrap della media e confrontalo con $s/\sqrt n$. (c) Che cosa succede alla distribuzione bootstrap della mediana?
+
+??? esempio-svolto "Soluzione ragionata"
+    (a) I campioni bootstrap sono $(2,2)$, $(2,8)$, $(8,2)$, $(8,8)$, ciascuno con probabilità $1/4$, con medie 2, 5, 5, 8. (b) La distribuzione bootstrap della media dà probabilità $1/4$ a 2, $1/2$ a 5 e $1/4$ a 8: ha media 5 e varianza $\frac14\cdot9+\frac12\cdot0+\frac14\cdot9=4{,}5$, quindi l’errore standard bootstrap è $\sqrt{4{,}5}\approx2{,}12$. Con la formula, $s^2=\big((2-5)^2+(8-5)^2\big)/1=18$, e $s/\sqrt2=\sqrt9=3$. La differenza è grande perché con $n=2$ il fattore $(n-1)/n$ pesa: la distribuzione empirica ha varianza $18/2=9$ e non 18, e $\sqrt{9/2}\approx2{,}12$. Con due dati nessuno dei due numeri merita molta fiducia. (c) Con due valori la mediana coincide con la media, quindi ha la stessa distribuzione bootstrap.
+
+### Esercizio 7 — La procedura, a parole {: #esercizio-7 }
+Un servizio ha registrato 500 tempi di risposta indipendenti. Descrivi, passo per passo e senza formule, la procedura bootstrap che dà un intervallo di confidenza al 95% per il **percentile 90** dei tempi, cioè il valore sotto cui cade il 90% delle risposte. Poi spiega perché per il percentile 99,9 la stessa procedura sarebbe poco affidabile.
+
+??? esempio-svolto "Soluzione ragionata"
+    Si calcola il percentile 90 dei 500 tempi: è la stima. Poi si ripete diecimila volte questa operazione: si estraggono dai 500 tempi, a caso e con reinserimento, 500 valori, e si calcola il percentile 90 di questo campione bootstrap, conservandolo. Si ordinano le diecimila repliche e si prendono i valori che lasciano sotto di sé il 2,5% e il 97,5% delle repliche: sono gli estremi dell’intervallo al 95%. La deviazione standard delle repliche è l’errore standard bootstrap della stima. Per il percentile 99,9 il campione contiene, sopra quel livello, soltanto mezzo valore in media: la stima dipende da uno o due tempi estremi, e il bootstrap, che non può produrre valori più grandi del massimo osservato, si comporta come per il massimo, cioè male. Per stimare code così lontane servono molti più dati.
+
+### Esercizio 8 — Leggere il 95% {: #esercizio-8 }
+Un articolo riporta: «la latenza mediana del servizio è 51 ms, con intervallo di confidenza al 95% $[44;\;61]$ ms, ottenuto con il bootstrap». Per ciascuna frase di’ se è corretta. (a) «Il 95% delle richieste ha latenza tra 44 e 61 ms.» (b) «La procedura usata produce, in circa il 95% dei campioni, un intervallo che contiene la latenza mediana vera.» (c) «La probabilità che la latenza mediana vera sia tra 44 e 61 ms è 0,95.» (d) «Se raccogliessimo quattro volte più richieste, ci aspetteremmo un intervallo largo circa la metà.»
+
+??? esempio-svolto "Soluzione ragionata"
+    (a) Sbagliata: l’intervallo riguarda la mediana, non le singole richieste, che sono molto più disperse. (b) Corretta: è la lettura frequentista. (c) Sbagliata nella lettura frequentista, perché la mediana vera è un numero fisso; diventerebbe corretta per un intervallo di credibilità, calcolato da una distribuzione a posteriori. (d) Corretta, in modo approssimato: l’incertezza di una mediana, come quella di una media, scende circa come $1/\sqrt n$, e $\sqrt4=2$.
+
+### Esercizio 9 — Ricampionare le coppie, non le liste {: #esercizio-9 }
+Nel bootstrap della correlazione di Pearson e Lee abbiamo ricampionato le coppie (padre, figlio). Un collega propone di ricampionare in modo indipendente le 1078 altezze dei padri e le 1078 altezze dei figli. (a) Che cosa otterrebbe come correlazione media delle repliche? (b) Per quale domanda, diversa dalla nostra, il suo procedimento sarebbe invece sensato?
+
+??? esempio-svolto "Soluzione ragionata"
+    (a) Ricampionando le due liste separatamente, ogni padre verrebbe abbinato a un figlio a caso: le coppie non avrebbero più alcun legame, e le repliche della correlazione si distribuirebbero attorno a 0, con deviazione standard circa $1/\sqrt{1078}\approx0{,}03$. Avrebbe distrutto proprio la correlazione che voleva misurare. (b) Per chiedersi se un legame c’è davvero: se l’ipotesi fosse che le altezze dei padri e dei figli non hanno alcun legame, rimescolare gli abbinamenti mostrerebbe quali correlazioni si ottengono per caso. Il valore osservato, 0,51, sta a circa diciassette deviazioni standard da 0: il caso non basta a spiegarlo.
+
+### Esercizio 10 — Il bootstrap del massimo {: #esercizio-10 }
+Un campione ha $n$ valori tutti diversi. (a) Qual è la probabilità che un campione bootstrap non contenga il valore più grande del campione? Calcolala per $n=12$ e per $n$ molto grande. (b) Che cosa vuol dire per la distribuzione bootstrap del massimo? (c) Perché lo stesso problema non si presenta per la media?
+
+??? esempio-svolto "Soluzione ragionata"
+    (a) Ogni estrazione manca il massimo con probabilità $(n-1)/n$, e le $n$ estrazioni sono indipendenti, quindi la probabilità è $\big(1-1/n\big)^n$: per $n=12$ vale $(11/12)^{12}\approx0{,}35$, e per $n$ grande tende a $e^{-1}\approx0{,}37$, come nella [Settimana 5](../settimana_05/index.md#numero-e). (b) In circa due campioni bootstrap su tre il massimo del campione bootstrap coincide con il massimo del campione, e non lo supera mai: la distribuzione bootstrap è una grossa barra sul valore osservato più qualche valore più piccolo, e non dice nulla su quanto il massimo vero della popolazione possa superare quello osservato. (c) La media dipende da tutti i valori, e togliere o ripetere un singolo valore la sposta di poco; il massimo dipende da un solo valore, quello che il bootstrap non può mai superare.
+
 ## Errori da evitare {: #errori }
 
-Il primo gruppo di errori riguarda le parole. Il parametro è un numero della popolazione, fisso e sconosciuto; la stima è un numero calcolato sul campione, che cambierebbe con un altro campione. Scrivere «$p=0{,}765$» invece di «$\hat p=0{,}765$» confonde le due cose e fa dimenticare che la stima ha un errore. Allo stesso modo la deviazione standard dei dati, $s$, e l’errore standard della media, $s/\sqrt n$, sono due numeri diversi: il primo dice quanto variano i singoli dati, il secondo quanto è incerta la loro media. Con mille tempi di risposta $s$ resta grande, mentre l’errore standard diventa piccolo.
+Il primo gruppo di errori riguarda le parole. Il parametro è un numero della popolazione, fisso e sconosciuto; la stima è un numero calcolato sul campione, che cambierebbe con un altro campione. Scrivere «$p=0{,}765$» invece di «$\hat p=0{,}765$» confonde le due cose e fa dimenticare che la stima ha un errore. Allo stesso modo la deviazione standard dei dati, $s$, e l’errore standard della media, $s/\sqrt n$, sono due numeri diversi: il primo dice quanto variano i singoli dati, il secondo quanto è incerta la loro media. Con mille tempi di risposta $s$ resta grande, mentre l’errore standard diventa piccolo. La varianza di una risposta del sondaggio e l’errore standard della stima della varianza sono, di nuovo, due cose diverse.
 
-Il secondo gruppo riguarda i conti. La varianza campionaria si divide per $n-1$, non per $n$, e in Python `np.var` e `np.std` vogliono `ddof=1`. L’errore standard scende come $1/\sqrt n$: per dimezzarlo servono quattro volte più dati, non il doppio. Il valore 1,96 corrisponde a $\Phi(z)=0{,}975$, perché un intervallo simmetrico al 95% lascia fuori il 2,5% da ciascuna parte; con pochi dati e la $s$ al posto della $\sigma$, 1,96 è troppo poco, come scoprì Gosset.
+Il secondo gruppo riguarda i conti. La varianza campionaria si divide per $n-1$, non per $n$, e in Python `np.var` e `np.std` vogliono `ddof=1`. L’errore standard scende come $1/\sqrt n$: per dimezzarlo servono quattro volte più dati, non il doppio. Il valore 1,96 corrisponde a $\Phi(z)=0{,}975$, perché un intervallo simmetrico al 95% lascia fuori il 2,5% da ciascuna parte; con pochi dati e la $s$ al posto della $\sigma$, 1,96 è troppo poco, come scoprì Gosset. Nel bootstrap i campioni bootstrap si estraggono con reinserimento e hanno la stessa dimensione del campione; per dati fatti di coppie, come padri e figli, si ricampionano le coppie e non le due liste separatamente.
 
-Il terzo gruppo riguarda le ipotesi. Tutte le formule e le procedure della settimana suppongono un campione i.i.d. Una serie storica non lo è quasi mai nei suoi livelli, come i prezzi delle case o il valore di un indice, e lo è spesso, ma non sempre, nelle sue variazioni; quando i dati vicini si somigliano, l’errore standard dà un’incertezza troppo piccola. Con pochi dati, o con proporzioni vicine a 0 o a 1, l’intervallo con l’errore standard può coprire molto meno del livello dichiarato.
+Il terzo gruppo riguarda le ipotesi. Tutte le formule e le procedure della settimana suppongono un campione i.i.d. Una serie storica non lo è quasi mai nei suoi livelli, come i prezzi delle case o il valore di un indice, e lo è spesso, ma non sempre, nelle sue variazioni; quando i dati vicini si somigliano, l’errore standard e il bootstrap che ricampiona i singoli dati danno un’incertezza troppo piccola. Con pochi dati, o con proporzioni vicine a 0 o a 1, l’intervallo con l’errore standard può coprire molto meno del livello dichiarato, e il bootstrap non può inventare le code che il campione non mostra. Il bootstrap non va usato per il massimo né per percentili estremi senza moltissimi dati.
 
-L’ultimo gruppo riguarda la lettura dei risultati. Un intervallo di confidenza al 95% non contiene il 95% dei dati. Infine, un dato fuori dalla storia, come le case del 2006, dice che il processo è cambiato rispetto al periodo usato per le stime, non che tornerà come prima: per prevedere il futuro serve un modello del futuro, non soltanto del passato.
+L’ultimo gruppo riguarda la lettura dei risultati. Un intervallo di confidenza al 95% non contiene il 95% dei dati, e non contiene il parametro con probabilità 0,95: il 95% riguarda la procedura. La frase sulla probabilità del parametro è giusta soltanto per un intervallo di credibilità bayesiano, che richiede una distribuzione a priori. Infine, un dato fuori dalla storia, come le case del 2006, dice che il processo è cambiato rispetto al periodo usato per le stime, non che tornerà come prima: per prevedere il futuro serve un modello del futuro, non soltanto del passato.
 
 ## Riepilogo per lo studio {: #riepilogo }
 
@@ -688,8 +1450,12 @@ La statistica fa il viaggio inverso della probabilità: dai dati al modello. La 
 
 Uno stimatore è **corretto** se il suo valore atteso è il parametro. La media campionaria è corretta per $\mu$; la **varianza campionaria** $S^2=\frac1{n-1}\sum(X_i-\bar X_n)^2$ è corretta per $\sigma^2$, e il divisore $n-1$ compensa il fatto che gli scarti sono misurati dalla media del campione, che sta in mezzo ai dati. Con $\sigma$ nota, l’**intervallo di confidenza** al livello $1-\alpha$ per $\mu$ è $\bar x\pm z\,\sigma/\sqrt n$, con $\Phi(z)=1-\alpha/2$, e si ricava capovolgendo la frase «$\bar X_n$ cade entro $K$ da $\mu$ con probabilità $1-\alpha$». Con $\sigma$ sconosciuta si mette al suo posto la deviazione standard campionaria $s$ e si usa l’**errore standard** $\operatorname{SE}=s/\sqrt n$, la stima della deviazione standard della media campionaria: è il numero che si scrive dopo il segno $\pm$, e vale anche per una proporzione. Per il sondaggio è circa 0,074, e il risultato è $0{,}76\pm0{,}074$. Ogni stimatore ha un suo errore standard, ma nel corso, senza altre precisazioni, «errore standard» vuol dire quello della media. L’errore standard scende come $1/\sqrt n$. Con $s$ al posto di $\sigma$ la media standardizzata non è più normale, ma segue la distribuzione $t$ di Student, scoperta da Gosset nel 1908: la regola 68–95–99,7 non vale, e il valore critico per il 95% è più grande di 1,96, tanto più quanto meno sono i dati: l’eccesso diminuisce al crescere di $n$. Per il sondaggio, con 34 risposte, il valore critico è circa 2,03 e l’intervallo al 95% è circa $[0{,}61;\;0{,}92]$.
 
+Per le statistiche senza formula comoda c’è il **bootstrap** di Efron (1979): si sostituisce la popolazione con la **distribuzione empirica** del campione, si estraggono molti **campioni bootstrap** di dimensione $n$ con reinserimento, si calcola la statistica su ciascuno e si guarda la distribuzione delle **repliche**. La loro deviazione standard è l’errore standard bootstrap; i loro percentili 2,5% e 97,5% sono gli estremi dell’**intervallo di confidenza al 95% con il metodo dei percentili**. Il bootstrap **parametrico** simula invece da un modello con i parametri stimati; per dati fatti di zeri e di uni i due coincidono. Con il bootstrap la varianza del sondaggio è $0{,}185\pm0{,}04$ e la latenza media di dodici richieste ha un intervallo asimmetrico.
+
+Nella lettura **frequentista** il parametro è fisso e il 95% riguarda la procedura: ripetendola, il 95% degli intervalli contiene il valore vero. Nella lettura **bayesiana** il parametro ha una distribuzione a posteriori, e l’**intervallo di credibilità** al 95% lo contiene con probabilità 0,95, dati i dati. Il bootstrap e l’errore standard **garantiscono** una misura dell’incertezza dovuta al campionamento per campioni i.i.d. abbastanza grandi e statistiche non estreme; **non garantiscono** nulla per dati dipendenti, per campioni troppo piccoli, per il massimo, e non sanno distinguere dati veri da dati falsi.
+
 !!! tip "Prova a raccontarlo senza il formulario"
-    Spiega a un compagno, con la figura delle case di Pellegrini, perché il 2006 sembra fuori dalla storia e quali due ipotesi servono per dirlo. Mostragli con la moneta lanciata due volte perché la varianza di un campione si divide per $n-1$. Calcola con lui l’errore standard del sondaggio dei 34 studenti e l’intervallo al 95%, e spiegagli perché, con $s$ al posto di $\sigma$, il valore critico non è più 1,96 ma viene dalla distribuzione $t$ di Student. Se sai anche dire perché l’errore standard delle case è troppo ottimista, la prima parte della settimana è tua.
+    Spiega a un compagno, con la figura delle case di Pellegrini, perché il 2006 sembra fuori dalla storia e quali due ipotesi servono per dirlo. Mostragli con la moneta lanciata due volte perché la varianza di un campione si divide per $n-1$. Calcola con lui l’errore standard del sondaggio dei 34 studenti e l’intervallo al 95%, e spiegagli perché, con $s$ al posto di $\sigma$, il valore critico non è più 1,96 ma viene dalla distribuzione $t$ di Student. Poi descrivigli, a passi, il bootstrap delle dodici latenze, e spiegagli perché per la correlazione tra padri e figli si ricampionano le coppie e non le due liste. Infine rispondi alla domanda d’esame: che cosa vuol dire «intervallo di confidenza al 95%», e in che cosa è diverso da un intervallo di credibilità? Se sai anche dire perché l’errore standard delle case è troppo ottimista, la settimana è tua.
 
 ## Riferimenti e letture {: #riferimenti }
 
@@ -705,8 +1471,7 @@ La dispensa adatta alcuni testi presenti nella bibliografia. Le citazioni storic
 - **Karl Pearson e Alice Lee**, «On the laws of inheritance in man. I. Inheritance of physical characters», *Biometrika* 2 (1903), pp. 357–462: le 1078 coppie di padri e figli. [DOI](https://doi.org/10.1093/biomet/2.4.357). I dati sono distribuiti come tabella di frequenze nel pacchetto R *HistData* (`PearsonLee`).
 - **Kristopher Gerardi, Christopher Foote e Paul Willen**, «Reasonable people did disagree: optimism and pessimism about the U.S. housing market before the crash», Federal Reserve Bank of Boston, *Public Policy Discussion Paper* 10-5, 2010, p. 2, che cita G. Zuckerman, *The Greatest Trade Ever*, Broadway Books, 2009, pp. 107–108. [Testo](https://www.bostonfed.org/economic/ppdp/2010/ppdp1005.pdf).
 - **Robert J. Shiller**, dati sui prezzi reali delle case negli Stati Uniti dal 1890, aggiornati dall’autore: [pagina dei dati](http://www.econ.yale.edu/~shiller/data.htm).
+- **Leo Breiman**, «Bagging predictors», *Machine Learning* 24 (1996), pp. 123–140: il bootstrap nell’apprendimento automatico. [DOI](https://doi.org/10.1007/BF00058655).
 - **Carole Bernard e Phelim Boyle**, «Mr. Madoff’s amazing returns: an analysis of the split-strike conversion strategy», *The Journal of Derivatives* 17 (2009), n. 1, pp. 62–76: i 215 rendimenti mensili di Fairfield Sentry, la volatilità simulata della strategia (10,7% all’anno) e la correlazione minima con l’indice (0,73). [Testo](https://sfu.ca/~poitras/JD_Madoff_09.pdf).
 - **Harry Markopolos**, *No One Would Listen*, Wiley, 2010: il racconto delle segnalazioni all’autorità di vigilanza.
-- **Leo Breiman**, «Bagging predictors», *Machine Learning* 24 (1996), pp. 123–140: il bootstrap nell’apprendimento automatico. [DOI](https://doi.org/10.1007/BF00058655).
-- **Ronald A. Fisher**, *The Design of Experiments*, Oliver and Boyd, 1935, cap. III: il confronto con tutti i rimescolamenti possibili.
 - Dati di borsa (indici S&P 500 e S&P 100) da Yahoo Finance; notti trascorse nelle strutture turistiche italiane da Eurostat (`tour_occ_nim`). I dati dei televisori Sony sono ricostruiti in modo da riprodurre la forma delle due distribuzioni descritta da M. S. Phadke, *Quality Engineering Using Robust Design*, Prentice Hall, 1989, cap. 2; le dodici latenze dell’Atto V sono inventate per l’esempio.

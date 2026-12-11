@@ -757,14 +757,14 @@
         </div>
         <div class="by-card cred fragment">
           <p class="by-h">intervallo di credibilità</p>
-          <p class="by-i">[0,60; 0,87]</p>
+          <p class="by-i">[0,60; 0,88]</p>
           <p>$p$ è <b>incerto per noi</b>: dalla distribuzione a priori a quella a posteriori</p>
           <p class="by-k">il 95% è di <b>$p$</b>, dati i dati</p>
           <p class="by-s">lettura bayesiana · Settimana 2</p>
         </div>
       </div>
       <p class="by-end fragment">La frase «$p$ sta qui con probabilità 0,95» è giusta solo a <b>destra</b>, e il prezzo è scegliere una distribuzione a priori</p>
-      <aside class="notes">Click 1: la lettura di oggi. Se tutti gli statistici usano questa procedura, circa il 95% dei loro intervalli contiene il valore vero, e non sanno quali. Click 2: si cambia il modo di intendere la probabilità, come misura della nostra incertezza (Settimana 1), e si aggiorna con il teorema di Bayes (Settimana 2). Se prima dei dati tutti i valori di p tra 0 e 1 sono ugualmente plausibili, dopo 26 sì e 8 no l'intervallo di credibilità è [0,60; 0,87]: il calcolo è soltanto mostrato e non è richiesto. Click 3: la frase di prima. A voce, se c'è tempo: nel 1908 Gosset scriveva che «le probabilità sono circa 666 contro uno che il 2 sia il sonnifero migliore», una frase che oggi chiameremmo bayesiana.</aside>
+      <aside class="notes">Click 1: la lettura di oggi. Se tutti gli statistici usano questa procedura, circa il 95% dei loro intervalli contiene il valore vero, e non sanno quali. Click 2: si cambia il modo di intendere la probabilità, come misura della nostra incertezza (Settimana 1), e si aggiorna con il teorema di Bayes (Settimana 2). Se prima dei dati tutti i valori di p tra 0 e 1 sono ugualmente plausibili, dopo 26 sì e 8 no l'intervallo di credibilità è [0,60; 0,88]: il calcolo è soltanto mostrato e non è richiesto. Click 3: la frase di prima. A voce, se c'è tempo: nel 1908 Gosset scriveva che «le probabilità sono circa 666 contro uno che il 2 sia il sonnifero migliore», una frase che oggi chiameremmo bayesiana.</aside>
     </section>
 
     <!-- L2-17 · sondaggio s10-4 -->
@@ -799,36 +799,13 @@
       <aside class="notes">(S) Se salti: leggi solo l'ultima frase e assegna la sezione della dispensa. Click 1: le case di Pellegrini: un anno di crescita forte è quasi sempre seguito da un altro, quindi 25 anni valgono come molti meno anni indipendenti; rimescolando gli anni uno per uno si distrugge la memoria della serie. Click 2: il bootstrap può solo riusare i valori che ha. Click 3: il massimo del campione bootstrap coincide con 139 con probabilità 1 − 0,35 = 0,65 e non lo supera mai. Click 4: se i dati sono inventati, il bootstrap descrive con precisione dati inventati; la Lettura B, facoltativa, racconta il caso del fondo di Madoff. Click 5: la frase da ricordare.</aside>
     </section>
 
-    <!-- L2-19 (S) · Esercizio F -->
-    <section id="es-coppie">
-      <p class="badge">Esercizio · a gruppi di tre</p>
-      <div class="e4-wrap">
-        <div class="dv-ex ei-ex">
-          <p>Pearson e Lee: <b>1078 coppie</b> (padre, figlio), $r=0{,}51$. Ricampionando le coppie: SE 0,021, intervallo al 95% [0,47; 0,55].</p>
-          <p>Un collega ricampiona <b>separatamente</b> le 1078 altezze dei padri e le 1078 dei figli.</p>
-          <ol class="dv-steps">
-            <li>Che cosa ottiene, in media, come correlazione delle repliche?</li>
-            <li>Per quale domanda, diversa dalla nostra, il suo procedimento sarebbe sensato?</li>
-          </ol>
-          <p class="fragment" data-fragment-index="2">1. Circa <b>0</b>: ogni padre riceve un figlio a caso, e il legame sparisce</p>
-          <p class="fragment" data-fragment-index="3">2. «C'è davvero un legame?» Senza legame le repliche ballano attorno a 0 di circa $1/\sqrt{1078}\approx0{,}03$: 0,51 è a 17 deviazioni standard</p>
-        </div>
-        <div class="ex-side">
-          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
-          <div class="ex-timer" data-min="6" title="clic: avvia/pausa · doppio clic: azzera"></div>
-        </div>
-      </div>
-      <span class="fragment ex-go" data-fragment-index="1" aria-hidden="true"></span>
-      <aside class="notes">(S) Se lo salti, a casa: è l'esercizio 9 della dispensa. Click 1: timer di 6′. Click 2–3: la soluzione, 4 minuti di correzione. La regola: quando i dati sono coppie, si ricampionano le coppie. Punto 2: rimescolare gli abbinamenti mostra quali correlazioni si ottengono per caso, se il legame non c'è; 0,51 è lontanissimo, quindi il caso non basta a spiegarlo. Errore atteso: «viene lo stesso risultato, solo con più variabilità».</aside>
-    </section>
-
-    <!-- L2-20 · uscita -->
+    <!-- L2-19 · uscita -->
     <section id="uscita-2">
       <p class="badge">Domanda d'uscita</p>
       <p class="ux-q ux-big">In una frase: che cosa misura il bootstrap,<br>e che cosa non può misurare?</p>
       <p class="ux-a fragment">Misura l'incertezza dovuta al caso del campionamento, se il campione è i.i.d. e abbastanza grande.</p>
       <p class="ux-b fragment">Non vede la dipendenza tra i dati, le code che il campione non mostra, né se i dati sono veri.</p>
-      <p class="ux-home">A casa: dispensa, Atti IV–VI · esercizi 6–10 · laboratorio del bootstrap<br>Facoltative: Lettura A (Gosset) e Lettura B (il fondo di Madoff)</p>
+      <p class="ux-home">A casa: dispensa, Atti IV–VI · esercizi 6–9 · laboratorio del bootstrap<br>Facoltative: Lettura A (Gosset) e Lettura B (il fondo di Madoff)</p>
       <aside class="notes">Due risposte a voce, poi click 1 e 2. Anche se sei in ritardo, fai la domanda in un minuto. Chiudi entro le 12:45.</aside>
     </section>
 

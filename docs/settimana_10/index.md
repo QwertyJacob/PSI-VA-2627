@@ -843,7 +843,7 @@ Per la mediana, che sul campione vero è 50,5 ms, siamo invece nel caso in cui i
 
 A che serve l’errore standard bootstrap, se poi l’intervallo si legge dai percentili? Per l’intervallo con i percentili, in effetti, non serve: sono due riassunti diversi delle stesse repliche, e calcolarli entrambi non costa nulla in più. L’errore standard serve ad altre due cose. La prima è riportare la stima con un numero solo che ne dica l’incertezza, quello che si scrive dopo il segno $\pm$: la varianza del sondaggio, per esempio, è $0{,}185\pm0{,}04$. La seconda è confrontare due stimatori: sulle latenze la mediana, con un errore standard di 4,5 ms, balla meno della media, che ne ha uno di 7,5 ms.
 
-Dall’errore standard bootstrap si può ricavare anche un intervallo al 95%, la stima $\pm\,1{,}96\cdot\operatorname{SE}$. Va bene se l’istogramma delle repliche è quasi una campana; se è asimmetrico, come per la media delle latenze, si usano i percentili.
+Dall’errore standard bootstrap si può ricavare anche un intervallo al 95%, la stima $\pm\,1{,}96\cdot\operatorname{SE}$, che va bene se l’istogramma delle repliche è quasi una campana. Quale intervallo conviene, allora? Per la media, con pochi dati, conviene la formula con il valore critico della [distribuzione $t$](#t-student), perché l’intervallo con i percentili tende a essere troppo stretto. Per la mediana, la varianza e le altre statistiche senza una formula semplice si usano i percentili.
 
 Resta la correlazione di Pearson e Lee, che avevamo lasciato in sospeso nell’[Atto III](#fiducia). Qui il campione è fatto di 1078 coppie (padre, figlio), e c’è un dettaglio importante: dobbiamo ricampionare le **coppie**, così che ogni campione bootstrap conservi il legame tra padre e figlio. Se ricampionassimo separatamente la lista dei padri e quella dei figli, distruggeremmo proprio la correlazione che vogliamo misurare. Il bootstrap dà per $r=0{,}51$ un errore standard di circa 0,021 e un intervallo al 95% da 0,47 a 0,55.
 
@@ -1003,7 +1003,7 @@ Eppure la frase sbagliata è quella che vorremmo dire: vorremmo un intervallo ch
 
 <!-- Anche «bayesiano» ed «epistemico» vanno spesso insieme, ma rispondono a due domande diverse. La prima è che cosa sia la probabilità: una proprietà del mondo o una misura della nostra informazione. La seconda è come si passa dai dati al parametro: valutando una procedura o aggiornando una distribuzione. Se una macchina estrae a caso una moneta da un’urna di cui conosciamo la composizione, e noi la lanciamo per capire quale moneta sia uscita, la distribuzione a priori è fatta di frequenze reali: il ragionamento è bayesiano, e le sue probabilità si possono leggere in senso ontico. -->
 
-Non studiamo il meccanismo che produce la distribuzione a posteriori: ci limitiamo a mostrarne il risultato. Se prima del sondaggio consideriamo tutti i valori di $p$ tra 0 e 1 ugualmente plausibili, dopo 26 sì e 8 no la distribuzione a posteriori di $p$ è una distribuzione detta Beta, che ha media $27/36=0{,}75$, e l’intervallo che lascia fuori il 2,5% della probabilità da ciascuna parte è $[0{,}60;\;0{,}87]$. I numeri sono vicini a quelli dell’intervallo di confidenza, $[0{,}62;\;0{,}91]$, e con campioni grandi lo diventano sempre di più. Il significato è diverso. L’intervallo di confidenza è il risultato di una procedura che, ripetuta, ha successo il 95% delle volte; l’intervallo di credibilità è una affermazione sul parametro, che richiede di aver dichiarato una distribuzione a priori.
+Non studiamo il meccanismo che produce la distribuzione a posteriori: ci limitiamo a mostrarne il risultato. Se prima del sondaggio consideriamo tutti i valori di $p$ tra 0 e 1 ugualmente plausibili, dopo 26 sì e 8 no la distribuzione a posteriori di $p$ è una distribuzione detta Beta, che ha media $27/36=0{,}75$, e l’intervallo che lascia fuori il 2,5% della probabilità da ciascuna parte è $[0{,}60;\;0{,}88]$. I numeri sono vicini a quelli dell’intervallo di confidenza, $[0{,}62;\;0{,}91]$, e con campioni grandi lo diventano sempre di più. Il significato è diverso. L’intervallo di confidenza è il risultato di una procedura che, ripetuta, ha successo il 95% delle volte; l’intervallo di credibilità è una affermazione sul parametro, che richiede di aver dichiarato una distribuzione a priori.
 
 Curiosamente, Gosset ragionava già così. Nell’articolo del 1908 confronta due sonniferi su dieci pazienti e conclude che «le probabilità sono circa 666 contro uno che il 2 sia il sonnifero migliore»: una frase sulla probabilità di un’affermazione sul parametro, cioè una frase che oggi chiameremmo bayesiana. Fu proprio per separare le due letture che, trent’anni dopo, Neyman costruì la teoria degli intervalli di confidenza. Nella pratica conviene ricordare la regola più semplice: quando qualcuno scrive «intervallo di confidenza al 95%», il 95% riguarda la procedura; quando scrive «intervallo di credibilità al 95%», riguarda il parametro.
 
@@ -1372,7 +1372,7 @@ L’ultima riga ricorda i valori della strategia dichiarata, che stanno fuori da
 
 ## Esercizi: prima prova, poi apri la soluzione {: #esercizi }
 
-Gli esercizi 1–5 riguardano la prima lezione, gli esercizi 6–10 la seconda. Per i conti con la normale usa la tabella di $\Phi$ della Settimana 6; per quelli con il bootstrap, se vuoi controllare i numeri, modifica lo script del [laboratorio](#lab-bootstrap).
+Gli esercizi 1–5 riguardano la prima lezione, gli esercizi 6–9 la seconda. Per i conti con la normale usa la tabella di $\Phi$ della Settimana 6; per quelli con il bootstrap, se vuoi controllare i numeri, modifica lo script del [laboratorio](#lab-bootstrap).
 
 ### Esercizio 1 — Quanti studenti? {: #esercizio-1 }
 Nel sondaggio sullo spostamento della lezione, supponiamo di sapere che la vera deviazione standard di una risposta è $\sigma=0{,}4$. (a) Quanti studenti avremmo dovuto interpellare perché la frazione di sì cadesse entro 0,05 dal valore vero con probabilità del 95%? (b) E entro 0,025? (c) Che cosa dice il risultato sulla «tassa della radice»?
@@ -1422,13 +1422,7 @@ Un articolo riporta: «la latenza mediana del servizio è 51 ms, con intervallo 
 ??? esempio-svolto "Soluzione ragionata"
     (a) Sbagliata: l’intervallo riguarda la mediana, non le singole richieste, che sono molto più disperse. (b) Corretta: è la lettura frequentista. (c) Sbagliata nella lettura frequentista, perché la mediana vera è un numero fisso; diventerebbe corretta per un intervallo di credibilità, calcolato da una distribuzione a posteriori. (d) Corretta, in modo approssimato: l’incertezza di una mediana, come quella di una media, scende circa come $1/\sqrt n$, e $\sqrt4=2$.
 
-### Esercizio 9 — Ricampionare le coppie, non le liste {: #esercizio-9 }
-Nel bootstrap della correlazione di Pearson e Lee abbiamo ricampionato le coppie (padre, figlio). Un collega propone di ricampionare in modo indipendente le 1078 altezze dei padri e le 1078 altezze dei figli. (a) Che cosa otterrebbe come correlazione media delle repliche? (b) Per quale domanda, diversa dalla nostra, il suo procedimento sarebbe invece sensato?
-
-??? esempio-svolto "Soluzione ragionata"
-    (a) Ricampionando le due liste separatamente, ogni padre verrebbe abbinato a un figlio a caso: le coppie non avrebbero più alcun legame, e le repliche della correlazione si distribuirebbero attorno a 0, con deviazione standard circa $1/\sqrt{1078}\approx0{,}03$. Avrebbe distrutto proprio la correlazione che voleva misurare. (b) Per chiedersi se un legame c’è davvero: se l’ipotesi fosse che le altezze dei padri e dei figli non hanno alcun legame, rimescolare gli abbinamenti mostrerebbe quali correlazioni si ottengono per caso. Il valore osservato, 0,51, sta a circa diciassette deviazioni standard da 0: il caso non basta a spiegarlo.
-
-### Esercizio 10 — Il bootstrap del massimo {: #esercizio-10 }
+### Esercizio 9 — Il bootstrap del massimo {: #esercizio-9 }
 Un campione ha $n$ valori tutti diversi. (a) Qual è la probabilità che un campione bootstrap non contenga il valore più grande del campione? Calcolala per $n=12$ e per $n$ molto grande. (b) Che cosa vuol dire per la distribuzione bootstrap del massimo? (c) Perché lo stesso problema non si presenta per la media?
 
 ??? esempio-svolto "Soluzione ragionata"

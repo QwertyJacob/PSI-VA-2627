@@ -12,7 +12,7 @@ Il materiale contiene adattamenti di testi classici e di testi contemporanei, in
 
 ## Come usare questo sito
 
-- **Naviga** i capitoli dal menu in alto: il percorso è articolato in 4 moduli tematici distribuiti su **12 settimane** (24 lezioni d'aula complessive).
+- **Naviga** i capitoli dal menu in alto: il percorso è articolato in 3 moduli tematici distribuiti su **10 settimane**.
 - **Approfondimenti** (contrassegnati come tali) espandono un argomento con dettagli facoltativi; **esempi svolti** applicano la teoria a problemi concreti.
 - **Widget interattivi**: dove vedi dei cursori sotto un grafico, trascinali per vedere come cambia la curva — è lo stesso identico grafico del testo, ma con i parametri nelle tue mani.
 - **Codice eseguibile**: i blocchi di codice con il pulsante "▶ Esegui" girano Python nel tuo browser (nessuna installazione richiesta). Puoi modificare il codice prima di eseguirlo.
@@ -33,7 +33,7 @@ La sezione [Domande d'esame](domande-esame/index.md) raccoglie tutte le domande 
 
 ## Il percorso in breve
 
-Il percorso è articolato in 4 moduli tematici distribuiti su **12 settimane**, con lezioni dedicate ai fondamenti teorici, all'interazione con i widget e al laboratorio computazionale.
+Il percorso è articolato in 3 moduli tematici distribuiti su **10 settimane**, con lezioni dedicate ai fondamenti teorici, all'interazione con i widget e al laboratorio computazionale.
 
 ### Modulo I — Fondamenti e probabilità discreta (Settimane 1–3)
 
@@ -59,13 +59,6 @@ Il percorso è articolato in 4 moduli tematici distribuiti su **12 settimane**, 
 | **[8. La scuola di San Pietroburgo](settimana_08/index.md)** *(bozza completa)* | **Disuguaglianze e legge dei grandi numeri:** disuguaglianze di Markov e di Čebyšëv come garanzie valide per ogni distribuzione; varianza della somma di variabili indipendenti, media campionaria e legge della radice quadrata; convergenza in probabilità e legge (debole) dei grandi numeri, frequenze e teorema di Bernoulli; garanzie nei sistemi informatici e metodo Monte Carlo. |
 | **[9. De Moivre, Laplace e la campana delle somme](settimana_09/index.md)** *(bozza completa)* | **Il teorema del limite centrale:** forma della somma e della media campionaria di variabili i.i.d., somma standardizzata e convergenza in distribuzione; calcolo approssimato di probabilità con la tabella di Φ, approssimazione normale della distribuzione binomiale, numero di osservazioni necessario; che cosa il teorema garantisce e che cosa no (indipendenza, varianza finita e distribuzione di Cauchy, code pesanti, somme e non singoli dati). |
 | **[10. Dalla birreria Guinness a Stanford](settimana_10/index.md)** *(bozza completa)* | **Campioni, stime e bootstrap:** popolazione, campione i.i.d., parametro, stimatore e stima, distribuzione campionaria; stimatori corretti e varianza campionaria con n − 1; intervallo di confidenza con σ nota ed errore standard; bootstrap parametrico e di Efron, intervallo con i percentili; lettura frequentista e bayesiana del 95%; quando l'errore standard e il bootstrap non bastano (dati dipendenti, campioni piccoli, massimo). |
-
-### Modulo IV — Inferenza e Machine Learning (Settimane 11–12)
-
-| Settimana | Argomenti |
-|---|---|
-| **Settimana 11** *(in arrivo)* | **Massima Verosimiglianza (MLE):** funzione di verosimiglianza e log-verosimiglianza, stima di massima verosimiglianza; legame con le funzioni di perdita nel Machine Learning. Ripasso generale. |
-| **Settimana 12** *(in arrivo)* | **Inferenza bayesiana e Machine Learning:** il classificatore Naive Bayes con Laplace smoothing, cenni all'inferenza variazionale e sintesi finale del corso. |
 
 ### Approfondimento facoltativo
 

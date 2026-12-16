@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>PSI 26/27 — Esercitazione: cinque domande del secondo round</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../../assets/slides/deck.js"></script>
+  <link rel="stylesheet" href="css/esercitazione.css">
+</head>
+<body>
+  <div class="reveal"><div class="slides">
+
+    <!-- Solo gli enunciati. Soluzioni guidate, altre strade e risposte attese
+         stanno nella pagina ../index.md; le note del relatore (tasto S) danno
+         il risultato e gli errori attesi. -->
+
+    <!-- 00 · copertina -->
+    <section id="copertina">
+      <p class="cover-week">Esercitazione</p>
+      <h2 class="cover-title">Cinque domande<br>del secondo round</h2>
+      <p class="cover-sub">Modello e procedimento, con gli strumenti delle Settimane 1–9</p>
+      <div class="cover-acts"><span>5 domande e 5 bonus</span><span>mercoledì 16 dicembre</span></div>
+      <aside class="notes">Come all'esame, ogni risposta ha due parti: il modello (che cosa è aleatorio, quale distribuzione, quali ipotesi e se sono credibili) e il procedimento (il conto e che cosa significa per la decisione). Per ogni domanda: click 1 avvia il timer di 4′ (all'esame la preparazione dura 2′; clic sul timer lo ferma, doppio clic lo azzera); poi uno studente risponde a voce e gli altri completano. Il bonus è nella slide successiva. Le soluzioni guidate sono nella pagina Esercitazione del sito, con il QR nell'ultima slide.</aside>
+    </section>
+
+    <!-- 01 · il test che passa tre volte -->
+    <section id="d1">
+      <p class="badge">Domanda 1 <span class="es-of">di 5</span></p>
+      <h2 class="scene-title">Il test che passa tre volte</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p>Un test automatico instabile fallisce in <b>metà</b> delle esecuzioni, indipendentemente dalle altre.</p>
+          <p>Dopo una modifica al codice il test passa <b>3 volte di fila</b>, e un collega conclude che la modifica lo ha <b>sicuramente</b> sistemato.</p>
+          <p class="es-ask">Se il test non fosse stato sistemato, con quale probabilità passerebbe 3 volte di fila? Il collega ha ragione?</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: se il test non è sistemato, ogni esecuzione passa con probabilità 1/2, indipendentemente dalle altre; per la regola del prodotto (1/2)³ = 1/8 (con la distribuzione geometrica: primo fallimento dopo la terza esecuzione, P(X &gt; 3) = (1 − p)³). Il collega sbaglia: un test non sistemato passa 3 volte di fila una volta su otto. Ai bloccati: «se il test non è stato toccato, con quale probabilità passa una volta? E tre di fila?». Errori attesi: 3/8 o 3 · 1/2; dire «7/8 che sia sistemato», cioè confondere P(3 passaggi | non sistemato) con P(non sistemato | 3 passaggi): è proprio il bonus.</aside>
+    </section>
+
+    <!-- 01b · bonus -->
+    <section id="d1-bonus">
+      <p class="badge bonus">Domanda 1 · bonus</p>
+      <h2 class="scene-title">Il test che passa tre volte</h2>
+      <div class="es-testo es-solo">
+        <p>Prima delle esecuzioni il team pensava che la modifica avesse sistemato il test con probabilità <b>1/2</b>, e un test sistemato <b>non fallisce mai</b>.</p>
+        <p class="es-ask">Dopo le 3 esecuzioni, con quale probabilità il test è sistemato?</p>
+      </div>
+      <aside class="notes">Albero con le frequenze: 16 modifiche, 8 sistemano il test e passano tutte; delle altre 8, una passa 3 volte di fila. Per il teorema di Bayes 8/9 ≈ 0,89: la probabilità sale da 1/2 a 8/9, ma non è una certezza. Con le formule: P(E) = 1 · 1/2 + 1/8 · 1/2 = 9/16, P(S | E) = (1/2)/(9/16) = 8/9.</aside>
+    </section>
+
+    <!-- 02 · tre richieste, tre server -->
+    <section id="d2">
+      <p class="badge">Domanda 2 <span class="es-of">di 5</span></p>
+      <h2 class="scene-title">Tre richieste, tre server</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p>Un load balancer manda <b>3 richieste</b> a <b>3 server</b>, scegliendo ogni volta il server a caso, in modo uniforme e indipendente.</p>
+          <p>Il team pensa che sia <b>raro</b> che due richieste finiscano sullo stesso server, perché i server sono tanti quante le richieste.</p>
+          <p class="es-ask">Con quale probabilità le tre richieste vanno a tre server diversi? Il team ha ragione?</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: assegnazioni equiprobabili, come nei compleanni; una richiesta alla volta 1 · 2/3 · 1/3 = 2/9 ≈ 0,22 (oppure 6 casi favorevoli su 27); con il complementare, almeno due sullo stesso server 7/9 ≈ 0,78. Il team sbaglia: le coincidenze nascono dalle 3 coppie di richieste. Ai bloccati: «manda le richieste una alla volta: con quale probabilità la seconda evita il server della prima?». Errori attesi: 1/27 o 1/9 per «tutti diversi»; confondere «almeno due» con «esattamente due» (2/3).</aside>
+    </section>
+
+    <!-- 02b · bonus -->
+    <section id="d2-bonus">
+      <p class="badge bonus">Domanda 2 · bonus</p>
+      <h2 class="scene-title">Tre richieste, tre server</h2>
+      <div class="es-testo es-solo">
+        <p class="es-ask">Qual è il numero medio di coppie di richieste che finiscono sullo stesso server?</p>
+      </div>
+      <aside class="notes">Un'indicatrice per coppia: K = I₁₂ + I₁₃ + I₂₃, ciascuna con media 1/3, quindi E[K] = 1 per la linearità, che non richiede indipendenza (e qui le indicatrici sono dipendenti). Strada lunga: K vale 0, 1 o 3 (mai 2) con probabilità 2/9, 2/3, 1/9, e la media è 2/3 + 3/9 = 1.</aside>
+    </section>
+
+    <!-- 03 · due repliche, gli stessi giorni -->
+    <section id="d3">
+      <p class="badge">Domanda 3 <span class="es-of">di 5</span></p>
+      <h2 class="scene-title">Due repliche, gli stessi giorni</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p>Un database ha due repliche e risponde finché <b>almeno una</b> delle due è attiva.</p>
+          <p>Dai log, ciascuna replica è stata giù nel <b>10%</b> dei giorni, e tutte e due insieme nel <b>5%</b>.</p>
+          <p>Il team ha stimato che il database sia giù <b>un giorno su cento</b>: <span class="es-ask">secondo i log ha ragione?</span></p>
+          <p class="es-ask">Quanto vale la covarianza tra le indicatrici dei guasti delle due repliche?</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: in parallelo il database è giù solo se lo sono entrambe, cioè il 5% dei giorni, cinque volte la stima del team; 0,1 · 0,1 = 0,01 suppone guasti indipendenti, e i log dicono che non lo sono. Con le indicatrici X e Y: E[XY] = 0,05, Cov = 0,05 − 0,1 · 0,1 = 0,04 &gt; 0. Strada lunga (da mostrare dopo): ricostruire la tabella congiunta 0,05 / 0,05 / 0,05 / 0,85 e usare la definizione, quattro termini. Ai bloccati: «quando è giù il database? Quanto vale la media del prodotto delle due indicatrici?». Errori attesi: 15% (confondere parallelo e serie, cioè «tutte e due giù» con «almeno una giù»); Cov = 0,05 dimenticando di sottrarre il prodotto delle medie.</aside>
+    </section>
+
+    <!-- 03b · bonus -->
+    <section id="d3-bonus">
+      <p class="badge bonus">Domanda 3 · bonus</p>
+      <h2 class="scene-title">Due repliche, gli stessi giorni</h2>
+      <div class="es-testo es-solo">
+        <p>Il responsabile conclude che il guasto di una replica <b>provoca</b> il guasto dell'altra.</p>
+        <p class="es-ask">I log lo dimostrano?</p>
+      </div>
+      <aside class="notes">No: la covarianza dice che le repliche sono giù negli stessi giorni, non perché. Causa comune (alimentazione, rete, rack condivisi) oppure effetto diretto (la replica rimasta sola cade per il sovraccarico): gli stessi log vanno d'accordo con tutte e due. Se c'è tempo: Var(X) = 0,1 − 0,01 = 0,09, ρ = 0,04/0,09 ≈ 0,44.</aside>
+    </section>
+
+    <!-- 04 · le sessioni oltre la mezz'ora -->
+    <section id="d4">
+      <p class="badge">Domanda 4 <span class="es-of">di 5</span></p>
+      <h2 class="scene-title">Le sessioni oltre la mezz'ora</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p>Il cruscotto di un servizio mostra che la durata delle sessioni ha <b>media 10 minuti</b> e <b>deviazione standard 10 minuti</b>, ma non dice quale forma abbia la distribuzione.</p>
+          <p class="es-ask">Con la disuguaglianza di Čebyšëv, che cosa puoi garantire sulla probabilità che una sessione superi i 30 minuti?</p>
+          <p>Il team ne conclude che <b>una sessione su quattro</b> supera i 30 minuti: <span class="es-ask">ha ragione?</span></p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: 30 minuti sono 2 deviazioni standard sopra la media; T ≥ 30 è contenuto in |T − 10| ≥ 20, quindi P(T ≥ 30) ≤ 1/4. Il team sbaglia: 1/4 è un tetto valido per ogni distribuzione con questa media e questa deviazione standard, non una stima. Non si divide per due: la forma non è nota (e la coda sinistra è vuota, le durate non sono negative). Strada più debole: Markov, 10/30 = 1/3. Ai bloccati: «a quante deviazioni standard sopra la media stanno i 30 minuti?». Errori attesi: 1/8 dividendo per due; 2,5% con la regola 68–95–99,7, che vale solo per la distribuzione normale; leggere 1/4 come la probabilità.</aside>
+    </section>
+
+    <!-- 04b · bonus -->
+    <section id="d4-bonus">
+      <p class="badge bonus">Domanda 4 · bonus</p>
+      <h2 class="scene-title">Le sessioni oltre la mezz'ora</h2>
+      <div class="es-testo es-solo">
+        <p class="es-ask">Se la durata avesse distribuzione esponenziale con media 10 minuti, quanto varrebbe la probabilità di superare i 30 minuti?</p>
+      </div>
+      <aside class="notes">λ = 1/10 al minuto; P(T &gt; 30) = e^(−3) ≈ 0,05: una sessione su venti, cinque volte meno del tetto. L'esponenziale con media 10 ha anche deviazione standard 10: è compatibile con il cruscotto, e Čebyšëv vale anche per lei, ma il tetto è lontano dal valore vero.</aside>
+    </section>
+
+    <!-- 05 · la quota oraria -->
+    <section id="d5">
+      <p class="badge">Domanda 5 <span class="es-of">di 5</span></p>
+      <h2 class="scene-title">La quota oraria</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p>Un client chiama un'API esterna secondo il modello di Poisson, in media <b>una volta al secondo</b>: in un'ora le chiamate sono in media <b>3600</b>, con deviazione standard <b>60</b>.</p>
+          <p>Il fornitore accetta al massimo <b>3720</b> chiamate all'ora.</p>
+          <p class="es-ask">Con quale probabilità, in un'ora, il client supera la quota? Perché qui si può usare la distribuzione normale?</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: N è la somma delle chiamate dei 3600 secondi, indipendenti, con la stessa distribuzione e varianza finita: per il teorema del limite centrale è circa normale con media 3600 e deviazione standard 60. z = (3720 − 3600)/60 = 2, P ≈ 1 − Φ(2) ≈ 0,023, circa 2 ore su 100. La normale descrive il totale dell'ora, non il singolo secondo. Il valore esatto della distribuzione di Poisson è 0,02275. Ai bloccati: «a quante deviazioni standard sopra la media sta 3720? Il numero di chiamate in un'ora è la somma di che cosa?». Errori attesi: Φ(2) = 0,977 al posto di 1 − Φ(2); «normale perché le chiamate sono di Poisson» invece che perché N è una somma; Čebyšëv (≤ 1/4), corretto ma molto più largo.</aside>
+    </section>
+
+    <!-- 05b · bonus -->
+    <section id="d5-bonus">
+      <p class="badge bonus">Domanda 5 · bonus</p>
+      <h2 class="scene-title">La quota oraria</h2>
+      <div class="es-testo es-solo">
+        <p class="es-ask">Da dove viene la deviazione standard di 60?</p>
+      </div>
+      <aside class="notes">Ogni secondo: variabile poissoniana con media 1, quindi varianza 1. Secondi indipendenti: le varianze si sommano, 3600 · 1 = 3600, deviazione standard √3600 = 60. Errore da evitare: sommare le deviazioni standard (verrebbe 3600). Più breve: il totale dell'ora è poissoniano con media 3600, quindi varianza 3600.</aside>
+    </section>
+
+    <!-- 06 · le soluzioni guidate -->
+    <section id="soluzioni">
+      <p class="badge">Le soluzioni guidate</p>
+      <h2 class="scene-title">Sul sito: Esercitazione</h2>
+      <div class="es-link">
+        <a class="es-qr" href="https://qwertyjacob.github.io/PSI-VA-2627/esercitazione/" target="_blank" rel="noopener" aria-label="Apri la pagina dell'esercitazione"></a>
+        <div>
+          <p>Per ogni domanda: la <b>soluzione guidata</b>, da scoprire un passo alla volta, le <b>altre strade</b>, il <b>bonus</b> e la <b>risposta attesa</b>.</p>
+          <p>Prima provate senza aiuti, poi aprite un passo soltanto quando vi bloccate.</p>
+          <p class="es-url">qwertyjacob.github.io/PSI-VA-2627/esercitazione/</p>
+        </div>
+      </div>
+      <aside class="notes">La pagina va pubblicata prima di mostrare il QR.</aside>
+    </section>
+
+  </div></div>
+  <script src="../../assets/slides/scene.js"></script>
+  <script src="js/esercitazione.js"></script>
+  <script>PSIDeck.start({ onReady: function (deck) { ES.timers(deck); ES.qr(); } });</script>
+</body>
+</html>

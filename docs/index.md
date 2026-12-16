@@ -31,6 +31,12 @@ Per ogni settimana, consulta le indicazioni in apertura delle dispense.
 
 La sezione [Domande d'esame](domande-esame/index.md) raccoglie tutte le domande del primo round dell'orale, settimana per settimana e ciascuna con la sua risposta attesa. Più avanti vi arriveranno anche alcune domande tipo del secondo round.
 
+## Esercitazione {: #esercitazione }
+
+[:material-pencil-box-multiple: Esercitazione](esercitazione/index.md){ .md-button .md-button--primary }
+
+Cinque domande nello stile del secondo round dell'orale, che usano gli strumenti delle Settimane 1–9. Per ogni domanda trovi una soluzione guidata da scoprire un passo alla volta, le altre strade possibili, una domanda bonus e la risposta attesa.
+
 ## Il percorso in breve
 
 Il percorso è articolato in 3 moduli tematici distribuiti su **10 settimane**, con lezioni dedicate ai fondamenti teorici, all'interazione con i widget e al laboratorio computazionale.

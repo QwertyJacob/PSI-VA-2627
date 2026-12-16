@@ -524,3 +524,64 @@
   .md-header__button.md-logo:hover .psi-pet,
   .md-header__button.md-logo:focus-visible .psi-pet { transform: none; }
 }
+
+/* -----------------------------------------------------------------
+   Soluzioni da scoprire un passo alla volta (esercitazione/index.md,
+   javascripts/passi.js). Senza JavaScript, in stampa e nei PDF i passi
+   restano tutti visibili: li nasconde solo .psi-passi-js, sullo schermo.
+   ----------------------------------------------------------------- */
+.md-typeset .psi-passi { margin: 0.8em 0 1.4em; }
+.md-typeset .psi-passo {
+  border-left: 3px solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+  border-radius: 0 6px 6px 0;
+  padding: 0.55em 1em 0.1em;
+  margin: 0 0 0.7em;
+}
+.md-typeset .psi-passo-num {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: 0.15em;
+}
+.md-typeset .psi-passo > p:first-of-type { margin-top: 0.2em; }
+.md-typeset .psi-passo .arithmatex { overflow-x: auto; }
+.md-typeset .psi-passo table:not([class]) { font-size: 0.75rem; }
+.md-typeset .psi-passi-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1em;
+}
+.md-typeset .psi-passi-bar .md-button { margin: 0; cursor: pointer; font-size: 0.72rem; }
+.md-typeset .psi-passi-fine {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .psi-passi-bar [hidden] { display: none; }
+@media screen {
+  .md-typeset .psi-passi-js > .psi-passo:not(.psi-visto) { display: none; }
+  .md-typeset .psi-passo.psi-nuovo { animation: psi-passo-in 0.45s ease-out; }
+}
+@keyframes psi-passo-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .psi-passo.psi-nuovo { animation: none; }
+}
+@media print {
+  .md-typeset .psi-passi-bar { display: none !important; }
+  .md-typeset .psi-passo {
+    background: none !important;
+    border-left: 2px solid #999 !important;
+    break-inside: avoid;
+  }
+}
+/* Enunciati dell'esercitazione: stesso corpo del testo, non quello ridotto
+   dei riquadri, perché sono la cosa da leggere per prima. */
+.md-typeset .admonition.psi-enunciato { font-size: 0.76rem; }

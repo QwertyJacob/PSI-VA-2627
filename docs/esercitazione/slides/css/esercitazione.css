@@ -1,0 +1,54 @@
+/*
+ * Esercitazione: cinque domande del secondo round.
+ * Solo gli enunciati: copertina, una slide per domanda (con il timer) e una
+ * per ogni bonus, poi il link alla pagina con le soluzioni guidate.
+ * Regole riprese dal mazzo della Settimana 10 (badge, copertina, esercizi,
+ * timer), così questo mazzo non dipende dai fogli delle settimane.
+ * Misure sul canvas 1280 × 720: base 36 px, testo didattico ≥ 28 px.
+ */
+:root {
+  --r-main-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r-heading-font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r-heading-text-transform: none;
+  --r-main-font-size: 36px;
+  --es-ok: var(--psi-sel);
+  --es-ask: var(--psi-b);
+  --es-red: #ff6b6b;
+  --es-bonus: #16a34a;
+}
+.reveal .slides section { text-align: center; }
+.reveal .badge { display: inline-block; margin: 0 0 16px; padding: 5px 18px; border-radius: 20px; font-size: .67em; font-weight: 700; letter-spacing: .5px; background: #16675f; color: #fff; }
+.reveal .badge.bonus { background: var(--es-bonus); }
+.reveal .scene-title { font-size: 1.35em; margin: 0 0 22px; }
+
+/* ── Copertina ── */
+.reveal .cover-week { font-size: .9em; color: var(--psi-muted); margin: 0; letter-spacing: 2px; text-transform: uppercase; }
+.reveal .cover-title { font-size: 2.1em; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 14px 0 22px; }
+.reveal .cover-sub { margin: 0 0 30px; font-size: .85em; color: var(--psi-muted); line-height: 1.35; }
+.reveal .cover-acts { display: flex; justify-content: center; gap: 18px; }
+.reveal .cover-acts > span { padding: 8px 22px; border-radius: 20px; font-size: .75em; border: 1px solid #ffffff30; background: #ffffff0a; color: var(--psi-muted); }
+
+/* ── Enunciati ── */
+.reveal .es-wrap { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: center; text-align: left; }
+.reveal .es-testo { font-size: .82em; line-height: 1.42; }
+.reveal .es-testo p { margin: 0 0 16px; }
+.reveal .es-testo p:last-child { margin-bottom: 0; }
+.reveal .es-testo b { color: var(--psi-text); }
+.reveal .es-testo .es-ask { color: var(--es-ask); font-weight: 700; }
+.reveal .es-solo { max-width: 1000px; margin: 0 auto; text-align: left; font-size: .9em; }
+.reveal .es-of { color: var(--psi-muted); font-weight: 400; }
+
+/* ── Timer (come nella Settimana 10: clic avvia o ferma, doppio clic azzera) ── */
+.reveal .ex-side { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.reveal .ex-cat { display: block; width: 250px; max-width: none; max-height: none; margin: 0; border-radius: 12px; box-shadow: 0 14px 40px #000b; }
+.reveal .ex-timer { font: 800 1.7em 'JetBrains Mono', 'Fira Mono', monospace; font-variant-numeric: tabular-nums; padding: 4px 26px; border-radius: 14px; border: 2px solid #ffffff30; background: #ffffff08; cursor: pointer; user-select: none; }
+.reveal .ex-timer.running { border-color: var(--es-ok); color: var(--es-ok); }
+.reveal .ex-timer.done { border-color: var(--es-red); color: var(--es-red); animation: es-blink 1s steps(2) infinite; }
+@keyframes es-blink { 50% { opacity: .35; } }
+
+/* ── Ultima slide: link alla pagina ── */
+.reveal .es-link { display: grid; grid-template-columns: auto 1fr; gap: 50px; align-items: center; max-width: 1080px; margin: 10px auto 0; text-align: left; }
+.reveal .es-qr { display: block; padding: 14px; border-radius: 14px; background: #fff; line-height: 0; }
+.reveal .es-qr canvas { display: block; width: 300px; height: 300px; }
+.reveal .es-link p { margin: 0 0 18px; font-size: .8em; line-height: 1.4; }
+.reveal .es-url { font-family: 'JetBrains Mono', 'Fira Mono', monospace; font-size: .62em !important; color: var(--es-ask); word-break: break-all; }

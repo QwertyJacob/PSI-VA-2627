@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <title>PSI 26/27 — Esercitazione: cinque domande del secondo round</title>
+  <title>PSI 26/27 — Esercitazione: otto domande del secondo round</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="../../assets/slides/deck.js"></script>
   <link rel="stylesheet" href="css/esercitazione.css">
@@ -17,15 +17,15 @@
     <!-- 00 · copertina -->
     <section id="copertina">
       <p class="cover-week">Esercitazione</p>
-      <h2 class="cover-title">Cinque domande<br>del secondo round</h2>
-      <p class="cover-sub">Modello e procedimento, con gli strumenti delle Settimane 1–9</p>
-      <div class="cover-acts"><span>5 domande e 5 bonus</span><span>mercoledì 16 dicembre</span></div>
+      <h2 class="cover-title">Otto domande<br>del secondo round</h2>
+      <p class="cover-sub">Modello e procedimento, con gli strumenti delle Settimane 1–10</p>
+      <div class="cover-acts"><span>8 domande e 8 bonus</span><span>mercoledì 16 dicembre</span></div>
       <aside class="notes">Come all'esame, ogni risposta ha due parti: il modello (che cosa è aleatorio, quale distribuzione, quali ipotesi e se sono credibili) e il procedimento (il conto e che cosa significa per la decisione). Per ogni domanda: click 1 avvia il timer di 4′ (all'esame la preparazione dura 2′; clic sul timer lo ferma, doppio clic lo azzera); poi uno studente risponde a voce e gli altri completano. Il bonus è nella slide successiva. Le soluzioni guidate sono nella pagina Esercitazione del sito, con il QR nell'ultima slide.</aside>
     </section>
 
     <!-- 01 · il test che passa tre volte -->
     <section id="d1">
-      <p class="badge">Domanda 1 <span class="es-of">di 5</span></p>
+      <p class="badge">Domanda 1 <span class="es-of">di 8</span></p>
       <h2 class="scene-title">Il test che passa tre volte</h2>
       <div class="es-wrap">
         <div class="es-testo">
@@ -55,7 +55,7 @@
 
     <!-- 02 · tre richieste, tre server -->
     <section id="d2">
-      <p class="badge">Domanda 2 <span class="es-of">di 5</span></p>
+      <p class="badge">Domanda 2 <span class="es-of">di 8</span></p>
       <h2 class="scene-title">Tre richieste, tre server</h2>
       <div class="es-wrap">
         <div class="es-testo">
@@ -84,7 +84,7 @@
 
     <!-- 03 · due repliche, gli stessi giorni -->
     <section id="d3">
-      <p class="badge">Domanda 3 <span class="es-of">di 5</span></p>
+      <p class="badge">Domanda 3 <span class="es-of">di 8</span></p>
       <h2 class="scene-title">Due repliche, gli stessi giorni</h2>
       <div class="es-wrap">
         <div class="es-testo">
@@ -115,7 +115,7 @@
 
     <!-- 04 · le sessioni oltre la mezz'ora -->
     <section id="d4">
-      <p class="badge">Domanda 4 <span class="es-of">di 5</span></p>
+      <p class="badge">Domanda 4 <span class="es-of">di 8</span></p>
       <h2 class="scene-title">Le sessioni oltre la mezz'ora</h2>
       <div class="es-wrap">
         <div class="es-testo">
@@ -144,7 +144,7 @@
 
     <!-- 05 · la quota oraria -->
     <section id="d5">
-      <p class="badge">Domanda 5 <span class="es-of">di 5</span></p>
+      <p class="badge">Domanda 5 <span class="es-of">di 8</span></p>
       <h2 class="scene-title">La quota oraria</h2>
       <div class="es-wrap">
         <div class="es-testo">
@@ -171,7 +171,96 @@
       <aside class="notes">Ogni secondo: variabile poissoniana con media 1, quindi varianza 1. Secondi indipendenti: le varianze si sommano, 3600 · 1 = 3600, deviazione standard √3600 = 60. Errore da evitare: sommare le deviazioni standard (verrebbe 3600). Più breve: il totale dell'ora è poissoniano con media 3600, quindi varianza 3600.</aside>
     </section>
 
-    <!-- 06 · le soluzioni guidate -->
+    <!-- 06 · la latenza sopra i 60 ms -->
+    <section id="d6">
+      <p class="badge">Domanda 6 <span class="es-of">di 8</span></p>
+      <h2 class="scene-title">La latenza sopra i 60 ms</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p>La latenza di un server <b>sano</b> è normale con media <b>40 ms</b>; quella di un server <b>degradato</b> è normale con media <b>60 ms</b>. In tutti e due i casi la deviazione standard è <b>10 ms</b>.</p>
+          <p>Il server è sano <b>tre volte su quattro</b>. Una richiesta impiega <b>più di 60 ms</b>, e un collega conclude che il server è <b>sicuramente</b> degradato: per un server sano una latenza così è rarissima.</p>
+          <p class="es-ask">Con quale probabilità il server è degradato? Il collega ha ragione?</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: degradato, 60 ms è la sua media, quindi P(L &gt; 60 | D) = 1/2 senza tabella; sano, 60 ms sta 2 deviazioni standard sopra la media, e per la regola 68–95–99,7 P(L &gt; 60 | sano) ≈ 2,5%. Bayes: (1/2 · 1/4)/(1/2 · 1/4 + 0,025 · 3/4) = 0,125/(0,125 + 0,019) ≈ 0,87. Con 800 richieste: 200 degradate, 100 lente; 600 sane, 15 lente; 100/115 ≈ 0,87. Con la tabella, 1 − Φ(2) ≈ 0,0228, si ottiene 0,88. Il collega ha ragione solo in parte: indizio forte, non certezza; confonde il 2,5% (latenza alta se sano) con il 13% (sano se latenza alta). Ai bloccati: «quanto vale la probabilità di superare la propria media?». Errori attesi: rispondere 97,5%; dimenticare la probabilità a priori.</aside>
+    </section>
+
+    <!-- 06b · bonus -->
+    <section id="d6-bonus">
+      <p class="badge bonus">Domanda 6 · bonus</p>
+      <h2 class="scene-title">La latenza sopra i 60 ms</h2>
+      <div class="es-testo es-solo">
+        <p class="es-ask">Se la richiesta avesse impiegato tra <b>45 e 55 ms</b>, con quale probabilità il server sarebbe degradato?</p>
+      </div>
+      <aside class="notes">L'intervallo è centrato in 50, a metà strada tra le due medie: per il server sano sta tra 0,5 e 1,5 deviazioni standard sopra la media, per quello degradato tra 0,5 e 1,5 sotto. Stessa larghezza delle campane, quindi verosimiglianze uguali (entrambe Φ(1,5) − Φ(0,5) ≈ 0,24, ma il conto non serve): si semplificano nel teorema di Bayes e resta la probabilità a priori, 1/4. La misura non distingue i due stati.</aside>
+    </section>
+
+    <!-- 07 · il silenzio della coda -->
+    <section id="d7">
+      <p class="badge">Domanda 7 <span class="es-of">di 8</span></p>
+      <h2 class="scene-title">Il silenzio della coda</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p>I job arrivano alla coda di un cluster con tempi tra un arrivo e il successivo <b>indipendenti</b>, con distribuzione <b>esponenziale</b> di media <b>5 secondi</b>.</p>
+          <p>Da <b>15 secondi</b> non arriva nessun job, e un collega dice che, dopo tanto silenzio, il prossimo arriverà <b>a momenti</b>.</p>
+          <p class="es-ask">Con quale probabilità il prossimo job arriva entro 5 secondi? Il collega ha ragione?</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: T ∼ Exp(1/5); si cerca P(T ≤ 20 | T &gt; 15). Per l'assenza di memoria P(T &gt; 20 | T &gt; 15) = P(T &gt; 5) = e^(−1), quindi la probabilità è 1 − e^(−1) ≈ 0,63: la stessa di subito dopo un arrivo. Il collega sbaglia: fallacia del giocatore in versione continua. Un silenzio di 15 s ha probabilità e^(−3) ≈ 0,05: se capita spesso, è il modello da rimettere in discussione. Strade lunghe: la definizione, (e^(−3) − e^(−4))/e^(−3); il conteggio di Poisson nei prossimi 5 s, con parametro 1, P(N ≥ 1) = 1 − e^(−1). Ai bloccati: «quale probabilità condizionata stai cercando?». Errori attesi: P(T ≤ 20) senza condizionare; e^(−1) al posto del complementare.</aside>
+    </section>
+
+    <!-- 07b · bonus -->
+    <section id="d7-bonus">
+      <p class="badge bonus">Domanda 7 · bonus</p>
+      <h2 class="scene-title">Il silenzio della coda</h2>
+      <div class="es-testo es-solo">
+        <p>Il tempo tra due job ha invece distribuzione <b>uniforme tra 0 e 20 secondi</b>.</p>
+        <p class="es-ask">Dopo 15 secondi di silenzio, con quale probabilità il prossimo job arriva entro 2 secondi?</p>
+      </div>
+      <aside class="notes">P(15 &lt; T ≤ 17)/P(T &gt; 15) = (2/20)/(5/20) = 2/5 = 0,4, contro P(T ≤ 2) = 0,1 subito dopo un arrivo: la distribuzione uniforme ha memoria, come l'autobus della Settimana 6. Dopo 15 s il job arriva di sicuro entro 5 s. Con questo modello il collega avrebbe ragione: arrivi da molti utenti indipendenti, esponenziale; processo periodico con piccolo ritardo variabile, uniforme.</aside>
+    </section>
+
+    <!-- 08 · quattro esecuzioni di un benchmark -->
+    <section id="d8">
+      <p class="badge">Domanda 8 <span class="es-of">di 8</span></p>
+      <h2 class="scene-title">Quattro esecuzioni di un benchmark</h2>
+      <div class="es-wrap">
+        <div class="es-testo">
+          <p><b>Quattro</b> esecuzioni dello stesso benchmark hanno durata media <b>20 ms</b> e deviazione standard campionaria <b>4 ms</b>.</p>
+          <p class="es-ask">Quanto vale l'errore standard della media?</p>
+          <p>Un collega scrive nel report <b>«20 ± 4 ms al 95%»</b>, usando la regola 68–95–99,7: <span class="es-ask">ha ragione?</span></p>
+          <p>Con 4 dati, il valore critico della distribuzione <i>t</i> di Student per il 95% è circa <b>3,18</b>.</p>
+        </div>
+        <div class="ex-side">
+          <img class="ex-cat" src="img/esercizi_time.jpg" alt="Esercizi time: un gatto al bilanciere in palestra">
+          <div class="ex-timer" data-min="4" title="clic: avvia/pausa · doppio clic: azzera"></div>
+        </div>
+      </div>
+      <span class="fragment ex-go" aria-hidden="true"></span>
+      <aside class="notes">Click 1: timer. Risposta: campione i.i.d., nessun effetto di riscaldamento. SE = s/√n = 4/2 = 2 ms. Il collega ha fatto 2 · SE = 4: la regola 68–95–99,7 vale per la media standardizzata con σ; qui c'è s, stimata da 4 dati, e la media standardizzata con s ha la distribuzione t, più larga. Intervallo: 20 ± 3,18 · 2 ≈ 20 ± 6,4 ms, cioè [13,6; 26,4]. Il collega sbaglia: il suo intervallo è troppo stretto e conterrebbe la media vera meno del 95% delle volte. Con 4 dati il teorema del limite centrale non basta: si suppongono durate circa normali. Ai bloccati: «s descrive le esecuzioni o la media?». Errori attesi: confondere s con SE; usare 1,96 o 2 con pochi dati.</aside>
+    </section>
+
+    <!-- 08b · bonus -->
+    <section id="d8-bonus">
+      <p class="badge bonus">Domanda 8 · bonus</p>
+      <h2 class="scene-title">Quattro esecuzioni di un benchmark</h2>
+      <div class="es-testo es-solo">
+        <p class="es-ask">Quante esecuzioni servono per dimezzare l'errore standard?</p>
+      </div>
+      <aside class="notes">SE = s/√n, e s resta circa 4 ms aggiungendo esecuzioni: per dimezzare SE bisogna raddoppiare √n, cioè quadruplicare n. Servono 16 esecuzioni, SE ≈ 1 ms. Con 16 dati anche il valore critico della t scende verso 2: l'intervallo passa da circa ±6,4 a circa ±2 ms. La precisione costa: l'errore scende come 1/√n.</aside>
+    </section>
+
+    <!-- 09 · le soluzioni guidate -->
     <section id="soluzioni">
       <p class="badge">Le soluzioni guidate</p>
       <h2 class="scene-title">Sul sito: Esercitazione</h2>

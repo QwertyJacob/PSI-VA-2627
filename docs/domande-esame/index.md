@@ -1,10 +1,10 @@
 ---
-description: Le domande dell'esame orale pubblicate per lo studio. Ci sono tutte le domande del primo round, settimana per settimana e con la risposta attesa; più avanti arriveranno alcune domande tipo del secondo round.
+description: Le domande dell'esame orale pubblicate per lo studio. Ci sono tutte le domande del primo round, settimana per settimana e con la risposta attesa; le domande tipo del secondo round sono nella pagina dell'esercitazione.
 ---
 
 # Domande d'esame
 
-L'esame orale si svolge in due round. Questa sezione raccoglie le domande pubblicate per prepararlo. Ci sono tutte le domande del primo round, divise per settimana, e più avanti arriveranno alcune domande tipo del secondo round.
+L'esame orale si svolge in due round. Questa sezione raccoglie le domande pubblicate per prepararlo. Ci sono tutte le domande del primo round, divise per settimana. Le domande tipo del secondo round sono nella pagina dell'[esercitazione](../esercitazione/index.md).
 
 ## Primo round: i fondamenti {: #primo-round }
 
@@ -22,6 +22,6 @@ Le pagine si aggiungeranno man mano nei prossimi giorni:
 
 ## Secondo round: domande tipo {: #secondo-round }
 
-Nel secondo round si applicano gli strumenti del corso a uno scenario informatico. Per questo round pubblicheremo qui alcune domande tipo, cioè esempi che mostrano il genere di ragionamento richiesto.
+Nel secondo round si applicano gli strumenti del corso a uno scenario informatico. Le domande tipo di questo round, cioè esempi che mostrano il genere di ragionamento richiesto, sono raccolte nella pagina dell'esercitazione: otto domande, ciascuna con la risposta attesa e una domanda bonus.
 
-*In arrivo…*
+[:material-pencil-box-multiple: Esercitazione](../esercitazione/index.md){ .md-button .md-button--primary }

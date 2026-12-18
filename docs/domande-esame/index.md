@@ -19,6 +19,8 @@ Le pagine si aggiungeranno man mano nei prossimi giorni:
 - [Settimana 5 — Bortkiewicz e i calci di cavallo: distribuzione geometrica e distribuzione di Poisson](primo-round/settimana-05.md): otto domande.
 - [Settimana 6 — Bertrand, Gauss e l'asteroide Cerere: variabili aleatorie continue e distribuzione normale](primo-round/settimana-06.md): otto domande.
 - [Settimana 7 — Galton e le altezze di genitori e figli: distribuzioni congiunte, covarianza e correlazione](primo-round/settimana-07.md): otto domande.
+- [Settimana 8 — La scuola di San Pietroburgo: disuguaglianze e legge dei grandi numeri](primo-round/settimana-08.md): otto domande.
+- [Settimana 9 — De Moivre, Laplace e la campana delle somme: il teorema del limite centrale](primo-round/settimana-09.md): otto domande.
 
 ## Secondo round: domande tipo {: #secondo-round }
 

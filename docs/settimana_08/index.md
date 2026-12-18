@@ -20,7 +20,7 @@
 
 *Che cosa si può garantire su una grandezza aleatoria quando se ne conoscono soltanto la media e la varianza? E perché la media di molte osservazioni si avvicina al valore atteso, e in quale senso preciso? Dalla domanda di un matematico-ingegnere di San Pietroburgo all’urna di Jacob Bernoulli.*
 
-[:material-presentation: Apri Slide della Lezione](slides/index.html){ .md-button .md-button--primary target="_blank" }
+[:material-presentation: Apri Slide della Lezione](slides/index.html){ .md-button .md-button--primary target="_blank" } [:material-comment-question-outline: Domande d'esame](../domande-esame/primo-round/settimana-08.md){ .md-button }
 
 ## Il percorso e ciò che è richiesto all’esame {: #esame }
 
@@ -33,6 +33,8 @@ Due storie accompagnano le due lezioni. Nella prima siamo a San Pietroburgo, nel
 All’esame devi saper enunciare la disuguaglianza di Markov con le sue ipotesi (la variabile non è mai negativa e la soglia è positiva) e saperla usare per limitare la probabilità di un valore grande. Della disuguaglianza di Čebyšëv devi conoscere le due forme, quella con la distanza $a$ e quella con il numero $k$ di deviazioni standard, e la forma complementare, che dà la probabilità minima di restare vicino alla media. Devi saperla applicare a un intervallo simmetrico attorno alla media, e anche a una sola coda, e saper spiegare perché i suoi limiti sono più larghi dei valori della regola 68–95–99,7 della distribuzione normale. Devi sapere che la varianza di una somma di variabili indipendenti è la somma delle varianze, saper mostrare con un esempio che per variabili dipendenti non è così, e saper calcolare media e varianza della somma e della media di $n$ variabili indipendenti e identicamente distribuite. Della legge dei grandi numeri devi conoscere l’enunciato, il significato della convergenza in probabilità e il ragionamento in due righe che la ricava dalla disuguaglianza di Čebyšëv. Devi saperla leggere nel caso delle frequenze, e spiegare che cosa la legge non dice (non c’è nessuna compensazione).
 
 Le dimostrazioni delle due disuguaglianze sono nel testo, perché sono brevi e mostrano da dove vengono i risultati, ma all’esame non è richiesto riprodurle: è richiesto saperle usare. Sono invece **facoltativi e non richiesti all’esame** i riquadri intitolati «Approfondimento facoltativo», tra cui la formula della varianza di una somma di variabili dipendenti, che usa la covarianza della Settimana 7, e la lettura in fondo alla dispensa, che racconta come Markov inventò le catene che portano il suo nome per mostrare che la legge dei grandi numeri può valere anche senza indipendenza. Per codice, widget e fonti valgono le [indicazioni generali per lo studio](../index.md#esame).
+
+Le otto domande del primo round dell'esame orale su questa settimana, ciascuna con la sua risposta attesa, sono raccolte nella sezione [Domande d'esame](../domande-esame/primo-round/settimana-08.md).
 
 ## Da dove ripartiamo {: #prima-di-cominciare }
 

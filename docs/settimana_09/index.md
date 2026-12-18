@@ -20,7 +20,7 @@
 
 *Perché, sommando molte piccole quantità aleatorie indipendenti, compare sempre la stessa campana, qualunque sia la forma delle quantità di partenza? Come si usa questa campana per calcolare la probabilità di una somma o di una media, e fino a che punto ci si può fidare di lei? Dalle monete di Abraham De Moivre, nei caffè di Londra, agli errori di misura di Pierre-Simon Laplace.*
 
-[:material-presentation: Apri Slide della Lezione](slides/index.html){ .md-button .md-button--primary target="_blank" }
+[:material-presentation: Apri Slide della Lezione](slides/index.html){ .md-button .md-button--primary target="_blank" } [:material-comment-question-outline: Domande d'esame](../domande-esame/primo-round/settimana-09.md){ .md-button }
 
 ## Il percorso e ciò che è richiesto all’esame {: #esame }
 
@@ -33,6 +33,8 @@ Due storie accompagnano le due lezioni. Nella prima siamo a Londra all’inizio 
 All’esame devi saper enunciare il teorema del limite centrale per la somma e per la media campionaria di variabili indipendenti e identicamente distribuite con varianza finita, nelle sue tre forme: la somma è approssimativamente $\mathcal N(n\mu,\,n\sigma^2)$, la media campionaria è approssimativamente $\mathcal N(\mu,\,\sigma^2/n)$, e la funzione di ripartizione della somma standardizzata tende a $\Phi$. Devi saper spiegare che cosa vuol dire quest’ultima frase (la convergenza in distribuzione) e in che cosa è diversa dalla convergenza in probabilità della Settimana 8. Devi saper usare il teorema per calcolare in modo approssimato la probabilità di un evento che riguarda una somma o una media, anche quando la somma è una variabile binomiale, e per calcolare quante osservazioni servono per una certa precisione, confrontando il risultato con quello di Čebyšëv. Soprattutto devi saper rispondere, con parole tue, alla domanda «che cosa garantisce e che cosa non garantisce il teorema del limite centrale?»: le ipotesi di indipendenza e di varianza finita con un controesempio per ciascuna, il fatto che il teorema non fissa un valore di $n$, il fatto che l’approssimazione è peggiore nelle code, e il fatto che riguarda somme e medie e non i singoli dati.
 
 La **correzione di continuità**, che compare nel gioco dei dieci dadi, è spiegata nel testo ma non è richiesta all’esame: all’esame puoi sempre usare la normale senza correzione. Le formule esatte che usiamo per controllare il teorema (la distribuzione esatta della somma di uniformi, la distribuzione gamma delle lampadine) non sono richieste: servono soltanto a misurare quanto è buona l’approssimazione. L’intervallo di confidenza, cioè il modo di usare il teorema per dire qualcosa su una media che non conosciamo a partire dai dati, non si studia qui: è il tema della Settimana 10. Per codice, widget e fonti valgono le [indicazioni generali per lo studio](../index.md#esame).
+
+Le otto domande del primo round dell'esame orale su questa settimana, ciascuna con la sua risposta attesa, sono raccolte nella sezione [Domande d'esame](../domande-esame/primo-round/settimana-09.md).
 
 ## Da dove ripartiamo {: #prima-di-cominciare }
 

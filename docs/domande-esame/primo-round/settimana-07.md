@@ -24,28 +24,28 @@ Ogni domanda ha un codice. Per esempio, S7-R1-07 indica la settimana 7, il primo
 Che cos'è la distribuzione congiunta di due variabili aleatorie discrete $X$ e $Y$? Che cosa significa la virgola in $P(X=4,\;Y=3)$? Fai l'esempio di due dadi.
 
 ??? success "Risposta attesa"
-    La distribuzione congiunta assegna una probabilità a ogni coppia di valori: la PMF congiunta è $p_{X,Y}(x,y)=P(X=x,\;Y=y)$, e si scrive come una tabella con una casella per ogni coppia. La virgola si legge «e»: $P(X=4,\;Y=3)$ è la probabilità dell'intersezione dei due eventi $\{X=4\}$ e $\{Y=3\}$. Con due dadi equilibrati lanciati indipendentemente, $X$ è il risultato del primo e $Y$ quello del secondo. Le coppie di risultati sono 36, tutte equiprobabili, e ogni casella vale 1/36: in particolare $P(X=4,\;Y=3)=1/36$. La tabella contiene l'informazione completa sulle due variabili, perché qualunque domanda su $X$ e $Y$ insieme si risolve con le sue caselle.
+    La distribuzione congiunta assegna una probabilità a ogni coppia di valori: la PMF congiunta è $p_{X,Y}(x,y)=P(X=x,\;Y=y)$. La virgola si legge «e»: $P(X=4,\;Y=3)$ è la probabilità dell'intersezione dei due eventi $\{X=4\}$ e $\{Y=3\}$. Con due dadi equilibrati lanciati indipendentemente, $X$ è il risultato del primo e $Y$ quello del secondo. Le coppie di risultati sono 36, tutte equiprobabili, e ogni casella vale 1/36: in particolare $P(X=4,\;Y=3)=1/36$. Possiamo scrivere in questo caso la distribuzione congiunta come una tabella che contiene l'informazione completa sulle due variabili.
 
 ### S7-R1-02 · Controllare una tabella congiunta {: #s7-r1-02 }
 
 Quali controlli fai per sapere se una tabella di numeri è una distribuzione congiunta di probabilità? Perché le caselle devono sommare a 1?
 
 ??? success "Risposta attesa"
-    I controlli sono due: tutte le caselle devono essere maggiori o uguali a zero, e la loro somma deve valere 1. La somma deve valere 1 perché le caselle sono eventi a due a due incompatibili, dato che una coppia di valori esclude tutte le altre, ed esaustivi, perché qualunque esito cade in qualche casella. Le caselle formano quindi una partizione dello spazio campionario, e per l'additività la somma delle loro probabilità è la probabilità dell'evento certo, cioè 1. In pratica si sommano le caselle riga per riga, o colonna per colonna, e poi si sommano i risultati.
+    I controlli sono due: tutte le caselle devono essere maggiori o uguali a zero, e la loro somma deve valere 1. La somma deve valere 1 perché le caselle sono eventi a due a due incompatibili, dato che una coppia di valori esclude tutte le altre, ed esaustivi, perché qualunque esito cade in qualche casella. Oppure: la somma deve valere 1 perché le caselle formano una partizione dello spazio campionario, e per l'additività la somma delle loro probabilità è la probabilità dell'evento certo, cioè 1.
 
 ### S7-R1-03 · Le distribuzioni marginali {: #s7-r1-03 }
 
-Che cosa sono le distribuzioni marginali, e come si ricavano dalla tabella congiunta? Quale teorema stai usando?
+Che cosa sono le distribuzioni marginali, e come si ricavano dalla tabella della distribuzione congiunta? Quale teorema stai usando?
 
 ??? success "Risposta attesa"
-    La distribuzione marginale di $X$ è la distribuzione di $X$ presa da sola, senza guardare $Y$, e lo stesso vale per $Y$. Si ricava sommando la tabella: $p_X(x)=\sum_y p_{X,Y}(x,y)$, cioè si fissa il valore $x$ e si somma su tutti i valori dell'altra variabile; per $Y$ si fa il contrario. Si chiamano marginali perché si scrivono nei margini della tabella. È il teorema della probabilità totale: gli eventi $\{Y=y\}$ formano una partizione, perché $Y$ assume uno e un solo valore, e $P(X=x)$ è la somma delle probabilità delle intersezioni $\{X=x\}\cap\{Y=y\}$. Per non scambiare i due margini conviene chiedersi quale variabile resta fissa mentre si somma: è quella di cui si sta calcolando la marginale.
+    La distribuzione marginale di $X$ è la distribuzione di $X$ presa da sola, senza guardare $Y$, e lo stesso vale per $Y$. Si ricava sommando la tabella: $p_X(x)=\sum_y p_{X,Y}(x,y)$, cioè si fissa il valore $x$ e si somma su tutti i valori dell'altra variabile; per $Y$ si fa il contrario. Si chiamano marginali perché si scrivono nei margini della tabella. È il teorema della probabilità totale: gli eventi $\{Y=y\}$ formano una partizione, perché $Y$ assume uno e un solo valore, e $P(X=x)$ è la somma delle probabilità delle intersezioni $\{X=x\}\cap\{Y=y\}$.
 
 ### S7-R1-04 · Variabili aleatorie indipendenti {: #s7-r1-04 }
 
 Quando due variabili aleatorie discrete $X$ e $Y$ sono indipendenti? Che cosa vuol dire, in termini di probabilità condizionata?
 
 ??? success "Risposta attesa"
-    $X$ e $Y$ sono indipendenti se $p_{X,Y}(x,y)=p_X(x)\,p_Y(y)$ per tutti i valori $x$ e $y$: ogni casella della tabella congiunta è il prodotto dei due margini che le stanno di fronte. Equivale a dire che ogni evento $\{X=x\}$ è indipendente da ogni evento $\{Y=y\}$. In termini di condizionate, $P(X=x\mid Y=y)=P(X=x,\;Y=y)/P(Y=y)=P(X=x)$: sapere quanto vale $Y$ non cambia la distribuzione di $X$. Nella tabella, ogni riga divisa per il suo totale ha lo stesso profilo della marginale di $X$. Esempio: i risultati di due dadi lanciati separatamente, per cui ogni casella vale 1/36 = 1/6 · 1/6.
+    $X$ e $Y$ sono indipendenti se $p_{X,Y}(x,y)=p_X(x)\,p_Y(y)$ per tutti i valori $x$ e $y$, oppure, $X$ e $Y$ sono indipendenti se ogni casella della loro tabella congiunta è il prodotto dei due margini che le stanno di fronte. In termini di condizionate, $P(X=x\mid Y=y)=P(X=x,\;Y=y)/P(Y=y)=P(X=x)$: sapere quanto vale $Y$ non cambia la distribuzione di $X$. Nella tabella, ogni riga divisa per il suo totale ha lo stesso profilo della marginale di $X$. Esempio: i risultati di due dadi lanciati separatamente, per cui ogni casella vale 1/36 = 1/6 · 1/6.
 
 ### S7-R1-05 · Una casella vuota {: #s7-r1-05 }
 
@@ -54,12 +54,12 @@ In una tabella congiunta una casella vale zero, ma i due margini che le stanno d
 ??? success "Risposta attesa"
     Le variabili sono dipendenti. Se fossero indipendenti, la casella sarebbe il prodotto dei due margini, che è positivo, mentre vale zero. Una casella vuota con entrambi i margini pieni è il controesempio più rapido. Esempio: lanciamo due dadi, e chiamiamo $X$ il risultato del primo e $S$ la somma dei due. La casella $X=1$, $S=12$ vale zero, perché con un 1 sul primo dado la somma non può arrivare a 12, mentre i margini sono $P(X=1)=1/6$ e $P(S=12)=1/36$, con prodotto 1/216. Anche l'intuizione lo conferma: sapere che $X=1$ rende impossibile $S=12$, quindi cambia la sua probabilità.
 
-### S7-R1-06 · La formula di calcolo {: #s7-r1-06 }
+### S7-R1-06 · La covarianza di due variabili che valgono 0 o 1 {: #s7-r1-06 }
 
-Scrivi la formula di calcolo della covarianza. $X$ e $Y$ valgono 0 o 1, con $P(X=1)=0{,}4$, $P(Y=1)=0{,}5$ e $P(X=1,\;Y=1)=0{,}3$: quanto vale la covarianza?
+$X$ e $Y$ valgono 0 o 1, con $P(X=1)=0{,}4$, $P(Y=1)=0{,}5$ e $P(X=1,\;Y=1)=0{,}3$. Quanto vale la covarianza?
 
 ??? success "Risposta attesa"
-    $\operatorname{Cov}(X,Y)=\mathbb{E}[XY]-\mu_X\,\mu_Y$: la media del prodotto meno il prodotto delle medie. Per una variabile che vale 0 o 1 la media è la probabilità di valere 1, quindi $\mu_X=0{,}4$ e $\mu_Y=0{,}5$. Il prodotto $XY$ vale 1 solo quando entrambe le variabili valgono 1, quindi $\mathbb{E}[XY]=P(X=1,\;Y=1)=0{,}3$. La covarianza è 0,3 − 0,4 · 0,5 = 0,3 − 0,2 = 0,1.
+    Si usa la formula di calcolo $\operatorname{Cov}(X,Y)=\mathbb{E}[XY]-\mu_X\,\mu_Y$: la media del prodotto meno il prodotto delle medie. Per una variabile che vale 0 o 1 la media è la probabilità di valere 1, quindi $\mu_X=0{,}4$ e $\mu_Y=0{,}5$. Il prodotto $XY$ vale 1 solo quando entrambe le variabili valgono 1, quindi $\mathbb{E}[XY]=P(X=1,\;Y=1)=0{,}3$. La covarianza è 0,3 − 0,4 · 0,5 = 0,3 − 0,2 = 0,1.
 
 ### S7-R1-07 · Il coefficiente di correlazione {: #s7-r1-07 }
 

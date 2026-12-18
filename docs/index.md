@@ -2,6 +2,11 @@
 
 Dispense del corso di Probabilità e Statistica, Corso di Laurea in Informatica, Università degli Studi dell'Insubria (Varese).
 
+!!! info "Formulario d'esame"
+    [:material-file-pdf-box: Scarica il formulario (PDF)](assets/formulario.pdf){ .md-button }
+
+    Il formulario verrà fornito dal docente in sede d'esame. La tabella Z, cioè la tabella della distribuzione normale standard, non è inclusa: è compito dello studente portarla con sé.
+
 Questo sito raccoglie in forma leggibile e stampabile il materiale didattico del corso, con l'aggiunta di **widget interattivi**  e di **blocchi di codice eseguibili** direttamente nel browser, per sperimentare mentre si legge.
 
 Il materiale contiene adattamenti di testi classici e di testi contemporanei, in particolare:

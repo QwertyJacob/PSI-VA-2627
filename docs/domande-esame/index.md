@@ -21,6 +21,7 @@ Le pagine si aggiungeranno man mano nei prossimi giorni:
 - [Settimana 7 — Galton e le altezze di genitori e figli: distribuzioni congiunte, covarianza e correlazione](primo-round/settimana-07.md): otto domande.
 - [Settimana 8 — La scuola di San Pietroburgo: disuguaglianze e legge dei grandi numeri](primo-round/settimana-08.md): otto domande.
 - [Settimana 9 — De Moivre, Laplace e la campana delle somme: il teorema del limite centrale](primo-round/settimana-09.md): otto domande.
+- [Settimana 10 — Dalla birreria Guinness a Stanford: campioni, stime e bootstrap](primo-round/settimana-10.md): otto domande.
 
 ## Secondo round: domande tipo {: #secondo-round }
 

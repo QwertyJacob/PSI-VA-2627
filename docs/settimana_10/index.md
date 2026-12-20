@@ -25,7 +25,7 @@
 
 *Fino a oggi conoscevamo la distribuzione e calcolavamo la probabilità dei dati. Che cosa possiamo dire della distribuzione quando abbiamo soltanto i dati? Quanto sono incerte le nostre stime, e come si misura questa incertezza quando nessuna formula è a portata di mano? Dalle case americane di Paolo Pellegrini ai cartoncini di William Gosset nella birreria Guinness, fino al computer di Bradley Efron a Stanford.*
 
-[:material-presentation: Apri Slide della Lezione](slides/index.html){ .md-button .md-button--primary target="_blank" }
+[:material-presentation: Apri Slide della Lezione](slides/index.html){ .md-button .md-button--primary target="_blank" } [:material-comment-question-outline: Domande d'esame](../domande-esame/primo-round/settimana-10.md){ .md-button }
 
 ## Il percorso e ciò che è richiesto all’esame {: #esame }
 
@@ -38,6 +38,8 @@ Due storie accompagnano le due lezioni. La prima lezione si apre nel 2005 a New 
 All’esame devi saper spiegare con parole tue e con i simboli che cosa sono la popolazione, il campione i.i.d., il parametro, la statistica (o stimatore) e la stima, e perché uno stimatore è una variabile aleatoria, che con un altro campione prenderebbe un altro valore. Devi conoscere la definizione di stimatore corretto, sapere che la media campionaria e la varianza campionaria con il divisore $n-1$ sono stimatori corretti e saper spiegare a parole perché si divide per $n-1$; la dimostrazione è nel testo ma non è richiesta. Devi saper costruire e calcolare l’intervallo di confidenza per una media quando la deviazione standard è nota, $\bar x\pm z\,\sigma/\sqrt n$, con il ragionamento che lo ricava, e devi conoscere la definizione e il significato dell’**errore standard**, $\operatorname{SE}=s/\sqrt n$, e saperlo calcolare, anche per una proporzione. Devi sapere che, con $s$ al posto di $\sigma$, la regola 68–95–99,7 non si può usare con pochi dati. Devi saper descrivere a passi la procedura bootstrap che costruisce un intervallo di confidenza al 95% per una metrica osservata, per esempio un tempo di risposta, con il metodo dei percentili. Devi saper spiegare la differenza tra la lettura frequentista di un intervallo di confidenza (il 95% riguarda la procedura) e la lettura bayesiana di un intervallo di credibilità (il 95% riguarda il parametro), e saper dire quali frasi sul «95%» sono giuste e quali no. Infine devi saper dire quando l’errore standard e il bootstrap non meritano fiducia: dati dipendenti, come quelli di molte serie storiche, campioni molto piccoli, statistiche come il massimo.
 
 La distribuzione $t$ di Student compare soltanto come un fatto: non sono richieste né le sue tabelle né le sue formule, e quando serve un suo valore critico il testo lo fornisce. Il calcolo esplicito dell’intervallo di credibilità per il sondaggio è soltanto mostrato e non è richiesto. Le due letture, la A sulla storia di Gosset e la B sul fondo di Madoff, sono facoltative. Per codice, widget e fonti valgono le [indicazioni generali per lo studio](../index.md#esame).
+
+Le otto domande del primo round dell'esame orale su questa settimana, ciascuna con la sua risposta attesa, sono raccolte nella sezione [Domande d'esame](../domande-esame/primo-round/settimana-10.md).
 
 ## Da dove ripartiamo {: #prima-di-cominciare }
 

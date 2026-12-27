@@ -12,6 +12,7 @@ L'esame è orale e si svolge a gruppi di 5 studenti, in una sessione di circa 28
     - **Il formulario** è già stampato sulla cattedra, una copia per ciascuno studente, insieme a dei fogli bianchi per gli appunti. È lo stesso che si scarica con il pulsante qui sopra: conviene studiare tenendolo davanti, in modo da sapere già, all'esame, dove cercare.
     - **La tabella Z** non è nel formulario e deve portarla lo studente, stampata. Si può scaricare e stampare [questa](../assets/tabella-z.pdf), di due pagine, con i valori di $z$ negativi e positivi: serve per le probabilità della distribuzione normale.
     - **La calcolatrice** è consigliata: nel secondo round un conto può richiedere una potenza o un esponenziale, che non si calcolano a mente. Deve essere una calcolatrice non programmabile, perché telefoni, computer e altri dispositivi non sono ammessi: **non è consentito usare la calcolatrice del telefono**.
+    - **Non è possibile utilizzare appunti o altro materiale di supporto.**
 
 ## La sessione in breve {: #in-breve }
 

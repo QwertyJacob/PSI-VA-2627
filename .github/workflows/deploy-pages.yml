@@ -11,6 +11,7 @@ on:
       - "scripts/build_notebooks.py"
       - "notebooks/**"
       - "scripts/build_pdfs.mjs"
+      - "scripts/merge_course_pdf.py"
       - "mkdocs.yml"
       - "requirements-docs.txt"
       - "package.json"
@@ -67,7 +68,7 @@ jobs:
       - name: Install system fonts
         run: sudo apt-get update && sudo apt-get install -y fonts-linuxlibertine fonts-noto-core
 
-      - name: Generate per-chapter PDFs
+      - name: Generate the PDFs (one per chapter, and the whole course)
         run: node scripts/build_pdfs.mjs
 
       - name: Upload Pages artifact

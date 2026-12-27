@@ -14,10 +14,40 @@ Naming: `1-probabilita/1.2-assiomi.md` -> `pdf/1-probabilita-1.2-assiomi.pdf`,
 import json
 import os
 
+from mkdocs.structure.nav import Link
+
 # Pages that never get a PDF (source paths relative to docs/).
 EXCLUDED_SRC = {"index.md"}
 
+# The whole course in one PDF: scripts/build_pdfs.mjs joins these chapters, in this order, and
+# the last tab of the site opens the file. Each part takes the pages whose source path starts
+# with one of the prefixes. Left out: the practical pages, which are read on the site (home,
+# how the exam works, notebooks of the past years).
+COURSE_PDF = "pdf/psi-corso-completo.pdf"
+COURSE_SUBTITLE = "Dispense del corso, Corso di Laurea in Informatica, Università degli Studi dell'Insubria (Varese)"
+COURSE_PARTS = [
+    ("Dispense", ("0-senso.md", "settimana_")),
+    ("Domande d'esame: primo round", ("domande-esame/index.md", "domande-esame/primo-round/")),
+    ("Domande d'esame: secondo round", ("esercitazione/",)),
+    ("Approfondimento facoltativo", ("probabilita-al-lavoro/",)),
+]
+
 _manifest = []
+
+
+def on_nav(nav, config, files):
+    nav.items.append(Link("Tutto il corso in PDF", COURSE_PDF))
+    return nav
+
+
+def _course() -> dict:
+    chapters = [
+        {"part": part, "src": page["src"], "title": page["title"]}
+        for part, prefixes in COURSE_PARTS
+        for page in sorted(_manifest, key=lambda p: p["src"])
+        if page["src"].startswith(prefixes)
+    ]
+    return {"pdf": COURSE_PDF, "subtitle": COURSE_SUBTITLE, "chapters": chapters}
 
 
 def _pdf_slug(src_uri: str) -> str:
@@ -57,6 +87,7 @@ def on_post_build(config):
                 "site_name": config["site_name"],
                 "site_url": config.get("site_url") or "",
                 "pages": _manifest,
+                "course": _course(),
             },
             fh, ensure_ascii=False, indent=2,
         )

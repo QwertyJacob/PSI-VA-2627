@@ -20,10 +20,16 @@
  * their heading, collapsed blocks are opened (the optional ones stay closed),
  * long code blocks are swapped for a placeholder, print media is switched on and
  * the page is exported as A4 with a running header and page numbers.
+ *
+ * When every chapter has been rendered (no --only, no --week), the chapters listed in the
+ * manifest under "course" are also joined into a single PDF, the whole course, with cover,
+ * index and continuous page numbers: see scripts/merge_course_pdf.py (Python with pypdf).
  */
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { promises as fs, createReadStream } from 'node:fs';
+import { promises as fs, createReadStream, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -182,7 +188,20 @@ const HF_FOOTER = `font-family: ${HF_FONT}; font-size: 8.5px; color: #666666; ` 
                   'box-sizing: border-box; width: 100%; padding: 3px 15mm 0 15mm; ' +
                   'display: flex; justify-content: space-between;';
 
-async function renderChapter(context, baseUrl, manifest, entry) {
+function pdfOptions(left, right, footer) {
+  return {
+    format: 'A4',
+    printBackground: true,
+    margin: { top: '22mm', bottom: '20mm', left: '15mm', right: '15mm' },
+    displayHeaderFooter: true,
+    headerTemplate: `<div style="${HF_HEADER}"><span>${esc(left)}</span><span>${esc(right)}</span></div>`,
+    footerTemplate: `<div style="${HF_FOOTER}"><span>${esc(footer)}</span>` +
+                    `<span>Pagina <span class="pageNumber"></span> di <span class="totalPages"></span></span></div>`,
+  };
+}
+const countPages = (buffer) => (buffer.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+
+async function renderChapter(context, baseUrl, manifest, entry, courseDir) {
   const siteName = manifest.site_name;
   const page = await context.newPage();
   const problems = [];
@@ -226,21 +245,21 @@ async function renderChapter(context, baseUrl, manifest, entry) {
 
     const outPath = path.join(SITE_DIR, entry.pdf);
     await fs.mkdir(path.dirname(outPath), { recursive: true });
-    const buffer = await page.pdf({
-      path: outPath,
-      format: 'A4',
-      printBackground: true,
-      margin: { top: '22mm', bottom: '20mm', left: '15mm', right: '15mm' },
-      displayHeaderFooter: true,
-      headerTemplate: `<div style="${HF_HEADER}"><span>${esc(siteName)}</span><span>${esc(entry.title)}</span></div>`,
-      footerTemplate: `<div style="${HF_FOOTER}"><span>${esc(entry.public_url)}</span>` +
-                      `<span>Pagina <span class="pageNumber"></span> di <span class="totalPages"></span></span></div>`,
-    });
+    const options = pdfOptions(siteName, entry.title, entry.public_url);
+    const buffer = await page.pdf({ ...options, path: outPath });
+    // The same chapter for the whole-course PDF: no page numbers (they are added, continuous,
+    // by merge_course_pdf.py) and the headings as bookmarks.
+    if (courseDir) {
+      await page.pdf({
+        ...options, path: path.join(courseDir, path.basename(entry.pdf)), outline: true, tagged: true,
+        footerTemplate: `<div style="${HF_FOOTER}"><span>${esc(entry.public_url)}</span></div>`,
+      });
+    }
     // Also mirror to docs/pdf so mkdocs serve can serve it during local preview
     const docsPath = path.join(ROOT, 'docs', entry.pdf);
     await fs.mkdir(path.dirname(docsPath), { recursive: true });
     await fs.writeFile(docsPath, buffer);
-    const pdfPages = (buffer.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    const pdfPages = countPages(buffer);
     return { entry, ok: true, pdfPages, bytes: buffer.length, omitted: stats.omitted,
              optionalClosed: stats.optionalClosed, sectionsOmitted: stats.sectionsOmitted, problems };
   } catch (e) {
@@ -249,6 +268,60 @@ async function renderChapter(context, baseUrl, manifest, entry) {
   } finally {
     await page.close();
   }
+}
+
+// --------------------------------------------------------- the whole course
+// Cover and index, with the first page of every chapter. The entries link to the chapters on
+// the site; merge_course_pdf.py turns them into jumps inside the PDF.
+function frontHtml(manifest, chapters, firstPage) {
+  const date = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
+  let part = null;
+  const rows = chapters.map((c, i) => {
+    const heading = c.part !== part ? `<h2>${esc(c.part)}</h2>` : '';
+    part = c.part;
+    return `${heading}<p class="v"><a href="${esc(c.public_url)}">${esc(c.title)}</a><span class="p"></span><span>${firstPage[i]}</span></p>`;
+  }).join('');
+  return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>
+    body { font-family: "Libertinus Serif", ${HF_FONT}; font-size: 11pt; line-height: 1.45; color: #1a1a1a; margin: 0; font-variant-ligatures: none; }
+    .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+    .cover h1 { font-size: 30pt; color: #006D5E; margin: 0 0 6mm; line-height: 1.15; }
+    .cover p { margin: 0 0 2mm; font-size: 13pt; } .cover .d { margin-top: 14mm; font-size: 11pt; color: #555; }
+    h1 { font-size: 18pt; color: #006D5E; margin: 0 0 4mm; } h2 { font-size: 12.5pt; margin: 6mm 0 1.5mm; break-after: avoid; }
+    .v { display: flex; align-items: baseline; margin: 0 0 1.4mm; font-size: 10pt; break-inside: avoid; } .v a { color: inherit; text-decoration: none; max-width: 94%; }
+    .p { flex: 1; border-bottom: 1px dotted #999; margin: 0 2mm; }
+  </style></head><body>
+  <div class="cover"><h1>${esc(manifest.site_name)}</h1><p>${esc(manifest.course.subtitle)}</p>
+    <p class="d">Versione del ${date}<br><a href="${esc(manifest.site_url)}">${esc(manifest.site_url)}</a></p></div>
+  <h1>Indice</h1>${rows}</body></html>`;
+}
+
+async function buildCourse(context, manifest, results, courseDir) {
+  const course = manifest.course;
+  const chapters = course.chapters.map((c) => {
+    const r = results.find((x) => x.entry.src === c.src);
+    return { ...c, public_url: r.entry.public_url, title: c.title, pdf: path.basename(r.entry.pdf), pages: r.pdfPages };
+  });
+  const page = await context.newPage();
+  const front = path.join(courseDir, 'front.pdf');
+  // The length of the index moves the chapters: render again until the numbers are right.
+  for (let frontPages = 2, tries = 0; tries < 4; tries++) {
+    let next = frontPages + 1;
+    const firstPage = chapters.map((c) => { const n = next; next += c.pages; return n; });
+    await page.setContent(frontHtml(manifest, chapters, firstPage));
+    const buffer = await page.pdf({ path: front, format: 'A4', printBackground: true,
+                                    margin: { top: '22mm', bottom: '20mm', left: '15mm', right: '15mm' } });
+    if (countPages(buffer) === frontPages) break;
+    frontPages = countPages(buffer);
+  }
+  await page.close();
+  await fs.writeFile(path.join(courseDir, 'pieces.json'), JSON.stringify({
+    out: [path.join(SITE_DIR, course.pdf), path.join(ROOT, 'docs', course.pdf)],
+    title: manifest.site_name, front: 'front.pdf', chapters,
+  }));
+  const venv = [path.join(ROOT, '.venv/bin/python'), path.join(ROOT, '../.venv/bin/python')].find((p) => existsSync(p));
+  const r = spawnSync(process.env.PYTHON || venv || 'python3', [path.join(ROOT, 'scripts/merge_course_pdf.py'), courseDir], { encoding: 'utf-8' });
+  if (r.status !== 0) throw new Error(`corso intero: ${r.error || r.stderr}`);
+  return r.stdout.trim();
 }
 
 // -------------------------------------------------------------------- main
@@ -277,11 +350,14 @@ async function renderChapter(context, baseUrl, manifest, entry) {
 
   console.log(`Rendering ${entries.length} capitoli in PDF (max ${MAX_CODE_LINES} righe per blocco di codice)…\n`);
   const results = [];
+  const complete = !ONLY && WEEK === null && !!manifest.course;
+  const courseDir = complete ? await fs.mkdtemp(path.join(os.tmpdir(), 'psi-corso-')) : null;
+  const inCourse = new Set(complete ? manifest.course.chapters.map((c) => c.src) : []);
   const queue = entries.slice();
   const worker = async () => {
     while (queue.length) {
       const entry = queue.shift();
-      const r = await renderChapter(context, baseUrl, manifest, entry);
+      const r = await renderChapter(context, baseUrl, manifest, entry, inCourse.has(entry.src) ? courseDir : null);
       results.push(r);
       const status = r.ok ? 'OK  ' : 'FAIL';
       const kb = (r.bytes / 1024).toFixed(0).padStart(5);
@@ -291,15 +367,20 @@ async function renderChapter(context, baseUrl, manifest, entry) {
   };
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, entries.length) }, worker));
 
+  const failed = results.filter((r) => !r.ok);
+  if (complete && !failed.length) {
+    console.log(`\nOK   ${manifest.course.pdf}  ${await buildCourse(context, manifest, results, courseDir)}`);
+  }
+  if (courseDir) await fs.rm(courseDir, { recursive: true, force: true });
+
   await context.close();
   await browser.close();
   server.close();
 
-  const failed = results.filter((r) => !r.ok);
   const totalPages = results.reduce((s, r) => s + r.pdfPages, 0);
   console.log(`\n${results.length - failed.length}/${results.length} PDF generati, ${totalPages} pagine in totale.`);
   if (failed.length) {
     console.log('FALLITI: ' + failed.map((r) => r.entry.pdf).join(', '));
     process.exit(1);
   }
-})();
+})().catch((e) => { console.error(e.message); process.exit(1); });

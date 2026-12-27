@@ -6,14 +6,14 @@ description: Le otto domande del primo round dell'esame orale sulla Settimana 7,
 
 # Settimana 7 — Domande d'esame del primo round
 
-Questa pagina raccoglie le otto domande del primo round dell'esame orale che riguardano la [Settimana 7](../../settimana_07/index.md). Sono domande sui fondamenti: definizioni, distinzioni, ragionamenti da ricostruire e qualche piccolo calcolo. All'esame hai 30 secondi per leggere la domanda con calma, e poi un minuto e mezzo per rispondere a voce. Gli argomenti sono quelli indicati nel [perimetro d'esame](../../settimana_07/index.md#esame) all'inizio della dispensa.
+Questa pagina raccoglie le otto domande del primo round dell'esame orale che riguardano la [Settimana 7](../../settimana_07/index.md). Sono domande sui fondamenti: definizioni, distinzioni, ragionamenti da ricostruire e qualche piccolo calcolo. All'esame si estraggono due domande e scegli tu a quale rispondere: hai 30 secondi per leggerle e scegliere, e poi un minuto e mezzo per rispondere a voce. Gli argomenti sono quelli indicati nel [perimetro d'esame](../../settimana_07/index.md#esame) all'inizio della dispensa.
 
 !!! info "Che cosa significa «risposta attesa»"
     Sotto ogni domanda trovi la risposta attesa. «Attesa» non significa che devi rispondere esattamente con quelle parole, né nello stesso ordine. Significa che una risposta corretta contiene quelle idee principali, perché sono loro a sostenerla. Puoi usare parole tue, un esempio diverso o un altro ordine: conta che le idee ci siano e che siano giuste.
 
 Per studiare conviene provare prima a rispondere da soli, a voce e senza guardare, come si farebbe all'esame. Solo dopo si apre la risposta attesa e si controlla quali idee mancavano. Per questo le risposte sono chiuse: si aprono con un clic sul titolo.
 
-La sezione [Domande d'esame](../index.md) raccoglie anche le domande delle altre settimane e spiega come è fatto il secondo round.
+La sezione [Domande d'esame](../index.md) raccoglie anche le domande delle altre settimane; la pagina [Come si svolge l'esame](../svolgimento.md) spiega come è fatto il secondo round.
 
 Ogni domanda ha un codice. Per esempio, S7-R1-07 indica la settimana 7, il primo round e la domanda numero 7.
 

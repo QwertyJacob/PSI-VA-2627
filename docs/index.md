@@ -2,8 +2,14 @@
 
 Dispense del corso di Probabilità e Statistica, Corso di Laurea in Informatica, Università degli Studi dell'Insubria (Varese).
 
-!!! info "Formulario d'esame"
-    [:material-file-pdf-box: Scarica il formulario (PDF)](assets/formulario.pdf){ .md-button }
+!!! info "Esame"
+    [:material-clipboard-text-clock: Come si svolge l'esame](domande-esame/svolgimento.md){ .md-button .md-button--primary }
+
+    [:material-comment-question-outline: Domande del primo round](domande-esame/index.md){ .md-button }
+    [:material-pencil-box-multiple: Esercitazione sul secondo round](esercitazione/index.md){ .md-button }
+
+    [:material-file-pdf-box: Formulario (PDF)](assets/formulario.pdf){ .md-button }
+    [:material-table: Tabella Z (PDF)](assets/tabella-z.pdf){ .md-button }
 
     Il formulario verrà fornito dal docente in sede d'esame. La tabella Z, cioè la tabella della distribuzione normale standard, non è inclusa: è compito dello studente portarla con sé.
 
@@ -22,7 +28,7 @@ Il materiale contiene adattamenti di testi classici e di testi contemporanei, in
 - **Widget interattivi**: dove vedi dei cursori sotto un grafico, trascinali per vedere come cambia la curva — è lo stesso identico grafico del testo, ma con i parametri nelle tue mani.
 - **Codice eseguibile**: i blocchi di codice con il pulsante "▶ Esegui" girano Python nel tuo browser (nessuna installazione richiesta). Puoi modificare il codice prima di eseguirlo.
 - **Notebook Colab di anni passati**: per ogni settimana trovi anche dei notebook Colab scritti per le edizioni precedenti del corso, con altri esempi ed esercizi svolti. Possono aiutarti a studiare, ma non sostituiscono le dispense di quest'anno: li trovi, con le istruzioni per usarli, nella pagina [Notebook degli anni passati](notebook.md).
-- **Stampa**: ogni pagina è pensata per essere stampata singolarmente (Ctrl/Cmd+P o pulsante "Scarica il PDF") — i controlli interattivi vengono nascosti automaticamente e sostituiti da un'istantanea statica dell'ultimo grafico esplorato. In fondo al menu trovi anche un'opzione per stampare l'intero corso (quando ci sarà) in un unico documento.
+- **Stampa**: ogni pagina è pensata per essere stampata singolarmente (Ctrl/Cmd+P o pulsante "Scarica il PDF") — i controlli interattivi vengono nascosti automaticamente e sostituiti da un'istantanea statica dell'ultimo grafico esplorato. C'è anche un unico PDF con <a href="pdf/psi-corso-completo.pdf">tutto il corso</a>, con indice e numeri di pagina: circa 400 pagine.
 
 ## Come studiare per l’esame {: #esame }
 
@@ -34,7 +40,7 @@ Script e widget servono a esplorare e verificare i concetti. **Non è richiesta 
 
 Per ogni settimana, consulta le indicazioni in apertura delle dispense.
 
-La sezione [Domande d'esame](domande-esame/index.md) raccoglie tutte le domande del primo round dell'orale, settimana per settimana e ciascuna con la sua risposta attesa. Più avanti vi arriveranno anche alcune domande tipo del secondo round.
+La sezione [Domande d'esame](domande-esame/index.md) raccoglie tutte le domande del primo round dell'orale, settimana per settimana e ciascuna con la sua risposta attesa. Le domande tipo del secondo round sono nell'[esercitazione](#esercitazione), qui sotto.
 
 ## Esercitazione {: #esercitazione }
 

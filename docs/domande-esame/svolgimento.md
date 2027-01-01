@@ -24,16 +24,16 @@ Gli iscritti all'appello vengono divisi a sorte in gruppi da 5, e il sorteggio f
 !!! warning "Si raccomanda la puntualità"
     **Lo studente che non è presente nella sede di esame all'orario di convocazione del proprio gruppo risulterà assente all'esame.** 
 
-Timetable dell'esame:
+Tempi della sessione per un gruppo da 5, in minuti e secondi dall'inizio:
 
-| Tempo | Fase | Che cosa succede |
+| Minuti | Fase | Che cosa succede |
 |---|---|---|
-| 0:00–1:00 | Avvio | Il docente segna le presenze e ricorda qualche indicazione. Agli studenti vengono forniti il formulario e dei fogli bianchi. |
-| 1:00–11:00 | **Primo round** | 5 turni di 2 minuti. A ogni turno si estraggono due domande per uno studente: 30 secondi per leggerle e sceglierne una, poi un minuto e mezzo per rispondere. L'ordine del primo round è quello fissato durante l'estrazione iniziale del gruppo. |
-| 11:00–12:00 | Pausa | Un minuto di pausa per tutto il gruppo. |
-| 12:00–14:00 | Preparazione | Vengono estratte a caso le domande del secondo round per ciascuno studente e compaiono tutte sul proiettore. Ogni studente ha 2 minuti di silenzio per leggere la domanda e iniziare a svolgerla. |
-| 14:00–26:30 | **Secondo round** | 5 turni di 2 minuti e mezzo, **in ordine inverso rispetto al primo round**. Ogni studente espone la propria risposta. |
-| 26:30–28:00 | Chiusura | Si recuperano i ritardi e si chiude la sessione. |
+| 0′00″–1′00″ | Avvio | Il docente segna le presenze e ricorda qualche indicazione. Agli studenti vengono forniti il formulario e dei fogli bianchi. |
+| 1′00″–11′00″ | **Primo round** | 5 turni di 2 minuti. A ogni turno si estraggono due domande per uno studente: 30 secondi per leggerle e sceglierne una, poi un minuto e mezzo per rispondere. L'ordine del primo round è quello fissato durante l'estrazione iniziale del gruppo. |
+| 11′00″–12′00″ | Pausa | Un minuto di pausa per tutto il gruppo. |
+| 12′00″–14′00″ | Preparazione | Vengono estratte a caso le domande del secondo round per ciascuno studente e compaiono tutte sul proiettore. Ogni studente ha 2 minuti di silenzio per leggere la domanda e iniziare a svolgerla. |
+| 14′00″–26′30″ | **Secondo round** | 5 turni di 2 minuti e mezzo, **in ordine inverso rispetto al primo round**. Ogni studente espone la propria risposta. |
+| 26′30″–28′00″ | Chiusura | Si recuperano i ritardi e si chiude la sessione. |
 
 !!! info "Comunicazione dei voti" 
     I voti **non si annunciano il giorno dell'esame** davanti al gruppo, ma verranno pubblicati dopo l'esame.
